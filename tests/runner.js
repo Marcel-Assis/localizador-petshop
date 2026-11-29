@@ -1,0 +1,1 @@
+"use strict"; executarTestes(PetModel,PetStorage,fixture).then(n=>document.getElementById("result").textContent=n+" verificações aprovadas (armazenamento simulado).").catch(e=>document.getElementById("result").textContent="FALHA: "+e.stack);

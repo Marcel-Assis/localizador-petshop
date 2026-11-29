@@ -2,7 +2,7 @@
 Atualizado: 29/11/2026.
 
 ## Estado
-Repositório público criado pelo usuário: Marcel-Assis/localizador-petshop, main. Planejamento consolidado. Lote 1 inclui documentação e protótipo de persistência. Não há aplicativo definitivo. Validação em navegador real pendente.
+Repositório público criado pelo usuário: Marcel-Assis/localizador-petshop, main. Planejamento consolidado. Lote 1 inclui documentação e protótipo de persistência. Fundação executável em index.html, ainda não aprovada para dados reais. Validação em navegador real pendente.
 
 ## Decisões
 - HTML/CSS/JS/JSON offline, computador único; bibliotecas locais leves permitidas quando justificadas. Sem CDN, servidor obrigatório ou internet.
@@ -28,4 +28,6 @@ Repositório público criado pelo usuário: Marcel-Assis/localizador-petshop, ma
 
 29/11/2026 — Usuário esclareceu que categorias ficam misturadas, solicitou edição da planta do setor, autorizou bibliotecas pertinentes e priorizou evitar perda de dados. Documentados planta com coordenadas independentes, setores físicos opcionais, mistura irrestrita, regras de persistência e recuperação. Exemplo de esquema atualizado. Não há implementação definitiva da planta nem testes reais de falhas; protótipo anterior permanece isolado. Próximo lote: modelo validado e núcleo de persistência antes do editor, prova de gravação/recuperação local.
 
-29/11/2026 — Usuário solicitou captura de imagem de produto e colagem direta no cadastro/edição; imagem no localizador e mapa de estante/balcão. Adicionados requisitos, esquema opcional, critérios de integridade e protótipo isolado de colagem e compressão. Recorte, integração com catálogo/mapa e persistência definitiva ainda pendentes. Nenhum teste real de clipboard/navegador executado. Próxima ação permanece núcleo de dados e persistência, incluindo imagens no orçamento de armazenamento.
+29/11/2026 — Usuário solicitou captura de imagem de produto e colagem direta no cadastro/edição; imagem no localizador e mapa de estante/balcão. Adicionados requisitos, esquema opcional, critérios de integridade e protótipo isolado de colagem e compressão. Recorte, integração com catálogo/mapa e persistência definitiva ainda pendentes. Nenhum teste real de clipboard/navegador executado. Próxima ação do registro anterior: núcleo de dados e persistência, incluindo imagens no orçamento de armazenamento.
+
+29/11/2026 — Lote 2 (parcial): modelo validado, transações em memória, núcleo de salvamento manual por pasta autorizada com backup anterior verificado, detecção de alteração externa, bloqueio após gravação incerta, importação/exportação e interface inicial de teste com criação de setores/itens. 24 assertions passaram em ambiente JS com armazenamento simulado, verificação de sintaxe dos scripts de interface/testes. Não testado em navegador real. Pendentes: lock entre abas, IndexedDB, salvamento automático, retenção, recuperação/restauração assistida, migrações, editor visual, catálogo completo e integração de imagens. Elementos decorativos da planta ainda rejeitados pelo validador até definição do formato. Não usar dados reais. Próximo: validação de navegador e recuperação; editor/mapa em seguida, mantendo testes de integridade.
