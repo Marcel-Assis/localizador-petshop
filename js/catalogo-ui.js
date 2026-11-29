@@ -6,8 +6,8 @@
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n;};
  const btn=(t,fn,disabled=false)=>{const n=el("button",t);n.type="button";n.disabled=disabled||api.busy();n.onclick=fn;return n;};
  const photo=(v,cls)=>{if(!v.image)return el("span","Sem imagem","muted");const img=el("img",null,cls||"thumb");img.src=I.src(v.image);img.alt="Embalagem cadastrada de "+C.label(v);img.loading="lazy";return img;};
- function field(p,name,value="",type="text"){const l=el("label",name),x=el(type==="textarea"?"textarea":"input");if(type!=="textarea")x.type=type;x.value=value??"";l.append(x);p.append(l);return x;}
- function select(p,name,options,value){const l=el("label",name),s=el("select");for(const [id,t] of options){const o=el("option",t);o.value=id;s.append(o);}s.value=value??"";l.append(s);p.append(l);return s;}
+ function field(p,name,value="",type="text"){const l=el("label",name),x=el(type==="textarea"?"textarea":"input");if(type!=="textarea")x.type=type;x.setAttribute("aria-label",name);x.value=value??"";l.append(x);p.append(l);return x;}
+ function select(p,name,options,value){const l=el("label",name),s=el("select");s.setAttribute("aria-label",name);for(const [id,t] of options){const o=el("option",t);o.value=id;s.append(o);}s.value=value??"";l.append(s);p.append(l);return s;}
  function dialog(title){const d=el("dialog"),h=el("h2",title);d.append(h);document.body.append(d);d.addEventListener("close",()=>d.remove());d.showModal();return d;}
  function edit(item,copy=false,target=null,repeatDefault=false){
  const d=dialog(item&&!copy?"Editar produto":"Novo produto"),form=el("form",null,"catalog-form");d.append(form);
