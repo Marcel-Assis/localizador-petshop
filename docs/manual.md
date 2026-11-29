@@ -66,3 +66,6 @@ Clique na posição empilhada para abrir as ações. Tirar da pilha move somente
 
 ## Editar e excluir no Catálogo
 Pesquise o produto e use Editar para alterar dados ou foto, ou Excluir para remover o cadastro, histórico e todas as suas localizações. A confirmação informa o produto e a quantidade de vínculos. As estantes, posições e demais cadastros não são excluídos. Arquivar é alternativa para ocultar sem apagar. Desfazer e Refazer ficam disponíveis na aba Catálogo durante a sessão, com salvamento automático. Após fechar o aplicativo, utilize backups se necessário; mantenha cópia externa de db.
+
+## Trocar prateleiras
+Na Organização, selecione a prateleira de origem e clique em Trocar prateleiras. Por padrão, troque o conteúdo com a prateleira de destino: os nomes e a ordem física ficam no lugar; todos os produtos, posições e pilhas trocam de prateleira, inclusive se uma estiver vazia. A outra opção, Ordem física das prateleiras, troca os níveis dentro da mesma estante, levando nomes e conteúdo juntos. Confira a prévia e confirme. A troca é salva automaticamente e pode ser desfeita na sessão. Nenhum produto é excluído ou duplicado.
