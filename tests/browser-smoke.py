@@ -43,7 +43,7 @@ with sync_playwright() as p:
     expect(page.locator("link[rel=icon]")).to_have_attribute("href","assets/favicon.svg")
     expect(page.locator(".brand-mark")).to_be_visible()
     assert page.locator(".brand-mark").evaluate("(img) => img.complete && img.naturalWidth > 0")
-    expect(page.get_by_role("button",name="Começar configuração")).to_be_visible()
+    expect(page.get_by_role("button",name="Conectar catálogo")).to_be_visible()
     expect(page.get_by_role("button",name="Importar JSON")).to_be_hidden()
     page.locator("#themeToggle").click()
     theme = page.locator("html").get_attribute("data-theme")
@@ -62,10 +62,17 @@ with sync_playwright() as p:
     search = page.locator("#globalSearch")
     expect(page.locator(".home-prompt")).to_be_visible()
     expect(page.locator(".catalog-results .catalog-row")).to_have_count(3)
-    expect(page.locator(".locator-detail")).to_contain_text("Nenhum produto selecionado")
+    expect(page.locator(".locator-detail")).to_contain_text("Selecione um produto para destacar")
     search.fill("Medicamento fictício")
     expect(page.locator(".located-space")).to_contain_text("LOCALIZADO")
-    expect(page.locator(".price-block")).to_be_visible()
+    expect(page.locator(".catalog-results .is-selected .result-price")).to_be_visible()
+    expect(page.locator(".locator-detail .price-block")).to_have_count(0)
+    expect(page.locator(".locator-detail .map-target")).to_have_count(1)
+    fixture=json.loads((ROOT / "exemplos/petshop.exemplo.json").read_text(encoding="utf-8"))
+    target_id=page.locator(".map-target").get_attribute("data-structure-id")
+    target=next(s for s in fixture["structures"] if s["id"]==target_id)
+    expect(page.locator(".locator-detail .map-structure")).to_have_count(sum(s["sectorId"]==target["sectorId"] for s in fixture["structures"]))
+    expect(page.locator(".lookup-center .locator-plan")).to_have_count(0)
     expect(page.locator(".location-path")).to_be_visible()
     expect(page.locator(".lookup-workspace")).to_have_class("lookup-workspace operational has-selection")
     expect(page.locator(".catalog-results")).to_be_visible()
@@ -86,8 +93,8 @@ with sync_playwright() as p:
     page.set_viewport_size({"width":900,"height":900})
     expect(page.locator(".located-space")).to_be_visible()
     page.set_viewport_size({"width":1440,"height":900})
-    page.locator(".locator-grid").get_by_role("button", name="Aumentar zoom").click()
-    expect(page.locator(".locator-grid .map-tools span")).to_have_text("125%")
+    page.locator(".locator-detail").get_by_role("button", name="Aumentar zoom").click()
+    expect(page.locator(".locator-detail .map-tools span")).to_have_text("125%")
     page.get_by_role("button",name="Limpar",exact=True).click()
     expect(search).to_have_value("")
     search.fill("xzz inexistente")
@@ -318,8 +325,11 @@ with sync_playwright() as p:
         # The file handles are real OPFS handles; the native picker is not automated.
         page.evaluate("""async () => {
           const root=await navigator.storage.getDirectory();
-          window.testAutoDir=await root.getDirectoryHandle("ui-autosave-"+PetModel.uid(),{create:true});
-          window.showDirectoryPicker=async()=>window.testAutoDir;
+          window.testProject=await root.getDirectoryHandle("ui-autosave-"+PetModel.uid(),{create:true});
+          await window.testProject.getFileHandle("index.html",{create:true});
+          await window.testProject.getDirectoryHandle("js",{create:true});
+          window.testAutoDir=await window.testProject.getDirectoryHandle("db",{create:true});
+          window.showDirectoryPicker=async()=>window.testProject;
         }""")
         page.locator("#quickNew").click()
         expect(page.locator("#saveState")).to_have_text("Salvo")
@@ -345,7 +355,17 @@ with sync_playwright() as p:
         assert page.evaluate("async()=> (await PetStorage.open(window.testAutoDir)).data.items[0].priceCents") == 1590
         expect(page.locator("#save")).to_be_hidden()
         assert page.evaluate("async()=> (await PetStorage.listBackups(window.testAutoDir)).length") >= 3
-        print("Autosave pela interface aprovado: estante, cadastro, edição e backups.",flush=True)
+        assert page.evaluate("""async()=>{const project=await PetDB.recall();return await project.isSameEntry(window.testProject)}""")
+        assert page.evaluate("""async()=>{try{await window.testProject.getFileHandle("petshop.json");return false}catch(e){return e.name==="NotFoundError"}}""")
+        assert page.evaluate("""async()=>{const r=await PetDB.projectDb(window.testProject,false);return r.data.items[0].priceCents===1590}""")
+        print("Autosave em db aprovado: estante, cadastro, edição e backups.",flush=True)
+        # Existing root file must not be silently treated as an empty new catalog.
+        assert page.evaluate("""async()=>{const root=await navigator.storage.getDirectory();const project=await root.getDirectoryHandle("legacy-"+PetModel.uid(),{create:true});await project.getFileHandle("index.html",{create:true});await project.getDirectoryHandle("js",{create:true});const h=await project.getFileHandle("petshop.json",{create:true});const w=await h.createWritable();await w.write(PetModel.serialize(PetModel.empty()));await w.close();try{await PetDB.projectDb(project);return false}catch(e){const copy=await PetDB.projectDb(project,true,true);return !copy.data && (await h.getFile()).size>0}}""")
+        # If retained permission is granted, reloading automatically opens existing db.
+        if page.evaluate("async()=>PetDB.granted(await PetDB.recall())"):
+            page.reload()
+            expect(page.locator("#saveState")).to_have_text("Salvo")
+            expect(page.locator("#summary")).to_contain_text("1 itens")
     print("Armazenamento real no navegador isolado:",storage_result,flush=True)
     assert not errors, errors
     context.close()
