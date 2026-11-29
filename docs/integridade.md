@@ -25,3 +25,6 @@ Restaurar: selecionar cópia, validar, mostrar data/revisão e contagem de itens
 - Validar 1.000 itens fictícios e registrar resultados, limites e ambiente. Nenhum dado real antes de aprovação dos testes essenciais.
 
 Status: planejamento; nenhum mecanismo de recuperação definitiva implementado ou validado ainda. A retenção inicial é proposta configurável, não garantia de durabilidade.
+
+## Imagens de produtos
+A proposta inicial embute raster comprimido no JSON para que exportações e backups sejam autocontidos. Validar estrutura, MIME permitido, tamanho codificado/decodificado, dimensões e conteúdo raster antes de confirmar. Não aceitar URL remota, SVG/HTML ou dados arbitrários. Reencodar via canvas e descartar metadados; erro de processamento não substitui imagem anterior. Substituição/remoção somente ao confirmar edição; cadastro e foto gravados juntos. Recuperação de rascunho e backups incluem fotos; medir tamanho e latência e informar espaço necessário, especialmente retenção. Se escala tornar o arquivo impraticável, propor migração em cópia para ativos separados com manifesto e backup completo antes de alterar formato. Nenhum descarte silencioso. Evitar reencodar fotos em operações de layout. Ver docs/imagens.md.

@@ -13,6 +13,8 @@ Um computador, cerca de 100–300 medicamentos além de produtos. Estantes regul
 - Editor universal: criar, renomear, ordenar e excluir setores; adicionar, duplicar, mover e configurar estruturas (estante, balcão, expositor, freezer vertical/horizontal ou tipo livre), dimensões relativas, prateleiras/compartimentos, espaços flexíveis e vazios, movimentação/redimensionamento por mouse e controles acessíveis. Modelos iniciais editáveis, nunca restrições. Setor inicialmente vazio; nenhuma quantidade fixa de setores, estruturas ou prateleiras. Vários itens por espaço sem limite artificial. Freezer horizontal pode usar vista superior; demais estruturas inicialmente frontais, com orientação configurável. Alimentos congelados são itens comuns do catálogo; não há monitoramento de temperatura.
 - Excluir espaço/estrutura/setor exige realocação ou retirada dos vínculos, nunca exclusão automática do catálogo. Desfazer/refazer, confirmar ações destrutivas. Cadastro direto pelo mapa cria espaço/vínculo internamente.
 
+- Imagens opcionais por produto: colar captura com Ctrl+V diretamente no cadastro/edição via evento paste, selecionar arquivo e arrastar/soltar como alternativas; prévia, substituir, remover com confirmação e recorte simples previsto. Processamento e compressão local; sem consulta externa. Foto aparece nos resultados, detalhe ampliado e espaço correspondente no mapa de estante/balcão quando houver espaço; nome/apresentação sempre visíveis no detalhe. Espaço compartilhado mostra contagem ou miniaturas, e imagem exata do resultado selecionado; não inferir identidade/dosagem da foto. Mover item não altera imagem. Ver docs/imagens.md.
+
 ## Modelo JSON (proposta)
 Arquivo único: schemaVersion, revision, updatedAt, settings, sectors, structures, shelves, spaces, items, placements, priceHistory. Identificadores estáveis e referências validadas.
 - sectors: id, name, order, color (opcional). Setores físicos definidos pelo usuário, independentes de categorias de produtos; nenhuma associação obrigatória de categoria a espaço/estrutura/setor. Produtos de categorias distintas podem compartilhar inclusive o mesmo espaço. Cada setor tem uma planta {width, height, elements}; dimensões em unidades lógicas proporcionais, elementos opcionais (paredes/portas/referências) sem catálogo associado.
@@ -20,7 +22,7 @@ Arquivo único: schemaVersion, revision, updatedAt, settings, sectors, structure
 - shelves representam também níveis e compartimentos de estruturas não convencionais; nomes livres.
 - shelves: id, structureId, order, relativeHeight, name.
 - spaces: id, shelfId, order, relativeWidth, color, label. Sem associações = vazio.
-- items: id, type (medicine/product), name, strength, activeIngredient, manufacturer, category, presentation, barcode (string), notes, referenceColor, priceCents (inteiro não negativo ou null), priceUpdatedAt (ISO ou null), updatedAt.
+- items: id, type (medicine/product), name, strength, activeIngredient, manufacturer, category, presentation, barcode (string), notes, referenceColor, image (null ou objeto raster embutido conforme docs/imagens.md), priceCents (inteiro não negativo ou null), priceUpdatedAt (ISO ou null), updatedAt.
 - placements: id, itemId, spaceId; par item/espaço único; múltiplas localizações.
 - priceHistory: itemId, oldPriceCents, newPriceCents, changedAt. Apenas alterações efetivas.
 - Nome/tipo obrigatórios; outros campos opcionais. Diferenciar apresentações, inclusive peso/volume/tamanho e sabor quando aplicável; reutilizar presentation e strength ou atributo de variação opcional, sem campos obrigatórios por categoria. Preço em BRL por apresentação cadastrada; zero diferente de desconhecido. Não inferir preço ou dados farmacológicos.
@@ -32,7 +34,7 @@ Validar versão, IDs, referências, dimensões e preços antes de carregar/salva
 Dados reais em pasta separada fora do Git, backups em mídia separada. Atualizar código sem sobrescrever dados. Repositório público.
 
 ## Fora do escopo
-Login, sincronização, estoque, vendas, emissão fiscal, IA, 3D, telemetria, CDN, APIs externas. Bibliotecas locais leves permitidas por decisão do usuário; preferir SVG/Pointer Events nativos inicialmente, avaliar biblioteca de interação apenas se demonstrar benefício. Nenhuma biblioteca escolhida ainda. Fotos e leitor de código de barras são evoluções possíveis.
+Login, sincronização, estoque, vendas, emissão fiscal, IA, 3D, telemetria, CDN, APIs externas. Bibliotecas locais leves permitidas por decisão do usuário; preferir SVG/Pointer Events nativos inicialmente, avaliar biblioteca de interação apenas se demonstrar benefício. Nenhuma biblioteca escolhida ainda. Fotos de referência do ambiente e leitor de código de barras são evoluções possíveis; imagens individuais de produtos fazem parte do escopo inicial.
 
 ## Pendências
 Dimensões e contagem de prateleiras na implantação; lado de observação dos balcões; dimensões e orientação física das plantas; configuração real dos demais setores e formatos dos equipamentos de congelados; nome definitivo; teste do salvamento no computador real. Histórico e edição em massa de preços ajustáveis após validação.

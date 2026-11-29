@@ -94,7 +94,8 @@
       "presentation": null,
       "barcode": null,
       "notes": null,
-      "referenceColor": null
+      "referenceColor": null,
+      "image": null
     },
     {
       "id": "item-demo-2",
@@ -110,7 +111,8 @@
       "presentation": "Pacote de 500 g",
       "barcode": null,
       "notes": null,
-      "referenceColor": null
+      "referenceColor": null,
+      "image": null
     },
     {
       "id": "item-demo-3",
@@ -126,7 +128,8 @@
       "presentation": "Pacote de 100 g",
       "barcode": null,
       "notes": null,
-      "referenceColor": null
+      "referenceColor": null,
+      "image": null
     }
   ],
   "placements": [

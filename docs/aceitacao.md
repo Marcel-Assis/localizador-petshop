@@ -23,3 +23,7 @@ Metas propostas, ainda não medidas.
 - [ ] Criar/editar planta de setor, adicionar estruturas em qualquer posição válida, girar, redimensionar, alinhar, ampliar, cancelar e desfazer; manter IDs, preços e vínculos. Alterar dimensão da planta sem deslocar silenciosamente estruturas para fora dela.
 - [ ] Persistir coordenadas, orientação e lado de acesso; localizar item na planta e abrir detalhe correto.
 - [ ] Executar testes de falha e recuperação descritos em docs/integridade.md antes de implantação real.
+
+- [ ] Capturar via Win+Shift+S e colar com Ctrl+V no cadastro e edição; testar arquivo e drop, texto normal, cancelamento, substituição, remoção, recorte e imagem inválida. Falha mantém cadastro e foto anterior.
+- [ ] Exibir foto exata da apresentação pesquisada em resultados, detalhe e espaço em estante/balcão, inclusive espaço compartilhado; sem foto manter rótulos e localização.
+- [ ] Exportar/importar/restaurar JSON incluindo fotos e metadados sem perda; medir tamanho, latência e consumo de memória com até 1.000 fotos fictícias e backups. Testar armazenamento insuficiente e imagens inválidas; não truncar catálogo nem descartar imagens silenciosamente.
