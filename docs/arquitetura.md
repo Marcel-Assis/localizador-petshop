@@ -22,7 +22,7 @@ Arquivo único: schemaVersion, revision, updatedAt, settings, sectors, structure
 - shelves representam também níveis e compartimentos de estruturas não convencionais; nomes livres.
 - shelves: id, structureId, order, relativeHeight, name.
 - spaces: id, shelfId, order, relativeWidth, color, label. Sem associações = vazio.
-- items: id, type (medicine/product), name, strength, activeIngredient, manufacturer, category, presentation, barcode (string), notes, referenceColor, image (null ou objeto raster embutido conforme docs/imagens.md), priceCents (inteiro não negativo ou null), priceUpdatedAt (ISO ou null), updatedAt.
+- items: id, type (medicine/product), name, strength, activeIngredient, manufacturer, category, presentation, barcode (string), notes, referenceColor, archivedAt (opcional, ISO ou null), image (null ou objeto raster embutido conforme docs/imagens.md), priceCents (inteiro não negativo ou null), priceUpdatedAt (ISO ou null), updatedAt.
 - placements: id, itemId, spaceId; par item/espaço único; múltiplas localizações.
 - priceHistory: itemId, oldPriceCents, newPriceCents, changedAt. Apenas alterações efetivas.
 - Nome/tipo obrigatórios; outros campos opcionais. Diferenciar apresentações, inclusive peso/volume/tamanho e sabor quando aplicável; reutilizar presentation e strength ou atributo de variação opcional, sem campos obrigatórios por categoria. Preço em BRL por apresentação cadastrada; zero diferente de desconhecido. Não inferir preço ou dados farmacológicos.
@@ -38,3 +38,5 @@ Login, sincronização, estoque, vendas, emissão fiscal, IA, 3D, telemetria, CD
 
 ## Pendências
 Dimensões e contagem de prateleiras na implantação; lado de observação dos balcões; dimensões e orientação física das plantas; configuração real dos demais setores e formatos dos equipamentos de congelados; nome definitivo; teste do salvamento no computador real. Histórico e edição em massa de preços ajustáveis após validação.
+
+Arquivamento reversível: produtos arquivados permanecem no JSON com preço, foto e associações, são ocultados da busca operacional padrão e podem ser reativados. A exclusão definitiva não é oferecida na UI nesta fase.

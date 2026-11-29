@@ -34,6 +34,10 @@ const testarCatalogo = (async function(M,L,C,fixture){
  await reject(()=>M.transact(a,x=>C.save(x,id,{name:"Apoquel",type:"medicine",priceCents:-1})));
  await reject(()=>M.transact(a,x=>C.save(x,id,{name:"Apoquel",type:"medicine",priceCents:1,image:{mime:"image/svg+xml",base64:"AAAA",width:1,height:1,byteLength:3}})));
  ok(C.money(null)!==C.money(0),"unknown not zero");
+ const archived=M.transact(many,x=>C.archive(x,id));ok(C.search(archived,"Apoquel").length===0&&C.search(archived,"Apoquel",true)[0].id===id,"archive filters");
+ ok(JSON.stringify(archived.placements)===JSON.stringify(many.placements)&&JSON.stringify(archived.priceHistory)===JSON.stringify(many.priceHistory),"archive retains relations");
+ const reactivated=M.transact(archived,x=>C.archive(x,id,false));ok(C.search(reactivated,"Apoquel")[0].id===id&&C.locations(reactivated,id).length===2,"reactivate");
+ await reject(()=>M.transact(archived,x=>{L.find(x.items,id).archivedAt="invalid";}));
  const big=M.transact(d,x=>{for(let i=0;i<1000;i++)C.save(x,null,{name:"Produto fictício "+i,type:"product",priceCents:i});});
  ok(C.search(big,"produto fictício 999").some(v=>v.name==="Produto fictício 999"),"1000 items search");
  return count;
