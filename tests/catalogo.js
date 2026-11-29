@@ -9,6 +9,8 @@ const testarCatalogo = (async function(M,L,C,fixture){
  ok(C.search(a,"000123")[0].id===id,"barcode search");
  ok(C.search(a,"zoetis")[0].id===id&&C.search(a,"oclacitinib")[0].id===id,"manufacturer and ingredient");
  ok(C.search(a,"no-match").length===0,"no match");
+ const variants=M.transact(a,x=>{C.save(x,null,{name:"Apoquel",type:"medicine",strength:"116 mg",priceCents:null});C.save(x,null,{name:"Apoquel",type:"medicine",strength:"160 mg",priceCents:null});});
+ ok(C.search(variants,"apoquel 16mg").length===1&&C.search(variants,"apoquel 16mg")[0].id===id,"no larger strength match");
  ok(C.duplicates(a,{name:"Apoquel",strength:"16 mg"}).length===1,"duplicate name");
  ok(C.duplicates(a,{name:"Outros",barcode:"000123"}).length===1,"duplicate barcode");
  ok(C.duplicates(a,{name:"Apoquel",strength:"16 mg"},id).length===0,"self excluded");
