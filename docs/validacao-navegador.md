@@ -13,3 +13,5 @@ Status: roteiro preparado, execução real pendente. Nenhum dado operacional ant
 Teste de desenvolvimento opcional: com Python Playwright e Chromium instalados, executar python tests/browser-smoke.py (CHROMIUM_PATH opcional). Sem servidor. Roteiro automatizado cobre importação, busca, zoom, cadastro direto, paste sintético, recorte e exportação. Ainda não executado. Não substitui testes manuais de autorização de pasta, disco real, backup, clipboard do Windows e recuperação.
 
 8. Adicionar/editar referências e verificar no localizador; realocar um vínculo e todos de um espaço, testar duplicidade e desfazer; conferir filtro Sem localização e exportar backup individual. Nenhuma exclusão automática.
+
+Lote 8: workflow Validação leve roda apenas em PRs com mudanças na aplicação, testes, fixtures ou no próprio workflow; também permite execução manual quando disponível na branch padrão. Um único job Chromium, sem build do aplicativo. Verifique o resultado real do job no PR. O teste automatizado não cobre o seletor nativo de pasta do Windows, permissões revogadas nem recuperação real após queda de energia.
