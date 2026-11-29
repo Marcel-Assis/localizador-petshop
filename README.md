@@ -1,6 +1,6 @@
 # Pet Localiza (nome provisório)
 
-Localizador visual offline de medicamentos e quaisquer produtos para petshops, com setores e estruturas personalizáveis (estantes, balcões, expositores e freezers). Um computador, sem servidor, frameworks ou banco online. Não é sistema de estoque ou caixa.
+Localizador visual offline de medicamentos e quaisquer produtos para petshops, com plantas editáveis de ambientes físicos e estruturas personalizáveis (estantes, balcões, expositores e freezers). Um computador, sem servidor obrigatório ou banco online; bibliotecas locais leves quando justificadas. Não é sistema de estoque ou caixa.
 
 ## Estado
 Planejamento consolidado. Prova de conceito de persistência em [prototipos/persistencia.html](prototipos/persistencia.html). Baixe o código, extraia e abra a página localmente no Chrome ou Edge; use somente dados fictícios nesta etapa.

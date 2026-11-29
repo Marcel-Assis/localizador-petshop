@@ -5,9 +5,9 @@ Atualizado: 29/11/2026.
 Repositório público criado pelo usuário: Marcel-Assis/localizador-petshop, main. Planejamento consolidado. Lote 1 inclui documentação e protótipo de persistência. Não há aplicativo definitivo. Validação em navegador real pendente.
 
 ## Decisões
-- HTML/CSS/JS/JSON offline, computador único, sem dependências.
-- Parede panorâmica de estantes e dois balcões expositores dentro do setor de medicamentos; demais setores e estruturas livres. Mapa 2D híbrido, blocos e cores opcionais; vista superior opcional para freezer horizontal.
-- Escopo ampliado a fraldas, rações, petiscos, congelados e quaisquer produtos. Setores e estruturas ilimitados por regra de negócio, criados pelo usuário; busca global, categorias independentes de setores; mover estruturas preserva vínculos.
+- HTML/CSS/JS/JSON offline, computador único; bibliotecas locais leves permitidas quando justificadas. Sem CDN, servidor obrigatório ou internet.
+- Parede panorâmica de estantes e dois balcões expositores dentro do setor de medicamentos; demais setores físicos opcionais e estruturas livres. Planta 2D superior editável por setor; geometria independente de prateleiras e produtos. Mapa 2D híbrido, blocos e cores opcionais; vista superior opcional para freezer horizontal.
+- Escopo ampliado a fraldas, rações, petiscos, congelados e quaisquer produtos. Setores e estruturas ilimitados por regra de negócio, criados pelo usuário; busca global, categorias independentes de setores, estruturas e espaços (mistura irrestrita); mover estruturas preserva vínculos.
 - Catálogo independente, associações a espaços virtuais, múltiplas localizações, medicamentos e produtos, preços opcionais BRL.
 - Nome provisório Pet Localiza. GitHub público por decisão do usuário; dados reais fora do Git. Licença não definida.
 - Não alterar a organização física.
@@ -15,13 +15,15 @@ Repositório público criado pelo usuário: Marcel-Assis/localizador-petshop, ma
 ## Lotes
 - [x] 0: requisitos e UX.
 - [ ] 1: documentação e prova de persistência file://. Protótipo escrito; testar Chrome/Edge, permissão, gravação, reabertura, fallback. Protótipo utiliza formato descartável, não esquema definitivo.
-- [ ] 2: interface, modelo versionado, validação, mapa geral por setores e detalhe.
-- [ ] 3: editor de setores e estruturas universais, CRUD, associações, cadastro rápido/em massa, desfazer/refazer.
+- [ ] 2: interface, modelo versionado, validação, planta geral editável por setor e detalhe; implementar núcleo de integridade/persistência desde o início.
+- [ ] 3: editor de planta, setores e estruturas universais, CRUD, associações, cadastro rápido/em massa, desfazer/refazer.
 - [ ] 4: busca, destaque, referências, zoom, atalhos, preços.
-- [ ] 5: backups, restauração, recuperação, testes integrados e manual.
+- [ ] 5: regressão de backups, restauração, recuperação, testes integrados e manual (proteções básicas entram nos lotes iniciais).
 - [ ] 6: piloto no petshop, ajustes e distribuição local.
 
 ## Registro
 29/11/2026 — Lote 1: documentação inicial, exemplo fictício e prova de conceito isolada. Não há teste de navegador executado. Próxima ação: abrir protótipo via file://, gravar novo arquivo, modificar e gravar novamente, reabrir, conferir conteúdo e fallback. Não usar dados reais. Depois implementar persistência definitiva com validação integral e backups.
 
 29/11/2026 — Refinamento do escopo: usuário pediu estantes e prateleiras personalizáveis para outras áreas do petshop. Modelo de dados proposto passou a incluir setores, tipos editáveis de estruturas, vista frontal/superior e compartimentos. Exemplo fictício atualizado; ainda sem implementação do editor. Nenhuma nova validação de navegador executada.
+
+29/11/2026 — Usuário esclareceu que categorias ficam misturadas, solicitou edição da planta do setor, autorizou bibliotecas pertinentes e priorizou evitar perda de dados. Documentados planta com coordenadas independentes, setores físicos opcionais, mistura irrestrita, regras de persistência e recuperação. Exemplo de esquema atualizado. Não há implementação definitiva da planta nem testes reais de falhas; protótipo anterior permanece isolado. Próximo lote: modelo validado e núcleo de persistência antes do editor, prova de gravação/recuperação local.

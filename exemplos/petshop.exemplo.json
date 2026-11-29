@@ -11,13 +11,19 @@
       "name": "Estante exemplo",
       "type": "shelf",
       "order": 0,
-      "row": "wall",
       "relativeWidth": 1,
       "relativeHeight": 1,
-      "position": 0,
       "color": null,
       "sectorId": "sector-demo-1",
-      "view": "front"
+      "view": "front",
+      "footprint": {
+        "x": 100,
+        "y": 100,
+        "width": 250,
+        "depth": 90,
+        "rotation": 0,
+        "accessSide": "bottom"
+      }
     },
     {
       "id": "structure-demo-2",
@@ -25,12 +31,18 @@
       "name": "Freezer fictício",
       "type": "freezerHorizontal",
       "order": 0,
-      "row": "principal",
       "relativeWidth": 1,
       "relativeHeight": 1,
-      "position": 0,
       "color": null,
-      "view": "top"
+      "view": "top",
+      "footprint": {
+        "x": 100,
+        "y": 100,
+        "width": 300,
+        "depth": 150,
+        "rotation": 0,
+        "accessSide": "bottom"
+      }
     }
   ],
   "shelves": [
@@ -78,7 +90,7 @@
       "updatedAt": "2026-11-29T12:00:00Z",
       "activeIngredient": null,
       "manufacturer": null,
-      "category": null,
+      "category": "Medicamentos (fictício)",
       "presentation": null,
       "barcode": null,
       "notes": null,
@@ -99,6 +111,22 @@
       "barcode": null,
       "notes": null,
       "referenceColor": null
+    },
+    {
+      "id": "item-demo-3",
+      "type": "product",
+      "name": "Petisco fictício",
+      "strength": null,
+      "priceCents": null,
+      "priceUpdatedAt": null,
+      "updatedAt": "2026-11-29T12:00:00Z",
+      "activeIngredient": null,
+      "manufacturer": null,
+      "category": "Petiscos",
+      "presentation": "Pacote de 100 g",
+      "barcode": null,
+      "notes": null,
+      "referenceColor": null
     }
   ],
   "placements": [
@@ -111,6 +139,11 @@
       "id": "placement-demo-2",
       "itemId": "item-demo-2",
       "spaceId": "space-demo-2"
+    },
+    {
+      "id": "placement-demo-3",
+      "itemId": "item-demo-3",
+      "spaceId": "space-demo-1"
     }
   ],
   "priceHistory": [
@@ -124,15 +157,25 @@
   "sectors": [
     {
       "id": "sector-demo-1",
-      "name": "Medicamentos (exemplo)",
+      "name": "Salão exemplo",
       "order": 0,
-      "color": null
+      "color": null,
+      "plan": {
+        "width": 1000,
+        "height": 700,
+        "elements": []
+      }
     },
     {
       "id": "sector-demo-2",
-      "name": "Congelados (exemplo)",
+      "name": "Área auxiliar exemplo",
       "order": 1,
-      "color": null
+      "color": null,
+      "plan": {
+        "width": 1000,
+        "height": 700,
+        "elements": []
+      }
     }
   ]
 }

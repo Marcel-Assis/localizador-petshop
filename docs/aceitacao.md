@@ -18,3 +18,8 @@ Metas propostas, ainda não medidas.
 
 - [ ] Iniciar ambiente vazio; cadastrar setor com nome livre, mover estrutura entre setores preservando IDs, preços e associações; duplicar estrutura vazia com IDs novos; excluir setor ocupado com realocação ou retirada de vínculos, sem apagar catálogo.
 - [ ] Configurar freezer horizontal em vista superior, com compartimentos; exibir localização correta de alimentos congelados. Confirmar orientação física escolhida pelo usuário.
+
+- [ ] Criar um único setor para todo o petshop, misturar categorias na mesma prateleira e espaço; alterar categoria sem mudar localização; busca global.
+- [ ] Criar/editar planta de setor, adicionar estruturas em qualquer posição válida, girar, redimensionar, alinhar, ampliar, cancelar e desfazer; manter IDs, preços e vínculos. Alterar dimensão da planta sem deslocar silenciosamente estruturas para fora dela.
+- [ ] Persistir coordenadas, orientação e lado de acesso; localizar item na planta e abrir detalhe correto.
+- [ ] Executar testes de falha e recuperação descritos em docs/integridade.md antes de implantação real.
