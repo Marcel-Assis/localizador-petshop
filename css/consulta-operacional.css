@@ -62,3 +62,12 @@ body[data-screen=search][data-ready=true] #catalog{flex:1;min-height:0;display:f
 @media(min-width:1050px){body[data-screen=search][data-ready=true]{height:100dvh;overflow:hidden}body[data-screen=search][data-ready=true] .app-header{flex:none;position:static}body[data-screen=search][data-ready=true] .app-main{overflow:hidden}}
 @media(max-width:1049px){#catalog[data-mode=search] .lookup-workspace.operational{grid-template-columns:minmax(210px,32fr) minmax(0,68fr)!important}#catalog[data-mode=search] .lookup-sidebar{grid-row:1/3}#catalog[data-mode=search] .lookup-sidebar .catalog-results{max-height:65vh}#catalog[data-mode=search] .locator-detail{border-left:0;border-top:1px solid var(--line)}#catalog[data-mode=search] .lookup-center{min-height:320px}#catalog[data-mode=search] .locator-grid .shelf-scroll{max-height:360px}#catalog[data-mode=search] .located-title .detail-photo{height:150px}}
 @media(max-width:640px){#catalog[data-mode=search] .lookup-workspace.operational{grid-template-columns:minmax(0,1fr)!important}#catalog[data-mode=search] .lookup-sidebar{grid-row:auto;border-right:0;border-bottom:1px solid var(--line)}#catalog[data-mode=search] .lookup-sidebar .catalog-results{max-height:32vh}#catalog[data-mode=search] .lookup-center{min-height:250px}#catalog[data-mode=search] .locator-detail{border-top:1px solid var(--line)}}
+
+/* Both modes share theme-safe search; catalog previously retained a white sticky toolbar. */
+#catalog[data-mode=catalog] .catalog-bar{background:var(--surface);box-shadow:none;max-width:100%;padding:0 0 8px;position:static}
+#catalog[data-mode=catalog] .catalog-actions{background:transparent}
+#catalog[data-mode=catalog] .search-line{background:var(--surface-2);box-shadow:none;border:1px solid var(--line);border-radius:10px;flex-wrap:nowrap}
+#catalog[data-mode=catalog] .search-line:focus-within{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+#catalog[data-mode=catalog] .search-line input{background:transparent;border:0;outline:0;box-shadow:none;min-width:0;width:0;flex:1 1 0!important;color:var(--ink)}
+#catalog[data-mode=catalog] .search-line input:focus,#catalog[data-mode=catalog] .search-line input:focus-visible{border:0;outline:none;box-shadow:none}
+#catalog[data-mode=catalog] .search-line input::-webkit-search-cancel-button{display:none}
