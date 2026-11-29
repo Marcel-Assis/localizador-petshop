@@ -48,3 +48,9 @@ Em Localizar, a estante aparece de cima para baixo com todos os níveis, inclusi
 
 ## Dados no projeto e planta lateral
 Selecione Conectar catálogo e autorize a pasta do Pet Localiza que contém index.html e js. O sistema usa db/petshop.json e db/backups/. Não selecione db diretamente. Quando o navegador conservar a autorização, o catálogo será reaberto automaticamente; caso contrário reconecte a pasta. Para migrar um catálogo antigo, importe seu JSON e use Definir local de salvamento, selecionando a raiz do projeto com db vazio; o original fica intacto. Ao atualizar, preserve db inteiro e faça cópia externa. Na home, consulte foto e preço à esquerda, estante no centro e mapa completo do ambiente à direita; a estrutura selecionada fica destacada.
+
+## Reordenar produtos na prateleira
+Na Organização, selecione a prateleira. Arraste o cartão de uma posição sobre outro para deslocá-lo e reorganizar a sequência; ou use ← / → abaixo de cada cartão. Todos os produtos que compartilham a posição se movem juntos, preservando vínculos, preço e imagem. As setas nos extremos ficam desabilitadas. A alteração é gravada automaticamente quando o catálogo está conectado. Desfazer restaura a ordem anterior. Para mover entre prateleiras, continue usando Mover.
+
+## Edição operacional
+Abra index.html normalmente. O aviso de teste e a opção de experimentar sem configurar aparecem somente com ?piloto=1. Use o modo piloto em uma cópia separada do projeto, nunca sobre o db real. Antes de usar a edição operacional com dados reais, confira a autorização, a gravação/reabertura e a recuperação no Windows e mantenha cópia externa.
