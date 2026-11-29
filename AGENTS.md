@@ -38,3 +38,5 @@ Leia docs/arquitetura.md, docs/execucao.md e docs/aceitacao.md antes de alterar 
 - Catálogo deve oferecer Editar, Excluir (confirmação explícita de impacto), Arquivar e Desfazer/Refazer diretamente, sem depender da aba Organização. Exclusão remove apenas o produto escolhido e referências; preserva estrutura física e demais cadastros. Histórico de sessão não é recuperação permanente. Manter consulta sem controles administrativos.
 
 - Troca de prateleiras deve ser atômica e reversível: conteúdo troca somente shelfId dos espaços (IDs, posições, pilhas e vínculos intactos), ordem física troca níveis na mesma estante. Confirmar origem/destino e mostrar impacto; sem migração automática ou cópia de produto.
+
+- Posições vazias: limpeza explícita por prateleira ou posição, somente sem vínculos, com confirmação e renumeração estável. + Adicionar produto reutiliza a primeira vazia; + entre cartões insere. Após edição, remover apenas origens afetadas recém-esvaziadas sem personalização; não limpar dados no carregamento nem excluir espaços ocupados/arquivados. Preservar IDs, produtos, pilhas, fotos, preços, undo e autosave.

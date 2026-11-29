@@ -226,3 +226,6 @@ body[data-edition=production][data-screen=search]:has(#saveState[data-state=save
 
 /* Troca de prateleiras: operação única e prévia antes de aplicar. */
 .shelf-swap-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 auto 12px;max-width:920px}.shelf-swap-bar button{color:var(--accent-ink);background:var(--accent-soft);border-color:var(--accent);font-size:13px}.shelf-swap-dialog{width:min(560px,92vw);max-width:92vw}.shelf-swap-dialog>label{display:grid;gap:5px;margin:10px 0;min-width:0}.shelf-swap-dialog select{width:100%;min-width:0}.shelf-swap-preview{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:12px;margin:12px 0;overflow-wrap:anywhere}.shelf-swap-preview p{margin:6px 0;font-size:13px}.shelf-swap-dialog>.fields{justify-content:flex-end}
+
+/* Empty slots can be filled or removed without touching occupied positions. */
+.empty-space-tools{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:4px 0 8px}.empty-space-tools button,.guided-editor .position-card .remove-empty-space{color:var(--danger);font-size:11px;min-height:30px;padding:4px 7px;white-space:normal;line-height:1.25}.guided-editor .position-card .remove-empty-space{border-color:var(--line)}
