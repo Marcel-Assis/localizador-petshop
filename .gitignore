@@ -1,0 +1,8 @@
+/dados/
+/backups/
+/local-data/
+*.local.json
+*.backup.json
+*.DS_Store
+.DS_Store
+Thumbs.db

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "revision": 0,
+  "updatedAt": "2026-11-29T12:00:00Z",
+  "settings": {
+    "currency": "BRL"
+  },
+  "structures": [
+    {
+      "id": "structure-demo-1",
+      "name": "Estante exemplo",
+      "type": "shelf",
+      "order": 0,
+      "row": "wall",
+      "relativeWidth": 1,
+      "relativeHeight": 1,
+      "position": 0,
+      "color": null
+    }
+  ],
+  "shelves": [
+    {
+      "id": "shelf-demo-1",
+      "structureId": "structure-demo-1",
+      "order": 0,
+      "relativeHeight": 1,
+      "name": "Prateleira 1"
+    }
+  ],
+  "spaces": [
+    {
+      "id": "space-demo-1",
+      "shelfId": "shelf-demo-1",
+      "order": 0,
+      "relativeWidth": 1,
+      "color": null,
+      "label": null
+    }
+  ],
+  "items": [
+    {
+      "id": "item-demo-1",
+      "type": "medicine",
+      "name": "Medicamento fictício",
+      "strength": "10 mg",
+      "priceCents": 2590,
+      "priceUpdatedAt": "2026-11-29T12:00:00Z",
+      "updatedAt": "2026-11-29T12:00:00Z",
+      "activeIngredient": null,
+      "manufacturer": null,
+      "category": null,
+      "presentation": null,
+      "barcode": null,
+      "notes": null,
+      "referenceColor": null
+    }
+  ],
+  "placements": [
+    {
+      "itemId": "item-demo-1",
+      "spaceId": "space-demo-1",
+      "id": "placement-demo-1"
+    }
+  ],
+  "priceHistory": [
+    {
+      "itemId": "item-demo-1",
+      "newPriceCents": 2590,
+      "changedAt": "2026-11-29T12:00:00Z",
+      "oldPriceCents": null
+    }
+  ]
+}

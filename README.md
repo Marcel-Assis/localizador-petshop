@@ -1,2 +1,13 @@
-# localizador-petshop
-Localizador visual offline de medicamentos e produtos para petshops.
+# Pet Localiza (nome provisório)
+
+Localizador visual offline de medicamentos e produtos para petshops. Um computador, sem servidor, frameworks ou banco online. Não é sistema de estoque ou caixa.
+
+## Estado
+Planejamento consolidado. Prova de conceito de persistência em [prototipos/persistencia.html](prototipos/persistencia.html). Baixe o código, extraia e abra a página localmente no Chrome ou Edge; use somente dados fictícios nesta etapa.
+
+- [Arquitetura](docs/arquitetura.md)
+- [Documento vivo](docs/execucao.md)
+- [Critérios de aceitação](docs/aceitacao.md)
+- [Orientações para agentes](AGENTS.md)
+
+Repositório público: somente código, documentação e dados fictícios. Mantenha dados reais e backups em pasta separada, fora da cópia do Git. Nenhuma licença de distribuição foi definida ainda.
