@@ -19,7 +19,7 @@ with sync_playwright() as p:
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("dialog", lambda dialog: dialog.accept())
     page.goto((ROOT / "tests/index.html").as_uri())
-    expect(page.locator("#result")).to_contain_text("106 verificações aprovadas")
+    expect(page.locator("#result")).to_contain_text("126 verificações aprovadas")
     page.goto((ROOT / "index.html").as_uri())
     page.locator("#import").set_input_files(ROOT / "exemplos/petshop.exemplo.json")
     expect(page.locator("#summary")).to_contain_text("3 itens")
@@ -33,6 +33,10 @@ with sync_playwright() as p:
     expect(page.locator(".locate-item")).to_have_count(1)
     search.fill("")
     page.locator(".admin-editor > summary").click()
+    page.get_by_role("button", name="Adicionar referência").click()
+    expect(page.get_by_label("Referência", exact=True)).to_have_value(
+        page.get_by_label("Referência", exact=True).locator("option").first.get_attribute("value")
+    )
     page.get_by_role("button", name="Cadastrar em novo espaço").click()
     modal = page.locator("dialog[open]").last
     modal.get_by_label("Nome comercial").fill("Produto teste navegador")
@@ -59,6 +63,9 @@ with sync_playwright() as p:
     expect(page.locator("#summary")).to_contain_text("4 itens")
     search.fill("Produto teste navegador")
     page.get_by_role("button",name="Localizar",exact=True).click()
+    expect(page.locator(".located-space img")).to_be_visible()
+    page.get_by_role("button",name="Realocar localização selecionada").click()
+    page.locator("dialog[open]").last.get_by_role("button",name="Confirmar movimentação").click()
     expect(page.locator(".located-space img")).to_be_visible()
     with page.expect_download() as download:
         page.locator("#export").click()

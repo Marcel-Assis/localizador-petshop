@@ -1,0 +1,33 @@
+# Manual de utilização — Pet Localiza
+
+**Versão de desenvolvimento. Use apenas dados fictícios até concluir o roteiro de validação.**
+
+## Instalação e primeiros passos
+1. Baixe o ZIP do repositório e extraia em uma pasta do aplicativo, por exemplo C:\PetLocaliza\app.
+2. Crie outra pasta para os dados, por exemplo C:\PetLocaliza\dados. Não coloque dados na pasta de código.
+3. Abra index.html no Chrome ou Edge. Clique em Abrir pasta de dados e autorize a pasta de dados. Se estiver vazia, confirme o novo documento. Salve para criar petshop.json.
+4. Ative Salvamento automático se disponível; caso contrário, utilize Salvar na pasta. A exportação manual é alternativa, mas um download solicitado não confirma a gravação.
+5. Não mova os dados para dentro do repositório público. Não publique preços, fotos ou cadastros do estabelecimento.
+
+## Configurar o espaço físico
+Abra Editar planta e estruturas. Crie um setor com nome livre (um único setor basta). Adicione estantes, balcões ou outros tipos. Arraste cada estrutura na planta; use a alça azul, rotação e campos numéricos para ajustar dimensões. A linha verde indica a face de acesso. Adicione referências como parede, porta e entrada com nome, posição e dimensões; são apenas visuais, sem produtos associados. Use +, −, setas e Ajustar para navegar na planta.
+Selecione uma estrutura e adicione prateleiras e espaços. Ajuste dimensões relativas e ordem. Não é necessário separar categorias. Para modificar dimensões do setor, use Aplicar setor; referências e estruturas fora da planta são rejeitadas.
+
+## Cadastro e imagens
+No catálogo, clique em Novo produto, informe nome, tipo e apresentação/dosagem, preço (ex.: 19,90) e dados opcionais. Para cadastrar pelo editor, selecione prateleira e Cadastrar em novo espaço ou selecione um espaço existente e Cadastrar produto neste espaço. Marque Continuar cadastrando neste local para repetir. O novo espaço fica ao final da prateleira.
+Para foto, pressione Win+Shift+S, selecione a captura e cole Ctrl+V dentro do cadastro. Confira a embalagem. Pode recortar arrastando na imagem e aplicando o recorte, ou selecionar arquivo. Confirme o cadastro para preservar a alteração. Não confie somente na foto para distinguir medicamentos.
+Cadastro em massa: um nome completo por linha, com revisão antes de aplicar. Preços em massa: confira e confirme a alteração.
+
+## Atendimento
+F2 foca a busca, Esc limpa. Pesquise nome, dosagem, fabricante, princípio ativo ou código de barras. Localizar abre a planta e a prateleira com destaque, preço e foto. Confirme apresentação e dosagem. Sugestões de grafia não são substituições farmacológicas. O sistema não informa estoque disponível.
+Use Sem localização para conferir produtos sem vínculos. Abra o produto e escolha Adicionar localização. Para mudar a posição, use Realocar localização selecionada; outras localizações continuam intactas. No editor é possível mover todas as associações de um espaço para outro. Se houver duplicidade de vínculo, o lote é rejeitado integralmente.
+Arquive produtos fora de uso; reative pelo filtro Arquivados. O catálogo conserva dados e vínculos. Excluir uma estrutura ou espaço não apaga os produtos; confira o impacto e a lista Sem localização. Desfazer/refazer atua sobre os últimos 30 estados da sessão.
+
+## Salvamento, recuperação e atualizações
+Confirme o status de gravação, especialmente antes de fechar. Se houver erro, não reinicie ou sobrescreva imediatamente: exporte a cópia pendente. A central de backups apresenta revisões, tamanho, validade e retenção sugerida; pode exportar uma cópia individual. Nenhuma cópia é apagada automaticamente. Faça cópias em outro dispositivo.
+Se o JSON principal estiver válido e sem edições pendentes, a restauração preserva a versão anterior. Se estiver corrompido, abra uma cópia independente e vincule uma pasta vazia distinta. O original permanece intacto. Rascunhos recuperáveis são auxiliares e não substituem o JSON.
+Para atualizar o código, feche o aplicativo após salvar e conferir backup. Extraia uma nova versão do código em outra pasta e abra os dados existentes. Não sobrescreva a pasta de dados. Versões anteriores do aplicativo podem rejeitar arquivos com novas referências da planta; não remova as referências para forçar abertura.
+Utilize uma aba apenas, especialmente sem Web Locks. Não apague o arquivo principal nem backups manualmente enquanto houver gravações.
+
+## Antes da implantação
+Execute [validação de navegador](validacao-navegador.md) e registre resultados. Ainda não há aprovação operacional nem teste completo de disco/clipboard no computador alvo. O aplicativo não garante proteção contra falha física do disco; mantenha cópia externa.

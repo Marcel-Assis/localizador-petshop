@@ -24,3 +24,6 @@ Abra uma pasta autorizada ou vincule um rascunho a uma pasta vazia, fora do repo
 
 ## Produtividade
 No editor, escolha a prateleira e clique em Cadastrar em novo espaço para acrescentar um produto na ordem física ou selecione um espaço e cadastre nele. A opção Continuar cadastrando neste local mantém o fluxo sequencial; cada produto é salvo como transação independente. Zoom e pan não alteram geometria. Arraste a alça azul da estrutura selecionada para redimensionar. Sugestões de grafia só aparecem sem correspondência normal e nunca para consultas com números; não são equivalência de medicamentos. Recorte visual: arraste sobre a prévia e confirme Aplicar recorte. [Smoke opcional de navegador](tests/browser-smoke.py) requer Python Playwright e Chromium apenas no ambiente de teste, não no aplicativo.
+
+## Operação e manual
+Referências físicas editáveis (paredes, portas, entradas, referências livres), filtro Sem localização com contagem, associação direta de produtos, realocação individual ou coletiva preservando os vínculos e exportação individual de backups. Consulte o [manual de utilização](docs/manual.md). Não usar dados reais antes de validar.

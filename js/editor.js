@@ -3,7 +3,7 @@
  const L=root.PetLayout,M=root.PetModel;
  const types={shelf:"Estante",counter:"Balcão expositor",display:"Expositor",freezerVertical:"Freezer vertical",freezerHorizontal:"Freezer horizontal",custom:"Personalizado"};
  function create(host,api){
- let sectorId,structureId,shelfId,spaceId;const views=new Map();
+ let sectorId,structureId,shelfId,spaceId;const views=new Map();let referenceId=null;
  const el=(tag,t,c)=>{const x=document.createElement(tag);if(t!=null)x.textContent=t;if(c)x.className=c;return x;};
  const button=(t,fn,disabled=false)=>{const b=el("button",t);b.type="button";b.disabled=disabled||api.busy();b.onclick=fn;return b;};
  const row=p=>{const r=el("div",null,"fields");p.append(r);return r;};
@@ -24,6 +24,7 @@
  const grid=el("div",null,"editor-grid"),left=el("div",null,"panel"),right=el("div",null,"panel");grid.append(left,right);host.append(grid);
  left.append(el("h3","Planta do setor"),el("p","Arraste a estrutura ou selecione e ajuste pelos campos. A linha verde indica a face de acesso.","muted"));
  const plan=svg("svg",{viewBox:"0 0 "+sector.plan.width+" "+sector.plan.height,class:"plan","aria-label":"Planta editável"});left.append(plan);if(!views.has(sectorId))views.set(sectorId,{zoom:1,x:0,y:0});root.PetMapView.mount(left,plan,sector.plan.width,sector.plan.height,views.get(sectorId));
+ for(const e of sector.plan.elements){const g=svg("g",{"pointer-events":"none"});g.append(svg("rect",{x:e.x,y:e.y,width:e.width,height:e.height,fill:e.type==="wall"?"#526775":e.type==="door"?"#f5d8a4":"#e1e9ed",stroke:"#718695","stroke-dasharray":e.type==="wall"?"none":"5 3"}));const t=svg("title",{});t.textContent=e.name;g.append(t);if(e.type!=="wall"){const l=svg("text",{x:e.x+e.width/2,y:e.y+e.height/2,"text-anchor":"middle","dominant-baseline":"middle","font-size":Math.min(14,e.height*.55),fill:"#203340"});l.textContent=e.name;g.append(l);}plan.append(g);}
  const transform=g=>"rotate("+g.rotation+" "+(g.x+g.width/2)+" "+(g.y+g.depth/2)+")";
  function point(e){const p=plan.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(plan.getScreenCTM().inverse());}
  for(const v of ss){const g=v.footprint,group=svg("g",{transform:transform(g),role:"button",tabindex:api.busy()?-1:0,"aria-label":v.name,"aria-pressed":v.id===structureId});
@@ -42,6 +43,10 @@
  }
  }
  if(ss.some((v,i)=>ss.slice(i+1).some(w=>L.overlap(v.footprint,w.footprint))))left.append(el("p","Possível sobreposição de estruturas.","warning"));
+ left.append(el("h3","Referências da planta"));const refTypes=[["wall","Parede"],["door","Porta"],["entrance","Entrada"],["reference","Referência livre"]],rr=row(left),rk=select(rr,"Tipo",refTypes,"wall"),rn=field(rr,"Nome","");
+ rr.append(button("Adicionar referência",()=>api.change(n=>{referenceId=L.addElement(n,sectorId,rk.value,rn.value.trim()||refTypes.find(t=>t[0]===rk.value)[1]);})));
+ const elements=sector.plan.elements;if(elements.length){if(!elements.some(e=>e.id===referenceId))referenceId=elements[0].id;select(left,"Referência",elements.map(e=>[e.id,e.name]),referenceId,id=>{referenceId=id;render();});const e=elements.find(e=>e.id===referenceId),r=row(left),name=field(r,"Nome",e.name),type=select(r,"Tipo",refTypes,e.type),x=field(r,"X",e.x,"number"),y=field(r,"Y",e.y,"number"),w=field(r,"Largura",e.width,"number"),h=field(r,"Altura na planta",e.height,"number");
+ r.append(button("Aplicar referência",()=>api.change(n=>Object.assign(L.find(L.find(n.sectors,sectorId).plan.elements,e.id),{name:name.value.trim(),type:type.value,x:Number(x.value),y:Number(y.value),width:Number(w.value),height:Number(h.value)}))),button("Excluir referência",()=>{if(confirm("Excluir esta referência visual?"))api.change(n=>{const p=L.find(n.sectors,sectorId).plan;p.elements=p.elements.filter(v=>v.id!==e.id);});}));}
  right.append(el("h3","Estrutura selecionada"));if(!s)return;
  select(right,"Estrutura",ss.map(v=>[v.id,v.name]),structureId,v=>{structureId=v;shelfId=spaceId=null;render();});
  const r=row(right),nm=field(r,"Nome",s.name),tp=select(r,"Tipo",Object.entries(types),s.type),target=select(r,"Setor",sectors.map(v=>[v.id,v.name]),sectorId),vw=select(r,"Vista",[["front","Frontal"],["top","Superior"]],s.view),color=field(r,"Cor (#RRGGBB)",s.color);
@@ -59,9 +64,10 @@
  const spr=row(right),label=field(spr,"Identificação",sp.label),sw=field(spr,"Largura relativa",sp.relativeWidth,"number"),sc=field(spr,"Cor (#RRGGBB)",sp.color);spr.append(button("Aplicar espaço",()=>api.change(n=>Object.assign(L.find(n.spaces,sp.id),{label:label.value.trim()||null,relativeWidth:Number(sw.value),color:sc.value.trim()||null}))),button("←",()=>api.change(n=>L.moveOrder(n.spaces.filter(v=>v.shelfId===sh.id),sp.id,-1))),button("→",()=>api.change(n=>L.moveOrder(n.spaces.filter(v=>v.shelfId===sh.id),sp.id,1))),button("Excluir espaço",()=>{if(remove("espaço",L.impact(d,[sp.id])))api.change(n=>L.removeSpace(n,sp.id));}));
  right.append(button("Cadastrar produto neste espaço",()=>api.createProduct({spaceId:sp.id,label:s.name+" / "+sh.name+" / "+(sp.label||"Espaço "+(sp.order+1))})));const ar=row(right),available=d.items.filter(i=>!i.archivedAt&&!d.placements.some(p=>p.itemId===i.id&&p.spaceId===sp.id)),item=select(ar,"Associar produto",available.map(i=>[i.id,i.name+(i.strength?" "+i.strength:"")]),available[0]?.id);
  ar.append(button("Associar",()=>api.change(n=>L.attach(n,item.value,sp.id)),!available.length));
- for(const p of d.placements.filter(p=>p.spaceId===sp.id))row(right).append(el("span",L.find(d.items,p.itemId).name),button("Retirar associação",()=>{if(confirm("Retirar somente esta localização?"))api.change(n=>{n.placements=n.placements.filter(v=>v.id!==p.id);});}));
+ const occupied=d.placements.filter(p=>p.spaceId===sp.id);if(occupied.length){const dests=root.PetCatalog.destinations(d).filter(v=>v.id!==sp.id),r=row(right),dest=select(r,"Destino de todos os produtos",dests.map(v=>[v.id,v.label]),dests[0]?.id);r.append(button("Mover todos deste espaço",()=>{if(confirm("Mover "+occupied.length+" associações para o destino escolhido?"))api.change(n=>L.relocateAll(n,sp.id,dest.value));},!dests.length));}
+ for(const p of occupied)row(right).append(el("span",L.find(d.items,p.itemId).name),button("Realocar",()=>api.relocateProduct(p.itemId,p.id)),button("Retirar associação",()=>{if(confirm("Retirar somente esta localização?"))api.change(n=>{n.placements=n.placements.filter(v=>v.id!==p.id);});}));
  }
- return {render,reset(){sectorId=structureId=shelfId=spaceId=null;views.clear();}};
+ return {render,reset(){sectorId=structureId=shelfId=spaceId=null;views.clear();referenceId=null;}};
  }
  root.PetEditor={create};
 })(globalThis);
