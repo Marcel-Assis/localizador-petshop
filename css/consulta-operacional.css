@@ -212,3 +212,14 @@ body[data-edition=production][data-screen=search]:has(#saveState[data-state=save
 .guided-editor .position-item>span:not(.stack-number){min-width:0;flex:1 1 200px;overflow-wrap:break-word}
 
 .stack-origin-option{border-bottom:1px solid var(--line);padding:4px 0 8px;min-width:0}.stack-origin-option>label:not(.association-option){display:grid;gap:4px;margin:4px 8px;font-size:11px}.stack-origin-option select{width:100%;min-width:0;font-size:12px}.stack-duplicate{align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:6px;margin:4px 0}.stack-duplicate>span{flex:1;min-width:0;overflow-wrap:break-word}.stack-duplicate button{font-size:12px}
+
+/* Catalog management: actions remain visible in both list and selected layouts. */
+#catalog[data-mode=catalog] .catalog-results{max-height: min(68vh,720px);overflow:auto;min-width:0}
+#catalog[data-mode=catalog] .catalog-row{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:8px;align-items:center}
+#catalog[data-mode=catalog] .catalog-row>div{min-width:0}
+#catalog[data-mode=catalog] .catalog-row .secondary-actions{grid-column:2 / -1;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start}
+#catalog[data-mode=catalog] .catalog-row .secondary-actions button{font-size:12px;min-height:32px;white-space:nowrap}
+#catalog[data-mode=catalog] .catalog-row .catalog-edit-action{color:var(--accent-ink);background:var(--accent-soft);border-color:var(--accent)}
+.danger-action{color:var(--danger);border-color:var(--danger)}.danger-action:hover:not(:disabled){background:var(--surface-2);border-color:var(--danger)}
+.delete-product-dialog{max-width:min(480px,92vw);line-height:1.5}.delete-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:640px){#catalog[data-mode=catalog] .catalog-row{grid-template-columns:48px minmax(0,1fr)}#catalog[data-mode=catalog] .catalog-row .locate-item,#catalog[data-mode=catalog] .catalog-row .suggestion-item{grid-column:2;justify-self:start}#catalog[data-mode=catalog] .catalog-row .secondary-actions{grid-column:1/-1}}
