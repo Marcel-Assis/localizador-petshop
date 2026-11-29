@@ -55,4 +55,7 @@ PR #11 aprovado no CI 46287465511 (142 verificações, smoke integrado). Home em
 PR #12 aprovado (CI 46290104959), com representação vertical completa, níveis vazios, destaque do alvo, sem scroll interno, e prévia vertical na Organização. RC6 disponível para piloto fictício; validação visual e armazenamento Windows ainda pendentes.
 
 ## Edição operacional e refinamento final
-PR #13 integrado (f2b0b2c). Nova home baseada na referência visual e reordenação por arraste/setas; 149 verificações de lógica aprovadas, CI integrado pendente. A edição padrão não exibe faixa de teste; use ?piloto=1 em cópia separada para testes. Não considerar a validação Windows concluída sem executá-la. Dados ficam em db/ e nunca devem ser publicados.
+PR #13 integrado (f2b0b2c). Nova home baseada na referência visual e reordenação por arraste/setas; 149 verificações de lógica e CI integrado aprovados. A edição padrão não exibe faixa de teste; use ?piloto=1 em cópia separada para testes. Não considerar a validação Windows concluída sem executá-la. Dados ficam em db/ e nunca devem ser publicados.
+
+## Pet Localiza 1.0 — edição operacional
+[Baixar código validado](https://github.com/Marcel-Assis/localizador-petshop/archive/4464e8eae11c512b817a14733c124b395c9b230c.zip) · [CI aprovado](https://github.com/Marcel-Assis/localizador-petshop/actions/runs/46292338207) · [Manual](docs/manual.md). PR #14 integrado. Abra index.html sem parâmetros. Preserve db/ e cópia externa. Antes de inserir dados reais, confirme gravação/reabertura e recuperação no Windows conforme roteiro de validação. Distribuição por ZIP de commit, sem release/tag formal.
