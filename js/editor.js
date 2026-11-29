@@ -7,8 +7,8 @@
  const el=(tag,t,c)=>{const x=document.createElement(tag);if(t!=null)x.textContent=t;if(c)x.className=c;return x;};
  const button=(t,fn,disabled=false)=>{const b=el("button",t);b.type="button";b.disabled=disabled||api.busy();b.onclick=fn;return b;};
  const row=p=>{const r=el("div",null,"fields");p.append(r);return r;};
- function field(p,t,v,type="text"){const l=el("label",t),x=el("input");x.type=type;x.value=v??"";if(type==="number")x.step="any";x.disabled=api.busy();l.append(x);p.append(l);return x;}
- function select(p,t,opts,v,fn){const l=el("label",t),x=el("select");for(const [id,name] of opts){const o=el("option",name);o.value=id;x.append(o);}x.value=v??"";x.disabled=api.busy();if(fn)x.onchange=()=>fn(x.value);l.append(x);p.append(l);return x;}
+ function field(p,t,v,type="text"){const l=el("label",t),x=el("input");x.type=type;x.setAttribute("aria-label",t);x.value=v??"";if(type==="number")x.step="any";x.disabled=api.busy();l.append(x);p.append(l);return x;}
+ function select(p,t,opts,v,fn){const l=el("label",t),x=el("select");x.setAttribute("aria-label",t);for(const [id,name] of opts){const o=el("option",name);o.value=id;x.append(o);}x.value=v??"";x.disabled=api.busy();if(fn)x.onchange=()=>fn(x.value);l.append(x);p.append(l);return x;}
  const svg=(tag,attrs)=>{const x=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const [k,v] of Object.entries(attrs))x.setAttribute(k,v);return x;};
  const remove=(name,n)=>confirm("Remover "+name+"? "+n+" associação(ões) serão retiradas. Os produtos permanecem cadastrados.");
  function render(){
