@@ -44,3 +44,6 @@ A tela inicial é Localizar. Catálogo reúne cadastro e manutenção, Organiza�
 
 ## RC3 — Organização guiada
 PR #9 aprovado (CI 46282293742, 142 verificações e smoke integrado). Criação de estante e prateleiras conjunta, inserção visual de produtos por posição e consulta compacta com preço, foto e caminho físico. RC3 disponível para piloto fictício; validação Windows e usabilidade real ainda pendentes.
+
+## Interface v2
+Home centralizada, tema claro/escuro/automático, gestão por prateleira selecionada, movimentação para níveis vazios. Após definir o local do catálogo, cada alteração confirmada é gravada automaticamente com verificação e backup. Rascunho importado ou modo de teste exige definir local vazio ou exportar. CI pendente nesta revisão; validação Windows ainda obrigatória.

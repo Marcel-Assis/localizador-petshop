@@ -43,8 +43,18 @@ with sync_playwright() as p:
     expect(page.locator("link[rel=icon]")).to_have_attribute("href","assets/favicon.svg")
     expect(page.locator(".brand-mark")).to_be_visible()
     assert page.locator(".brand-mark").evaluate("(img) => img.complete && img.naturalWidth > 0")
+    expect(page.get_by_role("button",name="Começar configuração")).to_be_visible()
+    expect(page.get_by_role("button",name="Importar JSON")).to_be_hidden()
+    page.locator("#themeToggle").click()
+    theme = page.locator("html").get_attribute("data-theme")
+    page.reload()
+    expect(page.locator("html")).to_have_attribute("data-theme",theme)
+    page.locator("[data-page=settings]").click()
+    page.locator("#themeChoice").select_option("dark")
+    expect(page.locator("html")).to_have_attribute("data-theme","dark")
     page.locator("#import").set_input_files(ROOT / "exemplos/petshop.exemplo.json")
     expect(page.locator("#summary")).to_contain_text("3 itens")
+    page.locator("[data-page=search]").click()
     expect(page.locator("[data-page=search]")).to_have_attribute("aria-current","page")
     expect(page.locator("#layoutPage")).to_be_hidden()
     expect(page.locator("#settingsPage")).to_be_hidden()
@@ -55,12 +65,13 @@ with sync_playwright() as p:
     expect(page.locator(".located-space")).to_contain_text("LOCALIZADO")
     expect(page.locator(".price-block")).to_be_visible()
     expect(page.locator(".location-path")).to_be_visible()
-    page.locator(".catalog-results .locate-item").click()
-    expect(page.locator(".located-space")).to_contain_text("LOCALIZADO")
-    expect(page.locator(".lookup-workspace")).to_have_class("lookup-workspace has-selection")
-    assert page.locator(".locator-detail").bounding_box()["x"] > page.locator(".catalog-results").bounding_box()["x"]
+    expect(page.locator(".lookup-workspace")).to_have_class("lookup-workspace has-selection single-result")
+    expect(page.locator(".catalog-results")).to_be_hidden()
+    bounds = page.locator(".search-line").bounding_box()
+    assert bounds["width"] <= 745 and abs(bounds["x"]+bounds["width"]/2-720)<20
+    assert page.locator(".locator-detail").bounding_box()["y"] > bounds["y"]
     page.set_viewport_size({"width":900,"height":900})
-    assert page.locator(".locator-detail").bounding_box()["y"] > page.locator(".catalog-results").bounding_box()["y"]
+    expect(page.locator(".located-space")).to_be_visible()
     page.set_viewport_size({"width":1440,"height":900})
     page.locator(".locator-grid").get_by_role("button", name="Aumentar zoom").click()
     expect(page.locator(".locator-grid .map-tools span")).to_have_text("125%")
@@ -79,12 +90,13 @@ with sync_playwright() as p:
     page.get_by_role("button",name="Mostrar localizados e não localizados (0)",exact=True).click()
     page.locator("[data-page=layout]").click()
     expect(page.locator("#catalogPage")).to_be_hidden()
-    original_levels = page.locator(".shelf-row").count()
+    original_levels = page.locator("#editor .levels-nav button").count()
     page.get_by_text("Adicionar mais prateleiras",exact=True).click()
     page.get_by_label("Quantidade de níveis").fill("2")
     page.get_by_label("Espaços por nível").fill("2")
     page.get_by_role("button",name="Adicionar níveis").click()
-    expect(page.locator(".shelf-row")).to_have_count(original_levels + 2)
+    expect(page.locator("#editor .levels-nav button")).to_have_count(original_levels + 2)
+    expect(page.locator("#editor .shelf-row")).to_have_count(1)
     page.get_by_text("Editar planta do ambiente",exact=True).click()
     page.get_by_role("button", name="Adicionar referência").click()
     ref = page.get_by_role("combobox", name="Referência", exact=True)
@@ -134,7 +146,11 @@ with sync_playwright() as p:
     page.locator(".catalog-results .locate-item").click()
     expect(page.locator(".located-space img")).to_be_visible()
     page.get_by_role("button",name="Realocar localização selecionada").click()
-    page.locator("dialog[open]").last.get_by_role("button",name="Confirmar movimentação").click()
+    move = page.locator("dialog[open]").last
+    move.get_by_label("Estante de destino").select_option(index=1)
+    move.get_by_label("Prateleira de destino").select_option(index=1)
+    move.get_by_label("Posição",exact=True).select_option("new:0")
+    move.get_by_role("button",name="Confirmar movimentação").click()
     expect(page.locator(".located-space img")).to_be_visible()
     page.locator("[data-page=settings]").click()
     expect(page.get_by_role("button",name="Importar JSON")).to_be_visible()
@@ -152,16 +168,38 @@ with sync_playwright() as p:
 
     fresh = context.new_page()
     fresh.goto((ROOT / "index.html").as_uri())
-    fresh.locator("#quickNew").click()
+    fresh.locator("#quickTest").click()
     fresh.locator("[data-page=layout]").click()
     fresh.get_by_role("button",name="+ Criar estante ou estrutura").click()
     fresh.locator("dialog[open]").get_by_label("Nome da estrutura").fill("Estante piloto")
     fresh.locator("dialog[open]").get_by_label("Número de prateleiras").fill("3")
     fresh.locator("dialog[open]").get_by_role("button",name="Criar estrutura",exact=True).click()
-    expect(fresh.locator("#editor .shelf-row")).to_have_count(3)
-    expect(fresh.locator("#editor .insert-position")).to_have_count(3)
+    expect(fresh.locator("#editor .levels-nav button")).to_have_count(3)
+    expect(fresh.locator("#editor .shelf-row")).to_have_count(1)
+    expect(fresh.locator("#editor .insert-position")).to_have_count(1)
+    fresh.locator("#editor .levels-nav button").last.click()
     fresh.locator("#editor .insert-position").first.click()
     expect(fresh.locator("dialog[open]").get_by_role("button",name="Cadastrar novo produto")).to_be_visible()
+    fresh.locator("dialog[open]").get_by_role("button",name="Cadastrar novo produto").click()
+    new_item = fresh.locator("dialog[open]")
+    new_item.get_by_label("Nome comercial").fill("Produto de movimentação")
+    new_item.get_by_label("Preço (R$)").fill("19,90")
+    new_item.get_by_role("button",name="Salvar cadastro").click()
+    fresh.locator("#editor .space").first.click()
+    fresh.get_by_role("button",name="Mover",exact=True).click()
+    move = fresh.locator("dialog[open]")
+    move.get_by_label("Estante de destino").select_option(index=1)
+    move.get_by_label("Prateleira de destino").select_option(index=1)
+    move.get_by_label("Posição",exact=True).select_option("new:0")
+    move.get_by_role("button",name="Confirmar movimentação").click()
+    fresh.locator("#editor .levels-nav button").first.click()
+    fresh.locator("#editor .space").first.click()
+    fresh.on("dialog",lambda dialog: dialog.accept())
+    fresh.get_by_role("button",name="Remover da prateleira").click()
+    expect(fresh.locator("#summary")).to_contain_text("1 itens")
+    expect(fresh.locator("#summary")).to_contain_text("0 associações")
+    fresh.locator("#undo").click()
+    expect(fresh.locator("#summary")).to_contain_text("1 associações")
     fresh.close()
 
     # Real browser storage APIs, isolated from any user-selected directory.
@@ -170,7 +208,7 @@ with sync_playwright() as p:
     # a secure loopback origin; the interface above is still tested via file://.
     with test_origin() as url:
         page.goto(url)
-        expect(page.locator("#globalSearch")).to_be_visible()
+        expect(page.locator("#quickNew")).to_be_visible()
         storage_result = page.evaluate("""async raw => {
       const M=PetModel,S=PetStorage,R=PetRecovery;
       const base=M.parse(raw);
@@ -234,6 +272,38 @@ with sync_playwright() as p:
         await root.removeEntry(name,{recursive:true});
       }
     }""", json.dumps(data,ensure_ascii=False))
+        # Exercise the actual UI autosave flow using a test-only picker adapter.
+        # The file handles are real OPFS handles; the native picker is not automated.
+        page.evaluate("""async () => {
+          const root=await navigator.storage.getDirectory();
+          window.testAutoDir=await root.getDirectoryHandle("ui-autosave-"+PetModel.uid(),{create:true});
+          window.showDirectoryPicker=async()=>window.testAutoDir;
+        }""")
+        page.locator("#quickNew").click()
+        expect(page.locator("#saveState")).to_have_text("Salvo")
+        expect(page.locator("#save")).to_be_hidden()
+        page.get_by_role("button",name="+ Criar estante ou estrutura").click()
+        page.locator("dialog[open]").get_by_label("Nome da estrutura").fill("Estante auto")
+        page.locator("dialog[open]").get_by_label("Número de prateleiras").fill("2")
+        page.locator("dialog[open]").get_by_role("button",name="Criar estrutura",exact=True).click()
+        expect(page.locator("#saveState")).to_have_text("Salvo")
+        assert page.evaluate("async()=> (await PetStorage.open(window.testAutoDir)).data.shelves.length") == 2
+        page.locator("#editor .insert-position").first.click()
+        page.locator("dialog[open]").get_by_role("button",name="Cadastrar novo produto").click()
+        page.locator("dialog[open]").get_by_label("Nome comercial").fill("Produto autosave")
+        page.locator("dialog[open]").get_by_label("Preço (R$)").fill("12,90")
+        page.locator("dialog[open]").get_by_role("button",name="Salvar cadastro").click()
+        expect(page.locator("#saveState")).to_have_text("Salvo")
+        assert page.evaluate("async()=> (await PetStorage.open(window.testAutoDir)).data.items[0].priceCents") == 1290
+        page.locator("[data-page=catalog]").click()
+        page.get_by_role("button",name="Editar",exact=True).click()
+        page.locator("dialog[open]").get_by_label("Preço (R$)").fill("15,90")
+        page.locator("dialog[open]").get_by_role("button",name="Salvar cadastro").click()
+        expect(page.locator("#saveState")).to_have_text("Salvo")
+        assert page.evaluate("async()=> (await PetStorage.open(window.testAutoDir)).data.items[0].priceCents") == 1590
+        expect(page.locator("#save")).to_be_hidden()
+        assert page.evaluate("async()=> (await PetStorage.listBackups(window.testAutoDir)).length") >= 3
+        print("Autosave pela interface aprovado: estante, cadastro, edição e backups.",flush=True)
     print("Armazenamento real no navegador isolado:",storage_result,flush=True)
     assert not errors, errors
     context.close()
