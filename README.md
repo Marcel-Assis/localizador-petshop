@@ -37,7 +37,7 @@ A localização selecionada aparece ao lado da lista em telas largas, e abaixo e
 A fase de armazenamento do smoke utiliza uma origem loopback temporária exclusiva dos testes; abrir o aplicativo não requer servidor. A interface em file:// foi aprovada no run 46277383939; OPFS aprovado na execução 46277597265.
 
 ## Versão candidata ao piloto
-[Baixar ZIP do commit validado](https://github.com/Marcel-Assis/localizador-petshop/archive/ff3e7073dab17a5c284442616dd967c6b02860ae.zip) · [Roteiro de piloto Windows](docs/piloto.md). Somente dados fictícios até aprovação operacional.
+[Baixar ZIP do commit validado](https://github.com/Marcel-Assis/localizador-petshop/archive/850cd483642874291610df4296c5096389ca03bd.zip) · [Roteiro de piloto Windows](docs/piloto.md). Somente dados fictícios até aprovação operacional.
 
 ## Revisão de UX após piloto
 A tela inicial é Localizar. Catálogo reúne cadastro e manutenção, Organização reúne planta e prateleiras, Configurações concentra arquivos e backups. A paleta visual substitui campos HEX; o recorte é visual. A organização permite configurar níveis em lote e cadastrar/associar produtos a partir da prateleira. Consulte o manual. PR #8 aprovado no CI (46280413570), integrado à main; RC2 disponível para validação local com dados fictícios.
@@ -47,3 +47,6 @@ PR #9 aprovado (CI 46282293742, 142 verificações e smoke integrado). Criação
 
 ## Interface v2
 Home centralizada, tema claro/escuro/automático, gestão por prateleira selecionada, movimentação para níveis vazios. Após definir o local do catálogo, cada alteração confirmada é gravada automaticamente com verificação e backup. Rascunho importado ou modo de teste exige definir local vazio ou exportar. PR #10 aprovado no CI 46283880134, inclusive autosave pela interface em armazenamento isolado. RC4 disponível; validação Windows ainda obrigatória.
+
+## RC5 — Painel operacional
+PR #11 aprovado no CI 46287465511 (142 verificações, smoke integrado). Home em três painéis com pesquisa à esquerda, prateleira/planta ao centro e foto/preço à direita. Barra de pesquisa do Catálogo corrigida nos dois temas. RC5 disponível para piloto fictício; validação Windows ainda pendente.
