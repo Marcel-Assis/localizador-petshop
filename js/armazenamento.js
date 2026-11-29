@@ -16,7 +16,7 @@
   const baseline=await read(handle),data=model.parse(baseline);await validate(data);
   return {dir,baseline,data};
  }
- function createSession(opened,validate=model.validateImages){
+ function createSession(opened,validate=model.validateImages,locks=root.navigator?.locks){
   let baseline=opened.baseline, busy=false, uncertain=false;
   async function saveUnlocked(data){
    if(busy)throw new Error("Gravação em andamento.");
@@ -48,7 +48,7 @@
    finally{busy=false;}
   }
   async function save(data){
-   if(root.navigator?.locks?.request)return root.navigator.locks.request("pet-localiza-write-v1",{mode:"exclusive",ifAvailable:true},lock=>{if(!lock)throw Error("Outra aba está gravando. Tente novamente após conferir a revisão.");return saveUnlocked(data);});
+   if(locks?.request)return locks.request("pet-localiza-write-v1",{mode:"exclusive",ifAvailable:true},lock=>{if(!lock)throw Error("Outra aba está gravando. Tente novamente após conferir a revisão.");return saveUnlocked(data);});
    return saveUnlocked(data);
   }
   return {save,dir:opened.dir,get uncertain(){return uncertain;},get baselineRevision(){return baseline===null?null:model.parse(baseline).revision;}};
