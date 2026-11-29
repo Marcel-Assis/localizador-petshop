@@ -1,9 +1,9 @@
 # Pet Localiza — versão candidata ao piloto (29/11/2026)
 
-**RC5 de teste — somente dados fictícios.** Código validado no PR #11 e integrado no commit 850cd483642874291610df4296c5096389ca03bd. Não constitui aprovação para uso operacional.
+**RC6 de teste — somente dados fictícios.** Código validado no PR #12 e integrado no commit 4784a27f25e44811521b3c94b7fb94b6c96151e1. Não constitui aprovação para uso operacional.
 
-- [Baixar código validado (ZIP fixado no commit)](https://github.com/Marcel-Assis/localizador-petshop/archive/850cd483642874291610df4296c5096389ca03bd.zip)
-- [Resultado dos testes integrados](https://github.com/Marcel-Assis/localizador-petshop/actions/runs/46287465511)
+- [Baixar código validado (ZIP fixado no commit)](https://github.com/Marcel-Assis/localizador-petshop/archive/4784a27f25e44811521b3c94b7fb94b6c96151e1.zip)
+- [Resultado dos testes integrados](https://github.com/Marcel-Assis/localizador-petshop/actions/runs/46290104959)
 - [Manual](manual.md) · [Validação completa](validacao-navegador.md)
 
 ## Preparação
@@ -13,6 +13,7 @@
 4. Se o seletor estiver indisponível ou a permissão falhar, registre a mensagem e use apenas exportação de dados fictícios. Não desative proteções do navegador.
 
 ## Primeiro teste (triagem)
+- [ ] Conferir estante de sete prateleiras, produto no último nível, ausência de rolagem interna na consulta e seleção vertical na Organização. Conferir também nomes, posições e legibilidade com vários itens por nível.
 - [ ] Testar tema claro/escuro, home em três painéis, busca sem faixa branca no Catálogo e seleção de estante/prateleira; confirmar autosave após cada operação, aguardando Salvo.
 - [ ] Criar uma estante com prateleiras de uma vez; inserir produtos no início, entre dois itens e no final, associar existentes e compartilhar posições. Confirmar que uma busca com resultado único apresenta preço, foto e localização sem clique adicional.
 - [ ] Conferir favicon na aba, tela inicial Localizar, navegação Catálogo/Organização/Configurações, paleta e recorte sem coordenadas, criação de níveis e associação múltipla por prateleira.
