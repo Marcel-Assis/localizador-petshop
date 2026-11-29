@@ -93,6 +93,72 @@ with sync_playwright() as p:
     assert item["image"]["width"] < 120
     assert any(v["itemId"] == item["id"] for v in data["placements"])
     assert not errors, errors
+    print("Interface aprovada em Chromium: pesquisa, dois painéis, layout, cadastro, imagem e exportação.", flush=True)
+
+    # Real browser storage APIs, isolated from any user-selected directory.
+    # OPFS is browser-managed storage, not the Windows native directory picker.
+    storage_result = page.evaluate("""async raw => {
+      const M=PetModel,S=PetStorage,R=PetRecovery;
+      const base=M.parse(raw);
+      if(!navigator.storage?.getDirectory)throw Error("OPFS indisponível no navegador de teste");
+      const root=await navigator.storage.getDirectory();
+      const name="pet-localiza-test-"+M.uid();
+      const dir=await root.getDirectoryHandle(name,{create:true});
+      const recoveryId="browser-test-"+M.uid();
+      const check=(v,msg)=>{if(!v)throw Error(msg);};
+      try{
+        const opened=await S.open(dir);
+        check(opened.data===null,"pasta de teste não vazia");
+        const session=S.createSession(opened);
+        await session.save(base);
+        const first=await S.open(dir);
+        check(M.serialize(first.data)===M.serialize(base),"releitura inicial");
+        const newer=M.transact(base,d=>{d.items[0].name+=" — alterado";});
+        await session.save(newer);
+        const backups=await S.listBackups(dir);
+        check(backups.length===1&&backups[0].valid,"backup real inválido");
+        const old=await S.readBackup(backups[0]);
+        check(M.serialize(old)===M.serialize(base),"backup não preservou dados/fotos");
+        const restored=S.restored(newer,old);
+        await session.save(restored);
+        const final=await S.open(dir);
+        check(M.serialize(final.data)===M.serialize(restored),"restauração não persistiu");
+        const stale=S.createSession(first);
+        let conflict=false;
+        try{await stale.save(M.transact(base,d=>{d.items[0].name="conflito";}));}catch(e){conflict=true;}
+        check(conflict,"sobrescrita de revisão externa");
+        if(navigator.locks?.request){
+          let rejected=false;
+          await navigator.locks.request("pet-localiza-write-v1",async()=>{
+            try{await session.save(M.transact(restored,d=>{d.items[0].name="bloqueado";}));}
+            catch(e){rejected=true;}
+          });
+          check(rejected,"lock concorrente não recusado");
+        }
+        const record=R.record(recoveryId,newer,base.revision);
+        await R.put(record);
+        const recovered=(await R.list()).find(r=>r.id===recoveryId);
+        check(recovered&&M.serialize(R.validateRecord(recovered))===M.serialize(newer),"IndexedDB não recuperou rascunho");
+        await R.remove(recoveryId);
+        check(!(await R.list()).some(r=>r.id===recoveryId),"remoção auxiliar falhou");
+        const main=await dir.getFileHandle("petshop.json");
+        const stream=await main.createWritable();
+        await stream.write("{");await stream.close();
+        let invalid=false;try{await S.open(dir);}catch(e){invalid=true;}
+        check(invalid,"principal corrompido aceito");
+        const valid=(await S.listBackups(dir)).find(e=>e.valid);
+        check(!!valid,"backup não preservado após corrupção");
+        const safe=await S.readBackup(valid);
+        check(safe.items.length===base.items.length,"recuperação incompleta");
+        check(await (await main.getFile()).text()==="{","principal corrompido alterado");
+        return {opfs:true,indexedDB:true,webLocks:!!navigator.locks?.request};
+      }finally{
+        await R.remove(recoveryId).catch(()=>{});
+        await root.removeEntry(name,{recursive:true});
+      }
+    }""", json.dumps(data,ensure_ascii=False))
+    print("Armazenamento real no navegador isolado:",storage_result,flush=True)
+    assert not errors, errors
     context.close()
     browser.close()
 print("Smoke de navegador aprovado: importação, busca, mapa, cadastro, paste sintético, recorte e exportação.")
