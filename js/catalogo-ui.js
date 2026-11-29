@@ -32,7 +32,7 @@
  const overlay=el("div",null,"crop-selection");overlay.hidden=true;preview.append(overlay);
  let start=null;const position=e=>{const r=img.getBoundingClientRect();return {x:Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),y:Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))};};
  function selection(end){const x=Math.min(start.x,end.x),y=Math.min(start.y,end.y),w=Math.abs(start.x-end.x),h=Math.abs(start.y-end.y);Object.assign(overlay.style,{left:x*100+"%",top:y*100+"%",width:w*100+"%",height:h*100+"%"});overlay.hidden=false;const ix=Math.round(x*image.width),iy=Math.round(y*image.height),iw=Math.round((x+w)*image.width)-ix,ih=Math.round((y+h)*image.height)-iy;return [ix,iy,iw,ih];}
- img.onpointerdown=e=>{if(e.button!==0||!img.complete||!img.naturalWidth)return;e.preventDefault();start=position(e);img.setPointerCapture(e.pointerId);};
+ img.onpointerdown=e=>{if(e.button!==0||!img.complete||!img.naturalWidth)return;e.preventDefault();crop=null;cut.disabled=true;start=position(e);img.setPointerCapture(e.pointerId);};
  img.onpointermove=e=>{if(start)selection(position(e));};
  img.onpointerup=e=>{if(!start)return;const v=selection(position(e));start=null;if(v[2]<1||v[3]<1){overlay.hidden=true;crop=null;cut.disabled=true;return;}crop={x:v[0],y:v[1],w:v[2],h:v[3]};cut.disabled=false;msg.textContent="Área selecionada. Clique em Aplicar recorte para confirmar."};
  img.onpointercancel=()=>{start=null;overlay.hidden=true;crop=null;cut.disabled=true;};
