@@ -53,3 +53,6 @@ PR #11 aprovado no CI 46287465511 (142 verificações, smoke integrado). Home em
 
 ## RC6 — Estante completa
 PR #12 aprovado (CI 46290104959), com representação vertical completa, níveis vazios, destaque do alvo, sem scroll interno, e prévia vertical na Organização. RC6 disponível para piloto fictício; validação visual e armazenamento Windows ainda pendentes.
+
+## Edição operacional e refinamento final
+PR #13 integrado (f2b0b2c). Nova home baseada na referência visual e reordenação por arraste/setas; 149 verificações de lógica aprovadas, CI integrado pendente. A edição padrão não exibe faixa de teste; use ?piloto=1 em cópia separada para testes. Não considerar a validação Windows concluída sem executá-la. Dados ficam em db/ e nunca devem ser publicados.

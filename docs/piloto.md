@@ -8,8 +8,8 @@
 
 ## Preparação
 1. Extraia o ZIP em uma pasta de código. Use o Chrome ou Edge atualizado, em uma aba normal, não no modo anônimo. Não é preciso instalar Python, Node ou servidor.
-2. Crie uma pasta de dados vazia e descartável, por exemplo Documentos\PetLocaliza-Piloto\dados-teste. Não selecione pasta de produção, raiz de disco, pasta do código ou pasta sincronizada.
-3. Abra index.html diretamente pelo Explorador. Para experimentar com dados de exemplo, use Configurações > Importar JSON com exemplos/petshop.exemplo.json e depois Definir local de salvamento. Ou clique em Começar configuração para criar um catálogo vazio no local escolhido.
+2. Crie uma pasta de dados vazia e descartável, por exemplo Documentos\PetLocaliza-Piloto\dados-teste. Use uma cópia descartável do projeto, distinta da instalação de produção. Autorize a raiz desta cópia; o sistema grava em db/. Não selecione raiz de disco ou pasta sincronizada.
+3. Abra index.html e acrescente ?piloto=1 ao endereço no navegador. Para experimentar com dados de exemplo, use Configurações > Importar JSON com exemplos/petshop.exemplo.json e depois Definir local de salvamento. Ou clique em Conectar catálogo para criar um catálogo vazio no local escolhido.
 4. Se o seletor estiver indisponível ou a permissão falhar, registre a mensagem e use apenas exportação de dados fictícios. Não desative proteções do navegador.
 
 ## Primeiro teste (triagem)
@@ -45,3 +45,5 @@ A versão só pode ser utilizada com dados reais após a validação de integrid
 
 ## Atualizações
 O código e o JSON ficam separados. Antes de atualizar, salve, exporte e valide uma cópia externa. Extraia a próxima versão em pasta de código distinta. Nunca substitua a pasta de dados com arquivos do ZIP. Não rebaixe versão se o esquema tiver evoluído. Em falha, preserve o JSON original e exporte o rascunho; não force sobrescrita.
+
+O modo piloto é explícito (?piloto=1); use projeto separado, com db exclusivamente fictício. A edição padrão não mostra faixa de teste. Teste também reordenar por setas e arraste, desfazer e reabrir para conferir ordem e vínculos. A remoção da faixa não significa aprovação do computador alvo.
