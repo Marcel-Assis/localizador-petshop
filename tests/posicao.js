@@ -25,5 +25,14 @@ const testarPosicao=async function(M,L,C,P,fixture){
  ok(batch.items.length===shared.items.length&&JSON.stringify(batch.priceHistory)===JSON.stringify(shared.priceHistory),"association preserves catalog and prices");
  const undo=L.restore(batch,shared);ok(JSON.stringify(undo.placements)===JSON.stringify(shared.placements),"undo batch");
  reject(()=>M.transact(shared,x=>P.attachItems(x,sh.id,{index:0},[d.items[0].id,d.items[0].id])));
+ const before=L.ordered(batch.spaces.filter(v=>v.shelfId===sh.id)),first=before[0].id,last=before.at(-1).id;
+ const reordered=M.transact(batch,x=>P.reorder(x,sh.id,first,before.length-1));
+ ok(L.ordered(reordered.spaces.filter(v=>v.shelfId===sh.id)).at(-1).id===first,"move first to last");
+ ok(L.ordered(reordered.spaces.filter(v=>v.shelfId===sh.id))[0].id===before[1].id,"shift intermediate positions");
+ ok(JSON.stringify(reordered.placements)===JSON.stringify(batch.placements)&&JSON.stringify(reordered.items)===JSON.stringify(batch.items)&&JSON.stringify(reordered.priceHistory)===JSON.stringify(batch.priceHistory),"reorder preserves all associations and products");
+ const back=M.transact(reordered,x=>P.reorder(x,sh.id,first,0));ok(L.ordered(back.spaces.filter(v=>v.shelfId===sh.id)).map(v=>v.id).join(",")===before.map(v=>v.id).join(","),"move last to first");
+ reject(()=>M.transact(batch,x=>P.reorder(x,sh.id,otherSpace.id,0)));
+ reject(()=>M.transact(batch,x=>P.reorder(x,sh.id,last,-1)));
+ ok(JSON.stringify(L.restore(reordered,batch).spaces)===JSON.stringify(batch.spaces),"undo reorder");
  return n;
 };
