@@ -47,3 +47,6 @@ A versão só pode ser utilizada com dados reais após a validação de integrid
 O código e o JSON ficam separados. Antes de atualizar, salve, exporte e valide uma cópia externa. Extraia a próxima versão em pasta de código distinta. Nunca substitua a pasta de dados com arquivos do ZIP. Não rebaixe versão se o esquema tiver evoluído. Em falha, preserve o JSON original e exporte o rascunho; não force sobrescrita.
 
 O modo piloto é explícito (?piloto=1); use projeto separado, com db exclusivamente fictício. A edição padrão não mostra faixa de teste. Teste também reordenar por setas e arraste, desfazer e reabrir para conferir ordem e vínculos. A remoção da faixa não significa aprovação do computador alvo.
+
+## Revalidação 1.0.1
+[Versão corretiva](https://github.com/Marcel-Assis/localizador-petshop/archive/839692e69b4534e20e7b9860c0cdd943d13c3fe6.zip) — CI 46297854429 aprovado. Em cópia de teste, cancelar seletor, selecionar pasta correta, confirmar Salvo, fechar/reabrir index.html no mesmo caminho e conferir catálogo. Se necessário, renovar autorização por Reabrir catálogo. Confirmar que a tela inicial desaparece e que db/petshop.json permanece válido. O teste nativo Windows ainda não foi concluído.
