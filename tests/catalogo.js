@@ -40,12 +40,12 @@ const testarCatalogo = (async function(M,L,C,fixture){
  await reject(()=>M.transact(archived,x=>{L.find(x.items,id).archivedAt="invalid";}));
  const big=M.transact(d,x=>{for(let i=0;i<1000;i++)C.save(x,null,{name:"Produto fictício "+i,type:"product",priceCents:i});});
  ok(C.search(big,"produto fictício 999").some(v=>v.name==="Produto fictício 999"),"1000 items search");
- const stacked=M.transact(many,x=>{L.find(x.spaces,sp.id).stacked=true;});
+ const stackSpace=d.spaces[1].id;const stacked=M.transact(many,x=>{L.find(x.spaces,stackSpace).stacked=true;});
  const deleted=M.transact(stacked,x=>C.remove(x,id));
  ok(JSON.stringify(deleted.items)===JSON.stringify(stacked.items.filter(i=>i.id!==id)),"delete leaves other products byte-identical");
  ok(JSON.stringify(deleted.priceHistory)===JSON.stringify(stacked.priceHistory.filter(p=>p.itemId!==id)),"delete leaves unrelated prices");
  ok(deleted.spaces.map(s=>s.id).join(",")===stacked.spaces.map(s=>s.id).join(",")&&JSON.stringify(deleted.structures)===JSON.stringify(stacked.structures),"delete keeps physical layout");
- ok(!L.find(deleted.spaces,sp.id).stacked,"remaining single product no longer a stack");
+ ok(!L.find(deleted.spaces,stackSpace).stacked,"remaining single product no longer a stack");
  ok(M.serialize(L.restore(deleted,stacked)).includes(id)&&JSON.stringify(L.restore(deleted,stacked).placements)===JSON.stringify(stacked.placements)&&JSON.stringify(L.restore(deleted,stacked).spaces)===JSON.stringify(stacked.spaces),"undo restores stack and links");
  return count;
 });
