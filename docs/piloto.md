@@ -53,3 +53,6 @@ O modo piloto é explícito (?piloto=1); use projeto separado, com db exclusivam
 
 ## Revalidação 1.0.2
 [Versão atualizada](https://github.com/Marcel-Assis/localizador-petshop/archive/c057278968c14e1b5632312d46df1522a28e9415.zip) — CI 46299904384 aprovado. Em cópia fictícia, empilhar produtos em posição existente, reorganizar com setas, consultar cada produto, fechar/reabrir e conferir ordem, preços, imagens e número de posições. Validar desativação do empilhamento sem exclusão e manter cópia externa. Sem alteração automática de catálogo anterior; teste nativo Windows ainda pendente.
+
+## Revalidação 1.0.3
+[Versão corretiva](https://github.com/Marcel-Assis/localizador-petshop/archive/2766f3b275648b7e91477b5ee6c47e4ba229a63f.zip) — CI 46300923312 aprovado. Em cópia fictícia, verificar nomes longos em oito posições, transferência de produto existente sem duplicar, retirada individual, desfazer pilha e remoção explícita de vínculo antigo incorreto. Conferir autosave e reabertura. Validação nativa Windows ainda pendente.
