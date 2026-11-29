@@ -81,6 +81,12 @@ with sync_playwright() as p:
     ref = page.get_by_role("combobox", name="Referência", exact=True)
     expect(ref).to_be_visible()
     expect(ref.locator("option:checked")).to_have_text("Parede")
+    page.locator("#editor .shelf-row").last.get_by_role("button",name="Associar existentes").click()
+    association = page.locator("dialog[open]").last
+    association.get_by_label("Pesquisar produtos").fill("Medicamento fictício")
+    association.locator(".association-list input[type=checkbox]").first.check()
+    association.get_by_role("button",name="Associar selecionados").click()
+    expect(page.locator("dialog[open]")).to_have_count(0)
     page.get_by_role("button", name="Cadastrar em novo espaço").click()
     modal = page.locator("dialog[open]").last
     modal.get_by_label("Nome comercial").fill("Produto teste navegador")
