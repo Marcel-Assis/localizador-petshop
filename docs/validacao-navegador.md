@@ -1,6 +1,6 @@
 # Roteiro de validação no navegador — somente dados fictícios
 
-1. Baixar o ZIP do código, extrair fora da pasta de dados, abrir index.html em Chrome/Edge via file://. Abrir tests/index.html: resultado esperado 106 verificações aprovadas. Registrar versão do navegador e erros do console.
+1. Baixar o ZIP do código, extrair fora da pasta de dados, abrir index.html em Chrome/Edge via file://. Abrir tests/index.html: resultado esperado 126 verificações aprovadas. Registrar versão do navegador e erros do console.
 2. Criar pasta vazia fora do repositório. Abrir/vincular, cadastrar setor, estante, prateleiras, espaços e produtos fictícios. Colar print com Ctrl+V, testar recorte, localização em mais de um espaço, editar preço e arquivar/reativar.
 3. Salvar, conferir petshop.json no Explorador e reabrir. Habilitar autosave se disponível, editar várias vezes, conferir revisão final e backups. Abrir segunda aba e testar alterações concorrentes; não sobrescrever revisão externa. Desabilitar/revogar permissões e verificar erro e preservação do rascunho.
 4. Abrir Central de backups; conferir prévia e restaurar versão válida, verificar que a versão anterior foi preservada. Simular principal truncado apenas em pasta descartável; recuperar cópia independente e vincular outra pasta vazia, sem sobrescrever o original.
@@ -11,3 +11,5 @@
 Status: roteiro preparado, execução real pendente. Nenhum dado operacional antes da aprovação de integridade, restauração e recuperação. Os testes JavaScript simulados não substituem este roteiro.
 
 Teste de desenvolvimento opcional: com Python Playwright e Chromium instalados, executar python tests/browser-smoke.py (CHROMIUM_PATH opcional). Sem servidor. Roteiro automatizado cobre importação, busca, zoom, cadastro direto, paste sintético, recorte e exportação. Ainda não executado. Não substitui testes manuais de autorização de pasta, disco real, backup, clipboard do Windows e recuperação.
+
+8. Adicionar/editar referências e verificar no localizador; realocar um vínculo e todos de um espaço, testar duplicidade e desfazer; conferir filtro Sem localização e exportar backup individual. Nenhuma exclusão automática.
