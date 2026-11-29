@@ -97,3 +97,24 @@ body[data-screen=search][data-ready=true] #catalog{flex:1;min-height:0;display:f
 @media(max-width:640px){.guided-editor .rack-navigation .rack-level-button{grid-template-columns:minmax(70px,110px) minmax(0,1fr);gap:4px;padding:6px}.rack-nav-action{grid-column:1/-1}.locator-grid .rack-overview .shelf-row,#catalog[data-mode=search] .locator-grid .rack-overview .shelf-row{grid-template-columns:minmax(62px,90px) minmax(0,1fr)}}
 
 .rack-mini-slot{gap:4px;padding:3px 5px;justify-content:flex-start}.rack-mini-slot .mini-position{flex:none;font-size:9px;color:var(--muted)}.mini-item-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}.rack-level-button .rack-mini-slot small{font-size:9px}.rack-overview .located-space strong{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+
+/* Home: produto na lista, estante no centro, mapa completo ao lado. */
+#catalog[data-mode=search] .lookup-workspace.operational{grid-template-columns:minmax(250px,25fr) minmax(0,49fr) minmax(260px,26fr)!important}
+#catalog[data-mode=search] .locator-detail{padding:12px;gap:8px}
+#catalog[data-mode=search] .locator-detail .locator-plan{display:flex;flex-direction:column;min-width:0;flex:1 0 auto;padding:0;border:0;box-shadow:none;background:transparent}
+#catalog[data-mode=search] .locator-detail .plan{width:100%;height:clamp(200px,43vh,480px);min-height:200px;max-height:none;flex:none;background:var(--map)}
+#catalog[data-mode=search] .locator-detail .map-tools{display:flex;flex-wrap:wrap;gap:3px}
+#catalog[data-mode=search] .locator-detail .map-tools button{padding:3px 6px;min-height:26px;font-size:11px}
+#catalog[data-mode=search] .lookup-center .location-path{margin:0;padding:6px 10px;gap:2px;display:flex;align-items:baseline;flex-wrap:wrap}
+#catalog[data-mode=search] .lookup-center .location-path small{display:none}
+#catalog[data-mode=search] .lookup-center .location-path strong{font-size:13px}
+#catalog[data-mode=search] .lookup-center .location-path span{font-size:11px}
+#catalog[data-mode=search] .lookup-sidebar .catalog-row{grid-template-columns:58px minmax(0,1fr);padding:8px;gap:6px}
+#catalog[data-mode=search] .lookup-sidebar .catalog-row .locate-item,#catalog[data-mode=search] .lookup-sidebar .catalog-row .suggestion-item{grid-column:2;justify-self:start;min-height:24px;padding:2px 7px}
+#catalog[data-mode=search] .lookup-sidebar .catalog-row .thumb{width:58px;height:64px;grid-row:1/3}
+#catalog[data-mode=search] .lookup-sidebar .catalog-row strong{overflow-wrap:normal;word-break:normal}
+#catalog[data-mode=search] .lookup-sidebar .catalog-row .result-price{font-size:16px}
+.map-legend{display:grid;gap:4px;padding:10px;margin-top:8px;background:var(--accent-soft);border-radius:8px;color:var(--accent-ink);overflow-wrap:anywhere}
+.map-legend small{color:var(--muted)}
+@media(max-width:1049px){#catalog[data-mode=search] .lookup-workspace.operational{grid-template-columns:minmax(210px,32fr) minmax(0,68fr)!important}}
+@media(max-width:640px){#catalog[data-mode=search] .lookup-workspace.operational{grid-template-columns:minmax(0,1fr)!important}}
