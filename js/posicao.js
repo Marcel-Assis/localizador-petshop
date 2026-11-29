@@ -1,0 +1,8 @@
+"use strict";
+(function(root){
+ const L=root.PetLayout,M=root.PetModel;
+ function place(d,shelfId,choice={}){L.find(d.shelves,shelfId);if(choice.spaceId){const sp=L.find(d.spaces,choice.spaceId);if(sp.shelfId!==shelfId)throw Error("Posição pertence a outra prateleira.");return sp.id;}const ordered=L.ordered(d.spaces.filter(s=>s.shelfId===shelfId)),index=choice.index??ordered.length;if(!Number.isInteger(index)||index<0||index>ordered.length)throw Error("Posição inválida.");const id=L.addSpace(d,shelfId);ordered.splice(index,0,L.find(d.spaces,id));ordered.forEach((s,i)=>s.order=i);return id;}
+ function createStructure(d,sectorId,type,name,levels){if(!Number.isInteger(levels)||levels<1||levels>50)throw Error("Informe de 1 a 50 prateleiras por criação.");if(!name.trim())throw Error("Informe o nome da estrutura.");if(!sectorId){sectorId=M.uid();d.sectors.push({id:sectorId,name:"Loja",order:d.sectors.length,color:null,plan:{width:1000,height:700,elements:[]}});}const id=L.addStructure(d,sectorId,type,name.trim());for(let i=0;i<levels;i++)L.addShelf(d,id,(type==="freezerHorizontal"?"Compartimento ":"Prateleira ")+(i+1));return {id,sectorId};}
+ function attachItems(d,shelfId,choice,ids){if(!ids.length||new Set(ids).size!==ids.length)throw Error("Selecione produtos distintos.");for(const id of ids){const i=L.find(d.items,id);if(i.archivedAt)throw Error("Produto arquivado.");}if(choice.spaceId){const sp=place(d,shelfId,choice);for(const id of ids)L.attach(d,id,sp);}else {const size=d.spaces.filter(s=>s.shelfId===shelfId).length,start=choice.index??size;for(const [i,id] of ids.entries())L.attach(d,id,place(d,shelfId,{index:start+i}));}}
+ root.PetPosition={place,createStructure,attachItems};
+})(globalThis);
