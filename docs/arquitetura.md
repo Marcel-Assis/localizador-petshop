@@ -40,3 +40,5 @@ Login, sincronização, estoque, vendas, emissão fiscal, IA, 3D, telemetria, CD
 Dimensões e contagem de prateleiras na implantação; lado de observação dos balcões; dimensões e orientação física das plantas; configuração real dos demais setores e formatos dos equipamentos de congelados; nome definitivo; teste do salvamento no computador real. Histórico e edição em massa de preços ajustáveis após validação.
 
 Arquivamento reversível: produtos arquivados permanecem no JSON com preço, foto e associações, são ocultados da busca operacional padrão e podem ser reativados. A exclusão definitiva não é oferecida na UI nesta fase.
+
+Referências: plan.elements contém {id,type,name,x,y,width,height}, com tipo wall/door/entrance/reference e retângulo dentro da planta; ID global único. Não recebem vínculos. Extensão do esquema 1: documentos anteriores válidos são aceitos; versões anteriores rejeitam elementos não vazios sem perda silenciosa. Realocar preserva ID da associação e demais vínculos; movimento coletivo deve executar dentro de transação, abortando integralmente em duplicidade.
