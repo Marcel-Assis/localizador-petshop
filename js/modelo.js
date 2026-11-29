@@ -48,7 +48,7 @@
    check(cx-w/2>=-0.00001&&cy-h/2>=-0.00001&&cx+w/2<=s.plan.width+0.00001&&cy+h/2<=s.plan.height+0.00001,p,"estrutura fora da planta");
   });
   d.shelves.forEach((v,i)=>{const p="shelves["+i+"]";named(v,p);ref("structures",v.structureId,p);check(positive(v.relativeHeight),p,"altura inválida");});
-  d.spaces.forEach((v,i)=>{const p="spaces["+i+"]";ref("shelves",v.shelfId,p);check(int(v.order)&&positive(v.relativeWidth)&&optional(v.label),p,"espaço inválido");color(v.color,p);});
+  d.spaces.forEach((v,i)=>{const p="spaces["+i+"]";ref("shelves",v.shelfId,p);check(int(v.order)&&positive(v.relativeWidth)&&optional(v.label),p,"espaço inválido");check(v.stacked===undefined||typeof v.stacked==="boolean",p,"empilhamento inválido");color(v.color,p);});
   d.items.forEach((v,i)=>{const p="items["+i+"]";check(str(v.name)&&["medicine","product"].includes(v.type),p,"nome/tipo inválido");check(price(v.priceCents)&&date(v.updatedAt)&&(v.priceUpdatedAt===null||date(v.priceUpdatedAt)),p,"preço/data inválidos");for(const k of ["strength","activeIngredient","manufacturer","category","presentation","barcode","notes"])check(optional(v[k]),p,k+" inválido");color(v.referenceColor,p);check(v.archivedAt==null||date(v.archivedAt),p,"data de arquivamento inválida");image(v.image,p+".image");});
   const pairs=new Map();
   d.placements.forEach((v,i)=>{const p="placements["+i+"]";ref("items",v.itemId,p);ref("spaces",v.spaceId,p);if(!pairs.has(v.itemId))pairs.set(v.itemId,new Set());check(!pairs.get(v.itemId).has(v.spaceId),p,"associação repetida");pairs.get(v.itemId).add(v.spaceId);});
