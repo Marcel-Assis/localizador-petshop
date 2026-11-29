@@ -1,0 +1,27 @@
+"use strict";
+const testarProdutividade = (async function(M,L,C,V,fixture){
+ let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++;};const reject=fn=>{let e=false;try{fn();}catch{e=true;}ok(e,"expected rejection");};
+ const d=M.parse(fixture),s=d.shelves[0],sp=d.spaces[0];let id,second;
+ const a=M.transact(d,x=>{id=C.createAt(x,{name:"Apoquel",type:"medicine",strength:"16 mg",priceCents:12300},{shelfId:s.id});});
+ ok(a.items.length===d.items.length+1&&a.spaces.length===d.spaces.length+1,"direct new space");
+ ok(C.locations(a,id)[0].shelf.id===s.id&&C.locations(a,id)[0].space.order>d.spaces.filter(v=>v.shelfId===s.id).at(-1).order,"append physical order");
+ const b=M.transact(a,x=>{second=C.createAt(x,{name:"Ração fictícia",type:"product",priceCents:null},{spaceId:sp.id});});
+ ok(b.spaces.length===a.spaces.length&&C.locations(b,second)[0].space.id===sp.id,"existing space");
+ reject(()=>M.transact(b,x=>C.createAt(x,{name:"Erro",type:"medicine",priceCents:1},{shelfId:"missing"})));
+ reject(()=>M.transact(b,x=>C.createAt(x,{name:"",type:"product",priceCents:1},{shelfId:s.id})));
+ ok(b.items.length===d.items.length+2&&b.spaces.length===d.spaces.length+1,"atomic create");
+ ok(C.similar(b,"apoquell")[0].id===id,"typo");
+ ok(C.similar(b,"Apoquel").length===0,"exact suppresses approximate");
+ ok(C.similar(b,"apoquell 16 mg").length===0,"numeric query no approximate");
+ ok(C.similar(b,"ap").length===0,"short query");
+ const archived=M.transact(b,x=>C.archive(x,id));
+ ok(C.similar(archived,"apoquell").length===0&&C.similar(archived,"apoquell",true)[0].id===id,"archived filtered");
+ const vp=V.viewport(1000,700,{zoom:2,x:900,y:-20});ok(vp.x===500&&vp.y===0&&vp.w===500&&vp.h===350,"viewport bounded");
+ ok(V.viewport(1000,700,{zoom:10}).zoom===5,"zoom bound");
+ const g={x:100,y:100,width:100,depth:50,rotation:0,accessSide:"bottom"};const resized=V.resize(g,{x:250,y:180});
+ ok(resized.x===100&&resized.y===100&&resized.width===150&&resized.depth===80,"resize zero");
+ const r={...g,rotation:90},rr=V.resize(r,{x:95,y:225});ok(Math.abs(rr.width-150)<1e-8&&Math.abs(rr.depth-80)<1e-8,"resize rotated");
+ const same=V.resize(r,{x:125,y:175});ok(Math.abs(same.width-r.width)<1e-8&&Math.abs(same.depth-r.depth)<1e-8&&Math.abs(same.x-r.x)<1e-8,"rotation no movement");
+ const small=V.resize(g,{x:100,y:100});ok(small.width===8&&small.depth===8,"minimum");
+ return n;
+});
