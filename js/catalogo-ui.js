@@ -15,7 +15,7 @@
  const name=field(fields,"Nome comercial",item?.name),type=select(fields,"Tipo",[["product","Produto"],["medicine","Medicamento"]],item?.type||"product"),price=field(fields,"Preço (R$)",item?.priceCents==null?"":(item.priceCents/100).toFixed(2).replace(".",","));
  name.required=true;
  const titles={strength:"Dosagem / tamanho",activeIngredient:"Princípio ativo",manufacturer:"Fabricante",category:"Categoria",presentation:"Apresentação",barcode:"Código de barras",notes:"Observações",referenceColor:"Cor (#RRGGBB)"},inputs={};
- for(const k of C.fields)inputs[k]=field(fields,titles[k],item?.[k],k==="notes"?"textarea":"text");
+ for(const k of C.fields)inputs[k]=field(fields,titles[k],copy&&k==="barcode"?"":item?.[k],k==="notes"?"textarea":"text");
  let image=copy?null:item?.image??null,loading=false;const box=el("div",null,"photo-drop"),preview=el("div"),msg=el("p","Cole uma captura com Ctrl+V, arraste ou selecione arquivo.","muted");box.tabIndex=0;box.append(preview,msg);form.append(box);
  const file=field(box,"Selecionar imagem","","file");file.accept="image/png,image/jpeg,image/webp";
  const cropFields=el("div",null,"fields");box.append(cropFields);const crop=[field(cropFields,"X",0,"number"),field(cropFields,"Y",0,"number"),field(cropFields,"Largura",0,"number"),field(cropFields,"Altura",0,"number")];
@@ -47,7 +47,7 @@
  const locations=C.locations(data,item.id);if(!locations.length){detail.append(el("p","Produto sem localização cadastrada."));return;}
  const loc=locations.find(l=>l.placement.id===locationId)||locations[0];const choices=el("div",null,"fields");for(const p of locations)choices.append(btn(p.sector.name+" / "+p.structure.name+" / "+p.shelf.name,()=>{locationId=p.placement.id;renderDetail();}));detail.append(choices,el("p",loc.sector.name+" › "+loc.structure.name+" › "+loc.shelf.name+" › "+loc.position,"found-location"));
  if(loc.neighbors.length)detail.append(el("p","Próximos: "+loc.neighbors.map(C.label).join(" · "),"muted"));
- api.showLocation(loc,item.id);
+ detail.append(root.PetLocator.render(data,loc,item.id));
  }
  return {render:renderResults,reset(){query="";search.value="";selected=locationId=null;filter=false;},focus(){search.focus();}};
  }
