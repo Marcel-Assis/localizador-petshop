@@ -4,10 +4,28 @@ Set CHROMIUM_PATH for a locally installed Chromium. Uses fictitious data only.
 """
 import json
 import os
+from contextlib import contextmanager
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
+
+@contextmanager
+def test_origin():
+    # Loopback only, ephemeral port, no external network or production server.
+    handler = partial(SimpleHTTPRequestHandler, directory=str(ROOT))
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}/index.html"
+        finally:
+            server.shutdown()
+            thread.join()
+
 with sync_playwright() as p:
     options = {"headless": True}
     if os.environ.get("CHROMIUM_PATH"):
@@ -97,11 +115,17 @@ with sync_playwright() as p:
 
     # Real browser storage APIs, isolated from any user-selected directory.
     # OPFS is browser-managed storage, not the Windows native directory picker.
-    storage_result = page.evaluate("""async raw => {
+    # The same browser can restrict OPFS on file://. Exercise storage from
+    # a secure loopback origin; the interface above is still tested via file://.
+    with test_origin() as url:
+        page.goto(url)
+        expect(page.locator("#globalSearch")).to_be_visible()
+        storage_result = page.evaluate("""async raw => {
       const M=PetModel,S=PetStorage,R=PetRecovery;
       const base=M.parse(raw);
       if(!navigator.storage?.getDirectory)throw Error("OPFS indisponível no navegador de teste");
       const root=await navigator.storage.getDirectory();
+      console.log("OPFS: origem segura",location.origin);
       const name="pet-localiza-test-"+M.uid();
       const dir=await root.getDirectoryHandle(name,{create:true});
       const recoveryId="browser-test-"+M.uid();
@@ -111,10 +135,12 @@ with sync_playwright() as p:
         check(opened.data===null,"pasta de teste não vazia");
         const session=S.createSession(opened);
         await session.save(base);
+        console.log("OPFS: primeira gravação concluída");
         const first=await S.open(dir);
         check(M.serialize(first.data)===M.serialize(base),"releitura inicial");
         const newer=M.transact(base,d=>{d.items[0].name+=" — alterado";});
         await session.save(newer);
+        console.log("OPFS: backup e segunda gravação concluídos");
         const backups=await S.listBackups(dir);
         check(backups.length===1&&backups[0].valid,"backup real inválido");
         const old=await S.readBackup(backups[0]);
