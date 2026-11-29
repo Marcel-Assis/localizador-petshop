@@ -42,3 +42,6 @@ No primeiro uso, Começar configuração solicita uma vez o local dos dados e cr
 
 ## Consulta em painel operacional
 Na home, pesquise na coluna esquerda ou selecione um produto da lista alfabética. A coluna central mostra a prateleira e a planta; a direita exibe foto, preço e caminho físico. Os painéis rolam independentemente no desktop. A lista permanece visível mesmo com resultado único. Sugestões aproximadas exigem escolha explícita. Em telas menores, os painéis se reorganizam.
+
+## Estante completa
+Em Localizar, a estante aparece de cima para baixo com todos os níveis, inclusive vazios. O nível do produto recebe a marca AQUI; a posição é destacada e numerada. A planta fica abaixo; para estantes muito altas, role a coluna central, não a estante. Na Organização, selecione o nível na prévia vertical para editar suas posições abaixo. A prévia mostra quantos produtos e os nomes abreviados, preservando a ordem cadastrada. A visualização compacta é esquemática, não representa escala física exata.
