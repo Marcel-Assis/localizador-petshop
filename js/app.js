@@ -12,11 +12,13 @@
  recoveryStatus("Gravando rascunho auxiliar…");queue.put(rec).then(()=>{if(token===checkpointToken)recoveryStatus("Rascunho auxiliar registrado (não substitui JSON).");},e=>{if(token===checkpointToken)recoveryStatus("Recuperação auxiliar indisponível: "+e.message+". Exporte ou salve o JSON.");});}
  const editor=PetEditor.create($("editor"),{data:()=>data,busy:()=>busy,change,createProduct:target=>catalog.createAt(target),relocateProduct:(id,p)=>catalog.relocate(id,p)});
  const catalog=PetCatalogUI.create($("catalog"),{data:()=>data,busy:()=>busy,change});
- function controls(){const blocked=busy||auto.active;for(const id of ["new","folder","import","importButton","recover","backups","link"])$(id).disabled=blocked||((id==="folder"||id==="link"||id==="backups")&&typeof showDirectoryPicker!=="function")||(id==="link"&&(!data||!!session));$("save").disabled=blocked||!data||!session||session.uncertain||!dirty;$("export").disabled=busy||!data;$("auto").disabled=busy||!session||session.uncertain||!hasLocks;$("auto").checked=autoOn;$("saveState").textContent=auto.active?"Salvando…":saveError?"Salvamento interrompido":dirty?"Alterações pendentes":data?"Sem alterações pendentes":"";$("saveState").dataset.state=auto.active?"saving":saveError?"error":dirty?"pending":data?"saved":"idle";}
+ let page="search";function navigate(next){page=next;for(const b of document.querySelectorAll("[data-page]")){if(b.dataset.page===next)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");}$("catalogPage").hidden=!(next==="search"||next==="catalog");$("layoutPage").hidden=next!=="layout";$("settingsPage").hidden=next!=="settings";$("catalogTitle").textContent=next==="catalog"?"Catálogo de produtos":"Localizar produto";$("catalogSubtitle").textContent=next==="catalog"?"Cadastre, associe e organize seus produtos.":"Encontre a embalagem, o preço e a posição física.";catalog.mode(next==="catalog"?"catalog":"search");if(next==="layout")editor.render();}
+ for(const b of document.querySelectorAll("[data-page]"))b.onclick=()=>navigate(b.dataset.page);$("quickFolder").onclick=()=>$("folder").click();$("quickImport").onclick=()=>$("importButton").click();$("quickNew").onclick=()=>$("new").click();
+ function controls(){const blocked=busy||auto.active;$("welcomeFiles").hidden=!!data;$("quickFolder").disabled=blocked||typeof showDirectoryPicker!=="function";$("quickImport").disabled=$("quickNew").disabled=blocked;for(const id of ["new","folder","import","importButton","recover","backups","link"])$(id).disabled=blocked||((id==="folder"||id==="link"||id==="backups")&&typeof showDirectoryPicker!=="function")||(id==="link"&&(!data||!!session));$("save").disabled=blocked||!data||!session||session.uncertain||!dirty;$("export").disabled=busy||!data;$("auto").disabled=busy||!session||session.uncertain||!hasLocks;$("auto").checked=autoOn;$("saveState").textContent=auto.active?"Salvando…":saveError?"Salvamento interrompido":dirty?"Alterações pendentes":data?"Sem alterações pendentes":"";$("saveState").dataset.state=auto.active?"saving":saveError?"error":dirty?"pending":data?"saved":"idle";}
  function render(){
  $("summary").textContent=data?"Revisão "+data.revision+" · "+data.items.length+" itens · "+data.sectors.length+" setores · "+data.structures.length+" estruturas · "+data.placements.length+" associações":"Nenhum documento aberto.";
  controls();$("undo").disabled=busy||!past.length;$("redo").disabled=busy||!future.length;
- for(const form of [$("sectorForm")])for(const el of form.elements)el.disabled=!data||busy;editor.render();catalog.render();
+ for(const form of [$("sectorForm")])for(const el of form.elements)el.disabled=!data||busy;if(page==="layout")editor.render();catalog.render();
  }
  const allow=()=>!dirty||confirm("Trocar de documento sem gravar o atual? Exporte antes se necessário. Rascunhos auxiliares já registrados são mantidos.");
  async function run(fn){if(busy||auto.active)return;busy=true;render();try{status(await fn());}catch(e){status("Erro: "+e.message);}finally{busy=false;render();if(dirty)auto.schedule();}}
@@ -43,10 +45,10 @@
  $("chooseBackupFolder").onclick=async()=>{try{const dir=await showDirectoryPicker({mode:"read"});await backupList(dir,false);}catch(e){$("backupInfo").textContent=e.message;}};
  $("backupDialog").addEventListener("close",()=>{if(dirty)auto.schedule();});
  $("recoveryDialog").addEventListener("close",()=>{if(dirty)auto.schedule();});
- window.addEventListener("keydown",e=>{if(e.key==="F2"&&!document.querySelector("dialog[open]")){e.preventDefault();catalog.focus();}});
+ window.addEventListener("keydown",e=>{if(e.key==="F2"&&!document.querySelector("dialog[open]")){e.preventDefault();navigate("search");catalog.focus();}});
  window.addEventListener("beforeunload",e=>{if(dirty||busy||auto.active){e.preventDefault();e.returnValue="";}});
  if(!hasLocks)$("recoveryStatus").insertAdjacentText("afterend"," Web Locks indisponível: salvamento automático desativado; use apenas uma aba.");
  if(typeof showDirectoryPicker!=="function")status("Acesso direto a pastas indisponível. Use importação/exportação manual.");
  R.list().then(r=>{if(!data)recoveryStatus(r.length+" rascunho(s) auxiliar(es) disponível(is).");},e=>{if(!data)recoveryStatus("Recuperação auxiliar indisponível: "+e.message);});
- render();
+ navigate("search");render();
 })();
