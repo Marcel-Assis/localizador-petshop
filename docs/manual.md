@@ -69,3 +69,6 @@ Pesquise o produto e use Editar para alterar dados ou foto, ou Excluir para remo
 
 ## Trocar prateleiras
 Na Organização, selecione a prateleira de origem e clique em Trocar prateleiras. Por padrão, troque o conteúdo com a prateleira de destino: os nomes e a ordem física ficam no lugar; todos os produtos, posições e pilhas trocam de prateleira, inclusive se uma estiver vazia. A outra opção, Ordem física das prateleiras, troca os níveis dentro da mesma estante, levando nomes e conteúdo juntos. Confira a prévia e confirme. A troca é salva automaticamente e pode ser desfeita na sessão. Nenhum produto é excluído ou duplicado.
+
+## Posições vazias
+Na Organização, selecione uma prateleira. Remover posições vazias limpa todos os espaços sem produtos nela, após confirmação; Remover posição elimina apenas um espaço vazio. Os produtos permanecem na mesma ordem relativa. + Adicionar produto preenche a primeira posição vazia; o + entre cartões continua criando uma nova posição. Ao mover, empilhar ou excluir um produto, a posição de origem simples recém-esvaziada é removida automaticamente; espaços personalizados ficam disponíveis. A atualização não apaga posições antigas automaticamente. Use Desfazer durante a sessão se necessário.
