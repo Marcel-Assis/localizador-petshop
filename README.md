@@ -15,3 +15,6 @@ Planejamento consolidado. Prova de conceito de persistência em [prototipos/pers
 - [Orientações para agentes](AGENTS.md)
 
 Repositório público: somente código, documentação e dados fictícios. Mantenha dados reais e backups em pasta separada, fora da cópia do Git. Nenhuma licença de distribuição foi definida ainda.
+
+## Catálogo e localização — versão de desenvolvimento
+Abra index.html, crie ou importe um documento fictício, configure setores/estruturas e espaços. Cadastre produtos, associe nos espaços pelo editor, pesquise globalmente e clique em Localizar. Ctrl+V dentro do cadastro cola imagens; F2 foca a busca. Preço em formato 19,90. Cadastro em massa: um nome completo por linha, opcionalmente no mesmo espaço, com prévia. O mapa de localização é somente leitura. Testes de navegador, clipboard real, restauração e autosave JSON pendentes; não use dados reais.
