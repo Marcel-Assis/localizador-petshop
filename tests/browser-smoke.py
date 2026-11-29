@@ -13,7 +13,7 @@ with sync_playwright() as p:
     if os.environ.get("CHROMIUM_PATH"):
         options["executable_path"] = os.environ["CHROMIUM_PATH"]
     browser = p.chromium.launch(**options)
-    context = browser.new_context(accept_downloads=True)
+    context = browser.new_context(accept_downloads=True, viewport={"width":1440,"height":900})
     page = context.new_page()
     page.set_default_timeout(8000)
     errors = []
@@ -29,10 +29,17 @@ with sync_playwright() as p:
     search.fill("Medicamento fictício")
     page.get_by_role("button", name="Localizar", exact=True).click()
     expect(page.locator(".located-space")).to_contain_text("LOCALIZADO")
+    expect(page.locator(".lookup-workspace")).to_have_class("lookup-workspace has-selection")
+    assert page.locator(".locator-detail").bounding_box()["x"] > page.locator(".catalog-results").bounding_box()["x"]
+    page.set_viewport_size({"width":900,"height":900})
+    assert page.locator(".locator-detail").bounding_box()["y"] > page.locator(".catalog-results").bounding_box()["y"]
+    page.set_viewport_size({"width":1440,"height":900})
     page.locator(".locator-grid").get_by_role("button", name="Aumentar zoom").click()
     expect(page.locator(".locator-grid .map-tools span")).to_have_text("125%")
     page.get_by_role("button",name="Limpar",exact=True).click()
     expect(search).to_have_value("")
+    search.fill("xzz inexistente")
+    expect(page.locator(".lookup-empty")).to_contain_text("Nenhum produto encontrado")
     search.fill("medicamento fictíci")
     expect(page.locator(".locate-item")).to_have_count(1)
     search.fill("")
