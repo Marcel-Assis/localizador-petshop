@@ -350,6 +350,13 @@ with sync_playwright() as p:
         await root.removeEntry(name,{recursive:true});
       }
     }""", json.dumps(data,ensure_ascii=False))
+        # Wrong directory must leave onboarding visible and not create db.
+        page.evaluate("""async()=>{const root=await navigator.storage.getDirectory();window.badProject=await root.getDirectoryHandle("wrong-"+PetModel.uid(),{create:true});window.showDirectoryPicker=async()=>window.badProject}""")
+        page.locator("#quickNew").click()
+        expect(page.locator("#status")).to_contain_text("Pasta incorreta")
+        expect(page.locator("#welcomeFiles")).to_be_visible()
+        expect(page.locator("#catalogPage")).to_be_hidden()
+        assert page.evaluate("""async()=>{try{await window.badProject.getDirectoryHandle("db");return false}catch(e){return e.name==="NotFoundError"}}""")
         # Exercise the actual UI autosave flow using a test-only picker adapter.
         # The file handles are real OPFS handles; the native picker is not automated.
         page.evaluate("""async () => {
