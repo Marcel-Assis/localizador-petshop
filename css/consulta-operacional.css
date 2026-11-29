@@ -192,3 +192,23 @@ body[data-edition=production][data-screen=search]:has(#saveState[data-state=save
 
 /* Shared physical position / explicit vertical stack. */
 .stack-caption{font-size:10px;font-weight:650;color:var(--muted);display:block;max-width:100%;overflow-wrap:anywhere}.stack-preview{display:flex;flex-direction:column;gap:3px;width:100%;min-width:0}.stack-unit{display:flex;align-items:center;gap:5px;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);min-width:0;text-align:left}.vertical-stack{gap:2px}.vertical-stack .stack-unit{border-radius:3px;border-bottom:2px solid var(--line)}.stack-name{min-width:0;overflow-wrap:anywhere;font-size:11px;line-height:1.25}.stack-number{color:var(--muted);font-size:10px;flex:none}.stack-thumb{width:28px;height:28px;object-fit:contain;background:white;border-radius:3px;flex:none}.guided-editor .position-card .space:has(.stack-preview){height:auto;min-height:82px;justify-content:flex-start;gap:6px}.guided-editor .position-card .stack-add{font-size:11px;padding:4px 6px;min-height:30px;color:var(--accent-ink);white-space:normal}.stack-controls{align-items:center;gap:8px}.stack-controls span{flex:1}.stack-controls button{font-size:12px}.position-item>.stack-number{flex:none}.position-item button[aria-label*="na pilha"]{min-width:30px;padding:4px 7px;color:var(--accent-ink)}#catalog .rack-overview .shared-location{gap:4px;justify-content:flex-start}#catalog .rack-overview .shared-location .stack-caption{color:inherit}#catalog .rack-overview .shared-location .stack-unit{width:100%;min-width:0}#catalog .rack-overview .stack-target{background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent-ink);font-weight:700}#catalog .rack-overview .stack-target strong{font-size:9px;flex:none}#catalog .rack-overview .stack-target .stack-name{flex:1}#catalog .rack-overview .shared-location .stack-name{font-size:10px}
+
+/* Pilhas: nunca quebrar nomes letra a letra. A largura física do espaço permanece. */
+.rack-selected-name{font-size:12px;font-weight:650;color:var(--accent-ink);line-height:1.35;margin:0 0 7px;overflow-wrap:break-word;min-width:0}
+.stack-preview{width:100%;max-width:100%;min-width:0;flex-shrink:0}
+.stack-caption{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;line-height:1.2}
+.stack-unit,.vertical-stack .stack-unit{display:flex;align-items:center;gap:3px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden;padding:3px 4px;min-height:25px}
+.stack-unit .stack-name{display:block;flex:1 1 0;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;word-break:normal;line-height:1.3}
+.stack-unit .stack-number{flex:0 0 auto;font-size:10px}
+.stack-unit .stack-thumb{flex:0 0 24px;width:24px;height:24px}
+#catalog .rack-overview .shared-location .stack-unit{flex-wrap:wrap;gap:2px;padding:3px;min-height:23px}
+#catalog .rack-overview .shared-location .stack-name{flex:1 1 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;word-break:normal}
+#catalog .rack-overview .stack-target .stack-marker{flex:0 0 100%;display:block;width:100%;max-width:100%;min-width:0;text-align:center;font-size:9px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#catalog .rack-overview .shared-location .stack-caption{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.guided-editor .position-card .space:has(.stack-preview){flex-wrap:nowrap;overflow:hidden;min-width:0;max-width:100%;padding:6px;gap:4px}
+.guided-editor .position-card:has(.stack-preview){min-width:132px}
+.guided-editor .position-card .stack-unit{min-height:32px}
+.guided-editor .position-card .stack-add{line-height:1.25}
+.guided-editor .position-item>span:not(.stack-number){min-width:0;flex:1 1 200px;overflow-wrap:break-word}
+
+.stack-origin-option{border-bottom:1px solid var(--line);padding:4px 0 8px;min-width:0}.stack-origin-option>label:not(.association-option){display:grid;gap:4px;margin:4px 8px;font-size:11px}.stack-origin-option select{width:100%;min-width:0;font-size:12px}.stack-duplicate{align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:6px;margin:4px 0}.stack-duplicate>span{flex:1;min-width:0;overflow-wrap:break-word}.stack-duplicate button{font-size:12px}

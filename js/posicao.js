@@ -9,5 +9,15 @@
  function setStack(d,spaceId,enabled){const sp=L.find(d.spaces,spaceId);if(typeof enabled!=="boolean")throw Error("Modo inválido.");if(enabled)sp.stacked=true;else delete sp.stacked;}
  function stackItems(d,spaceId){L.find(d.spaces,spaceId);return d.placements.filter(p=>p.spaceId===spaceId);}
  function reorderStack(d,spaceId,placementId,index){const sp=L.find(d.spaces,spaceId);if(!sp.stacked)throw Error("Ative o empilhamento primeiro.");const group=stackItems(d,spaceId),from=group.findIndex(p=>p.id===placementId);if(from<0||!Number.isInteger(index)||index<0||index>=group.length)throw Error("Ordem da pilha inválida.");if(from===index)return false;const [p]=group.splice(from,1);group.splice(index,0,p);let i=0;d.placements=d.placements.map(v=>v.spaceId===spaceId?group[i++]:v);return true;}
- root.PetPosition={place,createStructure,attachItems,reorder,setStack,stackItems,reorderStack};
+ function stackTransfer(d,shelfId,spaceId,choices){
+ if(!choices.length||new Set(choices.map(c=>c.itemId)).size!==choices.length)throw Error("Selecione produtos distintos.");
+ const dest=L.find(d.spaces,spaceId);if(dest.shelfId!==shelfId)throw Error("Posição de destino inválida.");
+ for(const c of choices){const item=L.find(d.items,c.itemId);if(item.archivedAt)throw Error("Produto arquivado.");if(d.placements.some(p=>p.itemId===c.itemId&&p.spaceId===spaceId))throw Error("Produto já está na pilha.");if(c.originId){const p=L.find(d.placements,c.originId);if(p.itemId!==c.itemId||p.spaceId===spaceId)throw Error("Localização de origem inválida.");}else if(c.keep!==true&&d.placements.some(p=>p.itemId===c.itemId))throw Error("Escolha a localização de origem ou confirme manter as existentes.");}
+ setStack(d,spaceId,true);
+ for(const c of choices){if(c.originId)L.movePlacement(d,c.originId,spaceId);else L.attach(d,c.itemId,spaceId);}
+ }
+ function unstackItem(d,spaceId,placementId){const sp=L.find(d.spaces,spaceId),p=L.find(d.placements,placementId);if(p.spaceId!==spaceId||!sp.stacked||stackItems(d,spaceId).length<2)throw Error("Selecione um produto da pilha.");const spaces=L.ordered(d.spaces.filter(v=>v.shelfId===sp.shelfId)),index=spaces.findIndex(v=>v.id===spaceId);const id=place(d,sp.shelfId,{index:index+1});L.movePlacement(d,placementId,id);if(stackItems(d,spaceId).length<2)setStack(d,spaceId,false);return id;}
+ function splitStack(d,spaceId){const sp=L.find(d.spaces,spaceId);if(!sp.stacked)throw Error("Posição não empilhada.");const group=stackItems(d,spaceId),index=L.ordered(d.spaces.filter(v=>v.shelfId===sp.shelfId)).findIndex(v=>v.id===spaceId);for(const [i,p] of group.slice(1).entries()){const id=place(d,sp.shelfId,{index:index+i+1});L.movePlacement(d,p.id,id);}setStack(d,spaceId,false);}
+ function removeOutsideLink(d,spaceId,placementId){const sp=L.find(d.spaces,spaceId),p=L.find(d.placements,placementId);if(p.spaceId===spaceId||L.find(d.spaces,p.spaceId).shelfId!==sp.shelfId||!d.placements.some(v=>v.spaceId===spaceId&&v.itemId===p.itemId))throw Error("Localização externa não corresponde à posição.");d.placements=d.placements.filter(v=>v.id!==placementId);}
+ root.PetPosition={place,createStructure,attachItems,reorder,setStack,stackItems,reorderStack,stackTransfer,unstackItem,splitStack,removeOutsideLink};
 })(globalThis);
