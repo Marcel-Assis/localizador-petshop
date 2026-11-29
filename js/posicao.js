@@ -27,5 +27,11 @@
  else if(mode==="order"){if(a.structureId!==b.structureId)throw Error("A ordem física só pode ser trocada dentro da mesma estante.");const levels=L.ordered(d.shelves.filter(sh=>sh.structureId===a.structureId)),i=levels.findIndex(sh=>sh.id===a.id),j=levels.findIndex(sh=>sh.id===b.id);[levels[i],levels[j]]=[levels[j],levels[i]];levels.forEach((sh,k)=>sh.order=k);}
  else throw Error("Tipo de troca inválido.");
  }
- root.PetPosition={swapShelves,place,createStructure,attachItems,reorder,setStack,stackItems,reorderStack,stackTransfer,unstackItem,splitStack,removeOutsideLink};
+ // Remove only empty spaces, keeping all occupied spaces and their IDs.
+ function emptySpaces(d,shelfId){L.find(d.shelves,shelfId);const used=new Set(d.placements.map(p=>p.spaceId));return L.ordered(d.spaces.filter(sp=>sp.shelfId===shelfId&&!used.has(sp.id)));}
+ function removeEmpty(d,shelfId,ids){L.find(d.shelves,shelfId);const available=new Set(emptySpaces(d,shelfId).map(sp=>sp.id)),chosen=ids??[...available];if(new Set(chosen).size!==chosen.length||chosen.some(id=>!available.has(id)))throw Error("Só é possível remover posições vazias desta prateleira.");if(!chosen.length)return 0;const removed=new Set(chosen);d.spaces=d.spaces.filter(sp=>!removed.has(sp.id));L.ordered(d.spaces.filter(sp=>sp.shelfId===shelfId)).forEach((sp,i)=>sp.order=i);return chosen.length;}
+ // Called only on positions vacated by an explicit edit, never during load.
+ // A personalized space may represent a real physical division and is kept.
+ function pruneVacated(d,ids){const candidates=new Set(ids),used=new Set(d.placements.map(p=>p.spaceId)),byShelf=new Map();for(const sp of d.spaces){if(!candidates.has(sp.id)||used.has(sp.id)||sp.label||sp.color||sp.relativeWidth!==1)continue;if(!byShelf.has(sp.shelfId))byShelf.set(sp.shelfId,[]);byShelf.get(sp.shelfId).push(sp.id);}let removed=0;for(const [shelfId,group] of byShelf)removed+=removeEmpty(d,shelfId,group);return removed;}
+ root.PetPosition={emptySpaces,removeEmpty,pruneVacated,swapShelves,place,createStructure,attachItems,reorder,setStack,stackItems,reorderStack,stackTransfer,unstackItem,splitStack,removeOutsideLink};
 })(globalThis);
