@@ -12,6 +12,7 @@ const testarConfiabilidade = (async function(M,S,A,fixture){
  const dir={getDirectoryHandle:async()=>({async *entries(){yield ["ok.backup.json",make("ok",M.serialize(d))];yield ["bad.backup.json",make("bad","{")];yield ["ignore.txt",make("ignore","{")];}})};
  const list=await S.listBackups(dir,async d=>M.validate(d));ok(list.length===2&&list.filter(v=>v.valid).length===1,"list valid and invalid");
  const candidate=await S.readBackup(list.find(v=>v.valid),async d=>M.validate(d));ok(candidate.items.length===d.items.length,"read verified");
+ await reject(()=>S.readBackup({...list.find(v=>v.valid),modifiedAt:999},async d=>M.validate(d)));
  await reject(()=>S.readBackup(list.find(v=>!v.valid)));
  const empty={getDirectoryHandle:async()=>{throw Object.assign(Error("missing"),{name:"NotFoundError"});}};ok((await S.listBackups(empty)).length===0,"no backup folder");
  let value=1,enabled=true,release,started=[],success=[],errors=[],scheduled=new Map(),seq=0;
