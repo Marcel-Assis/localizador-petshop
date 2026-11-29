@@ -54,3 +54,6 @@ Na Organização, selecione a prateleira. Arraste o cartão de uma posição sob
 
 ## Edição operacional
 Abra index.html normalmente. O aviso de teste e a opção de experimentar sem configurar aparecem somente com ?piloto=1. Use o modo piloto em uma cópia separada do projeto, nunca sobre o db real. Antes de usar a edição operacional com dados reais, confira a autorização, a gravação/reabertura e a recuperação no Windows e mantenha cópia externa.
+
+### Se a conexão não concluir
+Extraia o ZIP antes de abrir index.html. Em Conectar catálogo, escolha a pasta que contém index.html e js (não db). Permita gravação quando solicitado. Se a pasta for bloqueada, use uma instalação local comum em Documentos. Se a autorização expirar, Reabrir catálogo solicita novamente a permissão do local lembrado; Escolher outra pasta é alternativa. Confirme Salvo e a existência de db/petshop.json. Não apague nem substitua db para resolver erros; preserve uma cópia externa.

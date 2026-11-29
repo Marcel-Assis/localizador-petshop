@@ -47,6 +47,29 @@ with sync_playwright() as p:
     expect(page.locator("#pilotNotice")).to_be_hidden()
     expect(page.locator("#quickTest")).to_be_hidden()
     expect(page.locator("body")).to_have_attribute("data-edition","production")
+    expect(page.locator("#catalogPage")).to_be_hidden()
+    expect(page.locator("#globalSearch")).to_be_hidden()
+    expect(page.locator("[data-page=catalog]")).to_be_disabled()
+    expect(page.locator("[data-page=layout]")).to_be_disabled()
+    for width,height in [(1366,552),(1440,900)]:
+        page.set_viewport_size({"width":width,"height":height})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        expect(page.locator("#welcomeFiles")).to_be_visible()
+        for error,message in [("AbortError","Seleção de pasta não concluída"),("NotAllowedError","Acesso à pasta não autorizado"),("SecurityError","O navegador bloqueou")]:
+            page.evaluate("(name)=>{window.showDirectoryPicker=async()=>{throw new DOMException('technical message',name)}}",error)
+            page.locator("#quickNew").click()
+            expect(page.locator("#status")).to_contain_text(message)
+            expect(page.locator("#status")).not_to_contain_text("technical message")
+            expect(page.locator("#catalogPage")).to_be_hidden()
+            expect(page.locator("#quickNew")).to_be_enabled()
+            expect(page.locator("body")).to_have_attribute("data-ready","false")
+    page.keyboard.press("F2")
+    expect(page.locator("#quickNew")).to_be_focused()
+    page.locator("[data-page=settings]").click()
+    expect(page.locator("#welcomeFiles")).to_be_hidden()
+    expect(page.locator("#settingsPage")).to_be_visible()
+    page.locator("[data-page=search]").click()
+    expect(page.locator("#welcomeFiles")).to_be_visible()
     page.goto((ROOT / "index.html").as_uri()+"?piloto=1")
     expect(page.locator("#pilotNotice")).to_be_visible()
     expect(page.locator("#quickTest")).to_be_visible()
@@ -327,6 +350,13 @@ with sync_playwright() as p:
         await root.removeEntry(name,{recursive:true});
       }
     }""", json.dumps(data,ensure_ascii=False))
+        # Wrong directory must leave onboarding visible and not create db.
+        page.evaluate("""async()=>{const root=await navigator.storage.getDirectory();window.badProject=await root.getDirectoryHandle("wrong-"+PetModel.uid(),{create:true});window.showDirectoryPicker=async()=>window.badProject}""")
+        page.locator("#quickNew").click()
+        expect(page.locator("#status")).to_contain_text("Pasta incorreta")
+        expect(page.locator("#welcomeFiles")).to_be_visible()
+        expect(page.locator("#catalogPage")).to_be_hidden()
+        assert page.evaluate("""async()=>{try{await window.badProject.getDirectoryHandle("db");return false}catch(e){return e.name==="NotFoundError"}}""")
         # Exercise the actual UI autosave flow using a test-only picker adapter.
         # The file handles are real OPFS handles; the native picker is not automated.
         page.evaluate("""async () => {
@@ -339,6 +369,8 @@ with sync_playwright() as p:
         }""")
         page.locator("#quickNew").click()
         expect(page.locator("#saveState")).to_have_text("Salvo")
+        expect(page.locator("#welcomeFiles")).to_be_hidden()
+        expect(page.locator("[data-page=layout]")).to_be_enabled()
         expect(page.locator("#save")).to_be_hidden()
         page.get_by_role("button",name="+ Criar estante ou estrutura").click()
         page.locator("dialog[open]").get_by_label("Nome da estrutura").fill("Estante auto")
@@ -386,11 +418,27 @@ with sync_playwright() as p:
         print("Autosave em db aprovado: estante, cadastro, edição, reordenação e backups.",flush=True)
         # Existing root file must not be silently treated as an empty new catalog.
         assert page.evaluate("""async()=>{const root=await navigator.storage.getDirectory();const project=await root.getDirectoryHandle("legacy-"+PetModel.uid(),{create:true});await project.getFileHandle("index.html",{create:true});await project.getDirectoryHandle("js",{create:true});const h=await project.getFileHandle("petshop.json",{create:true});const w=await h.createWritable();await w.write(PetModel.serialize(PetModel.empty()));await w.close();try{await PetDB.projectDb(project);return false}catch(e){const copy=await PetDB.projectDb(project,true,true);return !copy.data && (await h.getFile()).size>0}}""")
-        # If retained permission is granted, reloading automatically opens existing db.
-        if page.evaluate("async()=>PetDB.granted(await PetDB.recall())"):
-            page.reload()
-            expect(page.locator("#saveState")).to_have_text("Salvo")
-            expect(page.locator("#summary")).to_contain_text("2 itens")
+        assert page.evaluate("async()=>PetDB.granted(await PetDB.recall())"), "OPFS permission must be retained in isolated browser"
+        page.reload()
+        expect(page.locator("#saveState")).to_have_text("Salvo")
+        expect(page.locator("#summary")).to_contain_text("2 itens")
+        expect(page.locator("#welcomeFiles")).to_be_hidden()
+        expect(page.locator("#catalogPage")).to_be_visible()
+        # Simulate expired permission on reload, then authorize remembered handle.
+        page.add_init_script("""(() => {
+          const proto=FileSystemHandle.prototype;
+          Object.defineProperty(proto,"queryPermission",{configurable:true,value:async()=> "prompt"});
+          Object.defineProperty(proto,"requestPermission",{configurable:true,value:async()=> "granted"});
+          window.showDirectoryPicker=async()=>{throw Error("Picker must not reopen for remembered handle")};
+        })()""")
+        page.reload()
+        expect(page.locator("#quickNew")).to_have_text("Reabrir catálogo")
+        expect(page.locator("#catalogPage")).to_be_hidden()
+        page.locator("#quickNew").click()
+        expect(page.locator("#saveState")).to_have_text("Salvo")
+        expect(page.locator("#summary")).to_contain_text("2 itens")
+        expect(page.locator("#welcomeFiles")).to_be_hidden()
+        expect(page.locator("#catalogPage")).to_be_visible()
     print("Armazenamento real no navegador isolado:",storage_result,flush=True)
     assert not errors, errors
     context.close()
