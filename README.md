@@ -59,3 +59,6 @@ PR #13 integrado (f2b0b2c). Nova home baseada na referência visual e reordenaç
 
 ## Pet Localiza 1.0 — edição operacional
 [Baixar código validado](https://github.com/Marcel-Assis/localizador-petshop/archive/4464e8eae11c512b817a14733c124b395c9b230c.zip) · [CI aprovado](https://github.com/Marcel-Assis/localizador-petshop/actions/runs/46292338207) · [Manual](docs/manual.md). PR #14 integrado. Abra index.html sem parâmetros. Preserve db/ e cópia externa. Antes de inserir dados reais, confirme gravação/reabertura e recuperação no Windows conforme roteiro de validação. Distribuição por ZIP de commit, sem release/tag formal.
+
+## Pet Localiza 1.0.1 — correção de conexão
+[Baixar versão atualizada](https://github.com/Marcel-Assis/localizador-petshop/archive/839692e69b4534e20e7b9860c0cdd943d13c3fe6.zip) · [CI aprovado](https://github.com/Marcel-Assis/localizador-petshop/actions/runs/46297854429). Corrige layout desconectado, mensagens de autorização, abertura e reconexão. Preservar db ao atualizar. Validar no Windows antes de utilizar dados reais.
