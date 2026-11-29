@@ -27,3 +27,5 @@ Metas propostas, ainda não medidas.
 - [ ] Capturar via Win+Shift+S e colar com Ctrl+V no cadastro e edição; testar arquivo e drop, texto normal, cancelamento, substituição, remoção, recorte e imagem inválida. Falha mantém cadastro e foto anterior.
 - [ ] Exibir foto exata da apresentação pesquisada em resultados, detalhe e espaço em estante/balcão, inclusive espaço compartilhado; sem foto manter rótulos e localização.
 - [ ] Exportar/importar/restaurar JSON incluindo fotos e metadados sem perda; medir tamanho, latência e consumo de memória com até 1.000 fotos fictícias e backups. Testar armazenamento insuficiente e imagens inválidas; não truncar catálogo nem descartar imagens silenciosamente.
+
+- [ ] Criar estante e níveis em uma operação, sem espaços obrigatórios; inserir produtos no início/meio/fim, compartilhar posição, associar existentes, confirmar ordem e desfazer sem perda de cadastros. Verificar que consulta única mostra foto/preço/caminho sem clique extra; resultados ambíguos não selecionam automaticamente. Medir tempo de consulta e observar funcionário novato no piloto.
