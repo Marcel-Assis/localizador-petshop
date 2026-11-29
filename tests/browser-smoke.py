@@ -272,6 +272,38 @@ with sync_playwright() as p:
         await root.removeEntry(name,{recursive:true});
       }
     }""", json.dumps(data,ensure_ascii=False))
+        # Exercise the actual UI autosave flow using a test-only picker adapter.
+        # The file handles are real OPFS handles; the native picker is not automated.
+        page.evaluate("""async () => {
+          const root=await navigator.storage.getDirectory();
+          window.testAutoDir=await root.getDirectoryHandle("ui-autosave-"+PetModel.uid(),{create:true});
+          window.showDirectoryPicker=async()=>window.testAutoDir;
+        }""")
+        page.locator("#quickNew").click()
+        expect(page.locator("#saveState")).to_have_text("Salvo")
+        expect(page.locator("#save")).to_be_hidden()
+        page.get_by_role("button",name="+ Criar estante ou estrutura").click()
+        page.locator("dialog[open]").get_by_label("Nome da estrutura").fill("Estante auto")
+        page.locator("dialog[open]").get_by_label("Número de prateleiras").fill("2")
+        page.locator("dialog[open]").get_by_role("button",name="Criar estrutura",exact=True).click()
+        expect(page.locator("#saveState")).to_have_text("Salvo")
+        assert page.evaluate("async()=> (await PetStorage.open(window.testAutoDir)).data.shelves.length") == 2
+        page.locator("#editor .insert-position").first.click()
+        page.locator("dialog[open]").get_by_role("button",name="Cadastrar novo produto").click()
+        page.locator("dialog[open]").get_by_label("Nome comercial").fill("Produto autosave")
+        page.locator("dialog[open]").get_by_label("Preço (R$)").fill("12,90")
+        page.locator("dialog[open]").get_by_role("button",name="Salvar cadastro").click()
+        expect(page.locator("#saveState")).to_have_text("Salvo")
+        assert page.evaluate("async()=> (await PetStorage.open(window.testAutoDir)).data.items[0].priceCents") == 1290
+        page.locator("[data-page=catalog]").click()
+        page.get_by_role("button",name="Editar",exact=True).click()
+        page.locator("dialog[open]").get_by_label("Preço (R$)").fill("15,90")
+        page.locator("dialog[open]").get_by_role("button",name="Salvar cadastro").click()
+        expect(page.locator("#saveState")).to_have_text("Salvo")
+        assert page.evaluate("async()=> (await PetStorage.open(window.testAutoDir)).data.items[0].priceCents") == 1590
+        expect(page.locator("#save")).to_be_hidden()
+        assert page.evaluate("async()=> (await PetStorage.listBackups(window.testAutoDir)).length") >= 3
+        print("Autosave pela interface aprovado: estante, cadastro, edição e backups.",flush=True)
     print("Armazenamento real no navegador isolado:",storage_result,flush=True)
     assert not errors, errors
     context.close()
