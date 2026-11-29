@@ -210,3 +210,5 @@ body[data-edition=production][data-screen=search]:has(#saveState[data-state=save
 .guided-editor .position-card .stack-unit{min-height:32px}
 .guided-editor .position-card .stack-add{line-height:1.25}
 .guided-editor .position-item>span:not(.stack-number){min-width:0;flex:1 1 200px;overflow-wrap:break-word}
+
+.stack-origin-option{border-bottom:1px solid var(--line);padding:4px 0 8px;min-width:0}.stack-origin-option>label:not(.association-option){display:grid;gap:4px;margin:4px 8px;font-size:11px}.stack-origin-option select{width:100%;min-width:0;font-size:12px}.stack-duplicate{align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:6px;margin:4px 0}.stack-duplicate>span{flex:1;min-width:0;overflow-wrap:break-word}.stack-duplicate button{font-size:12px}
