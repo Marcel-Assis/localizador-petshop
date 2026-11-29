@@ -168,7 +168,7 @@ with sync_playwright() as p:
 
     fresh = context.new_page()
     fresh.goto((ROOT / "index.html").as_uri())
-    fresh.locator("#quickNew").click()
+    fresh.locator("#quickTest").click()
     fresh.locator("[data-page=layout]").click()
     fresh.get_by_role("button",name="+ Criar estante ou estrutura").click()
     fresh.locator("dialog[open]").get_by_label("Nome da estrutura").fill("Estante piloto")
@@ -188,7 +188,7 @@ with sync_playwright() as p:
     # a secure loopback origin; the interface above is still tested via file://.
     with test_origin() as url:
         page.goto(url)
-        expect(page.locator("#globalSearch")).to_be_visible()
+        expect(page.locator("#quickNew")).to_be_visible()
         storage_result = page.evaluate("""async raw => {
       const M=PetModel,S=PetStorage,R=PetRecovery;
       const base=M.parse(raw);
