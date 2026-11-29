@@ -1,23 +1,24 @@
 # Pet Localiza — versão candidata ao piloto (29/11/2026)
 
-**RC3 de teste — somente dados fictícios.** Código validado no PR #9 e integrado no commit 2c01b34142d9859c7589ee554db195831a85cb98. Não constitui aprovação para uso operacional.
+**RC4 de teste — somente dados fictícios.** Código validado no PR #10 e integrado no commit ff3e7073dab17a5c284442616dd967c6b02860ae. Não constitui aprovação para uso operacional.
 
-- [Baixar código validado (ZIP fixado no commit)](https://github.com/Marcel-Assis/localizador-petshop/archive/2c01b34142d9859c7589ee554db195831a85cb98.zip)
-- [Resultado dos testes integrados](https://github.com/Marcel-Assis/localizador-petshop/actions/runs/46282293742)
+- [Baixar código validado (ZIP fixado no commit)](https://github.com/Marcel-Assis/localizador-petshop/archive/ff3e7073dab17a5c284442616dd967c6b02860ae.zip)
+- [Resultado dos testes integrados](https://github.com/Marcel-Assis/localizador-petshop/actions/runs/46283880134)
 - [Manual](manual.md) · [Validação completa](validacao-navegador.md)
 
 ## Preparação
 1. Extraia o ZIP em uma pasta de código. Use o Chrome ou Edge atualizado, em uma aba normal, não no modo anônimo. Não é preciso instalar Python, Node ou servidor.
 2. Crie uma pasta de dados vazia e descartável, por exemplo Documentos\PetLocaliza-Piloto\dados-teste. Não selecione pasta de produção, raiz de disco, pasta do código ou pasta sincronizada.
-3. Abra index.html diretamente pelo Explorador. Para experimentar com dados de exemplo, importe exemplos/petshop.exemplo.json e use Configurações > Vincular pasta vazia. Ou inicie um catálogo vazio por Abrir pasta de dados.
+3. Abra index.html diretamente pelo Explorador. Para experimentar com dados de exemplo, use Configurações > Importar JSON com exemplos/petshop.exemplo.json e depois Definir local de salvamento. Ou clique em Começar configuração para criar um catálogo vazio no local escolhido.
 4. Se o seletor estiver indisponível ou a permissão falhar, registre a mensagem e use apenas exportação de dados fictícios. Não desative proteções do navegador.
 
 ## Primeiro teste (triagem)
+- [ ] Testar tema claro/escuro, busca centralizada e seleção de estante/prateleira; confirmar autosave após cada operação, aguardando Salvo.
 - [ ] Criar uma estante com prateleiras de uma vez; inserir produtos no início, entre dois itens e no final, associar existentes e compartilhar posições. Confirmar que uma busca com resultado único apresenta preço, foto e localização sem clique adicional.
 - [ ] Conferir favicon na aba, tela inicial Localizar, navegação Catálogo/Organização/Configurações, paleta e recorte sem coordenadas, criação de níveis e associação múltipla por prateleira.
-- [ ] Abrir a pasta de teste e salvar manualmente; conferir petshop.json no Explorador e reabrir pelo aplicativo.
+- [ ] Criar catálogo de teste, aguardar indicador Salvo; conferir petshop.json no Explorador e reabrir pelo aplicativo.
 - [ ] Cadastrar dois produtos fictícios em uma prateleira, com preços diferentes, colar uma captura fictícia (Win+Shift+S, Ctrl+V), pesquisar e confirmar foto, preço e posição.
-- [ ] Editar um preço; habilitar autosave se disponível; aguardar confirmação por releitura; fechar e reabrir o aplicativo e conferir o novo valor e a foto.
+- [ ] Editar um preço sem botão de salvamento em lote; aguardar confirmação por releitura; fechar e reabrir o aplicativo e conferir o novo valor e a foto.
 - [ ] Abrir a Central de backups e conferir versões anteriores. Restaurar uma versão válida e verificar a existência de backup da versão anterior à restauração.
 - [ ] Exportar JSON para uma pasta separada, importar como cópia e conferir os itens e localizações.
 
