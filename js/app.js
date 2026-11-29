@@ -10,7 +10,7 @@
  const recoveryStatus=msg=>{$("recoveryStatus").textContent=msg;};
  function checkpoint(){if(!data||!dirty)return;const token=++checkpointToken;let rec;try{rec=R.record(draftId,data,baseRevision);}catch(e){recoveryStatus("Recuperação auxiliar falhou: "+e.message);return;}
  recoveryStatus("Gravando rascunho auxiliar…");queue.put(rec).then(()=>{if(token===checkpointToken)recoveryStatus("Rascunho auxiliar registrado (não substitui JSON).");},e=>{if(token===checkpointToken)recoveryStatus("Recuperação auxiliar indisponível: "+e.message+". Exporte ou salve o JSON.");});}
- const editor=PetEditor.create($("editor"),{data:()=>data,busy:()=>busy,change});
+ const editor=PetEditor.create($("editor"),{data:()=>data,busy:()=>busy,change,createProduct:target=>catalog.createAt(target)});
  const catalog=PetCatalogUI.create($("catalog"),{data:()=>data,busy:()=>busy,change});
  function controls(){const blocked=busy||auto.active;for(const id of ["new","folder","import","recover","backups","link"])$(id).disabled=blocked||((id==="folder"||id==="link"||id==="backups")&&typeof showDirectoryPicker!=="function")||(id==="link"&&(!data||!!session));$("save").disabled=blocked||!data||!session||session.uncertain||!dirty;$("export").disabled=busy||!data;$("auto").disabled=busy||!session||session.uncertain||!hasLocks;$("auto").checked=autoOn;$("saveState").textContent=auto.active?"Salvando…":saveError?"Salvamento interrompido":dirty?"Alterações pendentes":data?"Sem alterações pendentes":"";}
  function render(){
