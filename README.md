@@ -30,3 +30,8 @@ Referências físicas editáveis (paredes, portas, entradas, referências livres
 
 ## Validação de desenvolvimento
 O workflow [Validação leve](.github/workflows/validacao.yml) executa o smoke em Chromium e a regressão JavaScript em PRs que alterem código/testes. Não adiciona dependências à aplicação offline. O teste nativo de pasta, clipboard do Windows, recuperação de disco e desempenho com fotos no computador alvo continuam obrigatórios antes de usar dados reais.
+
+## Consulta em desktop
+A localização selecionada aparece ao lado da lista em telas largas, e abaixo em telas menores. Nenhuma biblioteca de runtime ou alteração de dados foi introduzida. PR #6 aprovado no Chromium; novo smoke ampliado para OPFS e IndexedDB, sujeito ao resultado do CI. A validação de pasta real no Windows continua necessária.
+
+A fase de armazenamento do smoke utiliza uma origem loopback temporária exclusiva dos testes; abrir o aplicativo não requer servidor. A interface em file:// foi aprovada no run 46277383939; OPFS ainda depende da nova execução.

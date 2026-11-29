@@ -4,16 +4,34 @@ Set CHROMIUM_PATH for a locally installed Chromium. Uses fictitious data only.
 """
 import json
 import os
+from contextlib import contextmanager
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
+
+@contextmanager
+def test_origin():
+    # Loopback only, ephemeral port, no external network or production server.
+    handler = partial(SimpleHTTPRequestHandler, directory=str(ROOT))
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}/index.html"
+        finally:
+            server.shutdown()
+            thread.join()
+
 with sync_playwright() as p:
     options = {"headless": True}
     if os.environ.get("CHROMIUM_PATH"):
         options["executable_path"] = os.environ["CHROMIUM_PATH"]
     browser = p.chromium.launch(**options)
-    context = browser.new_context(accept_downloads=True)
+    context = browser.new_context(accept_downloads=True, viewport={"width":1440,"height":900})
     page = context.new_page()
     page.set_default_timeout(8000)
     errors = []
@@ -29,10 +47,17 @@ with sync_playwright() as p:
     search.fill("Medicamento fictício")
     page.get_by_role("button", name="Localizar", exact=True).click()
     expect(page.locator(".located-space")).to_contain_text("LOCALIZADO")
+    expect(page.locator(".lookup-workspace")).to_have_class("lookup-workspace has-selection")
+    assert page.locator(".locator-detail").bounding_box()["x"] > page.locator(".catalog-results").bounding_box()["x"]
+    page.set_viewport_size({"width":900,"height":900})
+    assert page.locator(".locator-detail").bounding_box()["y"] > page.locator(".catalog-results").bounding_box()["y"]
+    page.set_viewport_size({"width":1440,"height":900})
     page.locator(".locator-grid").get_by_role("button", name="Aumentar zoom").click()
     expect(page.locator(".locator-grid .map-tools span")).to_have_text("125%")
     page.get_by_role("button",name="Limpar",exact=True).click()
     expect(search).to_have_value("")
+    search.fill("xzz inexistente")
+    expect(page.locator(".lookup-empty")).to_contain_text("Nenhum produto encontrado")
     search.fill("medicamento fictíci")
     expect(page.locator(".locate-item")).to_have_count(1)
     search.fill("")
@@ -85,6 +110,80 @@ with sync_playwright() as p:
     assert item["priceCents"] == 1290 and item["image"]["mime"] == "image/jpeg"
     assert item["image"]["width"] < 120
     assert any(v["itemId"] == item["id"] for v in data["placements"])
+    assert not errors, errors
+    print("Interface aprovada em Chromium: pesquisa, dois painéis, layout, cadastro, imagem e exportação.", flush=True)
+
+    # Real browser storage APIs, isolated from any user-selected directory.
+    # OPFS is browser-managed storage, not the Windows native directory picker.
+    # The same browser can restrict OPFS on file://. Exercise storage from
+    # a secure loopback origin; the interface above is still tested via file://.
+    with test_origin() as url:
+        page.goto(url)
+        expect(page.locator("#globalSearch")).to_be_visible()
+        storage_result = page.evaluate("""async raw => {
+      const M=PetModel,S=PetStorage,R=PetRecovery;
+      const base=M.parse(raw);
+      if(!navigator.storage?.getDirectory)throw Error("OPFS indisponível no navegador de teste");
+      const root=await navigator.storage.getDirectory();
+      console.log("OPFS: origem segura",location.origin);
+      const name="pet-localiza-test-"+M.uid();
+      const dir=await root.getDirectoryHandle(name,{create:true});
+      const recoveryId="browser-test-"+M.uid();
+      const check=(v,msg)=>{if(!v)throw Error(msg);};
+      try{
+        const opened=await S.open(dir);
+        check(opened.data===null,"pasta de teste não vazia");
+        const session=S.createSession(opened);
+        await session.save(base);
+        console.log("OPFS: primeira gravação concluída");
+        const first=await S.open(dir);
+        check(M.serialize(first.data)===M.serialize(base),"releitura inicial");
+        const newer=M.transact(base,d=>{d.items[0].name+=" — alterado";});
+        await session.save(newer);
+        console.log("OPFS: backup e segunda gravação concluídos");
+        const backups=await S.listBackups(dir);
+        check(backups.length===1&&backups[0].valid,"backup real inválido");
+        const old=await S.readBackup(backups[0]);
+        check(M.serialize(old)===M.serialize(base),"backup não preservou dados/fotos");
+        const restored=S.restored(newer,old);
+        await session.save(restored);
+        const final=await S.open(dir);
+        check(M.serialize(final.data)===M.serialize(restored),"restauração não persistiu");
+        const stale=S.createSession(first);
+        let conflict=false;
+        try{await stale.save(M.transact(base,d=>{d.items[0].name="conflito";}));}catch(e){conflict=true;}
+        check(conflict,"sobrescrita de revisão externa");
+        if(navigator.locks?.request){
+          let rejected=false;
+          await navigator.locks.request("pet-localiza-write-v1",async()=>{
+            try{await session.save(M.transact(restored,d=>{d.items[0].name="bloqueado";}));}
+            catch(e){rejected=true;}
+          });
+          check(rejected,"lock concorrente não recusado");
+        }
+        const record=R.record(recoveryId,newer,base.revision);
+        await R.put(record);
+        const recovered=(await R.list()).find(r=>r.id===recoveryId);
+        check(recovered&&M.serialize(R.validateRecord(recovered))===M.serialize(newer),"IndexedDB não recuperou rascunho");
+        await R.remove(recoveryId);
+        check(!(await R.list()).some(r=>r.id===recoveryId),"remoção auxiliar falhou");
+        const main=await dir.getFileHandle("petshop.json");
+        const stream=await main.createWritable();
+        await stream.write("{");await stream.close();
+        let invalid=false;try{await S.open(dir);}catch(e){invalid=true;}
+        check(invalid,"principal corrompido aceito");
+        const valid=(await S.listBackups(dir)).find(e=>e.valid);
+        check(!!valid,"backup não preservado após corrupção");
+        const safe=await S.readBackup(valid);
+        check(safe.items.length===base.items.length,"recuperação incompleta");
+        check(await (await main.getFile()).text()==="{","principal corrompido alterado");
+        return {opfs:true,indexedDB:true,webLocks:!!navigator.locks?.request};
+      }finally{
+        await R.remove(recoveryId).catch(()=>{});
+        await root.removeEntry(name,{recursive:true});
+      }
+    }""", json.dumps(data,ensure_ascii=False))
+    print("Armazenamento real no navegador isolado:",storage_result,flush=True)
     assert not errors, errors
     context.close()
     browser.close()
