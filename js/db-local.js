@@ -12,7 +12,7 @@
    return opened;
  }
  function store(mode,action){return new Promise((resolve,reject)=>{if(!root.indexedDB){reject(Error("Preferência local indisponível."));return;}const r=root.indexedDB.open("pet-localiza-project-v1",1);r.onupgradeneeded=()=>r.result.createObjectStore("projects");r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error("Preferência bloqueada."));r.onsuccess=()=>{const db=r.result;try{const tx=db.transaction("projects",mode),req=action(tx.objectStore("projects"));tx.oncomplete=()=>{db.close();resolve(req.result);};tx.onerror=tx.onabort=()=>{db.close();reject(tx.error||Error("Preferência indisponível."));};}catch(e){db.close();reject(e);}};});}
- const key=()=>root.location.href.split(/[?#]/)[0];
+ const key=()=>root.location.href.split(/[?#]/)[0]+(new URLSearchParams(root.location.search).get("piloto")==="1"?"|piloto":"");
  function remember(project){return store("readwrite",s=>s.put(project,key()));}
  function recall(){return store("readonly",s=>s.get(key()));}
  async function granted(project){return !!project&&typeof project.queryPermission==="function"&&(await project.queryPermission({mode:"readwrite"}))==="granted";}
