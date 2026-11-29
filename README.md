@@ -27,3 +27,6 @@ No editor, escolha a prateleira e clique em Cadastrar em novo espaço para acres
 
 ## Operação e manual
 Referências físicas editáveis (paredes, portas, entradas, referências livres), filtro Sem localização com contagem, associação direta de produtos, realocação individual ou coletiva preservando os vínculos e exportação individual de backups. Consulte o [manual de utilização](docs/manual.md). Não usar dados reais antes de validar.
+
+## Validação de desenvolvimento
+O workflow [Validação leve](.github/workflows/validacao.yml) executa o smoke em Chromium e a regressão JavaScript em PRs que alterem código/testes. Não adiciona dependências à aplicação offline. O teste nativo de pasta, clipboard do Windows, recuperação de disco e desempenho com fotos no computador alvo continuam obrigatórios antes de usar dados reais.
