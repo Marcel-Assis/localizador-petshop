@@ -3,7 +3,7 @@
  const L=root.PetLayout,M=root.PetModel;
  const types={shelf:"Estante",counter:"Balcão expositor",display:"Expositor",freezerVertical:"Freezer vertical",freezerHorizontal:"Freezer horizontal",custom:"Personalizado"};
  function create(host,api){
- let sectorId,structureId,shelfId,spaceId;
+ let sectorId,structureId,shelfId,spaceId;const views=new Map();
  const el=(tag,t,c)=>{const x=document.createElement(tag);if(t!=null)x.textContent=t;if(c)x.className=c;return x;};
  const button=(t,fn,disabled=false)=>{const b=el("button",t);b.type="button";b.disabled=disabled||api.busy();b.onclick=fn;return b;};
  const row=p=>{const r=el("div",null,"fields");p.append(r);return r;};
@@ -23,7 +23,7 @@
  add.append(button("Adicionar estrutura",()=>api.change(n=>{structureId=L.addStructure(n,sectorId,kind.value,name.value.trim()||types[kind.value]);shelfId=spaceId=null;})));
  const grid=el("div",null,"editor-grid"),left=el("div",null,"panel"),right=el("div",null,"panel");grid.append(left,right);host.append(grid);
  left.append(el("h3","Planta do setor"),el("p","Arraste a estrutura ou selecione e ajuste pelos campos. A linha verde indica a face de acesso.","muted"));
- const plan=svg("svg",{viewBox:"0 0 "+sector.plan.width+" "+sector.plan.height,class:"plan","aria-label":"Planta editável"});left.append(plan);
+ const plan=svg("svg",{viewBox:"0 0 "+sector.plan.width+" "+sector.plan.height,class:"plan","aria-label":"Planta editável"});left.append(plan);if(!views.has(sectorId))views.set(sectorId,{zoom:1,x:0,y:0});root.PetMapView.mount(left,plan,sector.plan.width,sector.plan.height,views.get(sectorId));
  const transform=g=>"rotate("+g.rotation+" "+(g.x+g.width/2)+" "+(g.y+g.depth/2)+")";
  function point(e){const p=plan.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(plan.getScreenCTM().inverse());}
  for(const v of ss){const g=v.footprint,group=svg("g",{transform:transform(g),role:"button",tabindex:api.busy()?-1:0,"aria-label":v.name,"aria-pressed":v.id===structureId});
@@ -33,7 +33,14 @@
  let drag=null;group.onpointerdown=e=>{if(api.busy()||e.button!==0)return;e.preventDefault();structureId=v.id;drag={p:point(e),dx:0,dy:0,id:e.pointerId};group.setPointerCapture(e.pointerId);};
  group.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;const p=point(e),b=L.bounds(g);drag.dx=Math.max(-b.left,Math.min(sector.plan.width-b.right,p.x-drag.p.x));drag.dy=Math.max(-b.top,Math.min(sector.plan.height-b.bottom,p.y-drag.p.y));group.setAttribute("transform","translate("+drag.dx+" "+drag.dy+") "+transform(g));};
  group.onpointerup=e=>{if(!drag||drag.id!==e.pointerId)return;const a=drag;drag=null;if(Math.abs(a.dx)+Math.abs(a.dy)<1){render();return;}if(!api.change(n=>{const x=L.find(n.structures,v.id).footprint;x.x+=a.dx;x.y+=a.dy;}))render();};
- group.onpointercancel=()=>{drag=null;render();};group.onkeydown=e=>{if(api.busy())return;const dirs={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-5],ArrowDown:[0,5]};if(e.key==="Enter"||e.key===" "){e.preventDefault();structureId=v.id;render();}else if(dirs[e.key]){e.preventDefault();structureId=v.id;api.change(n=>{const x=L.find(n.structures,v.id).footprint;x.x+=dirs[e.key][0];x.y+=dirs[e.key][1];});}};plan.append(group);}
+ group.onpointercancel=()=>{drag=null;render();};group.onkeydown=e=>{if(api.busy())return;const dirs={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-5],ArrowDown:[0,5]};if(e.key==="Enter"||e.key===" "){e.preventDefault();structureId=v.id;render();}else if(dirs[e.key]){e.preventDefault();structureId=v.id;api.change(n=>{const x=L.find(n.structures,v.id).footprint;x.x+=dirs[e.key][0];x.y+=dirs[e.key][1];});}};plan.append(group);
+ if(v.id===structureId&&!api.busy()){
+ const handle=svg("rect",{x:g.x+g.width-7,y:g.y+g.depth-7,width:14,height:14,fill:"#2563eb",stroke:"#fff","stroke-width":2,transform:transform(g),class:"resize-handle"});plan.append(handle);
+ let resized=null,active=false;handle.onpointerdown=e=>{if(e.button!==0)return;e.stopPropagation();e.preventDefault();active=true;handle.setPointerCapture(e.pointerId);};
+ handle.onpointermove=e=>{if(!active)return;const candidate=root.PetMapView.resize(g,point(e)),b=L.bounds(candidate);if(b.left<-.00001||b.top<-.00001||b.right>sector.plan.width+.00001||b.bottom>sector.plan.height+.00001)return;resized=candidate;rect.setAttribute("x",candidate.x);rect.setAttribute("y",candidate.y);rect.setAttribute("width",candidate.width);rect.setAttribute("height",candidate.depth);group.setAttribute("transform",transform(candidate));handle.setAttribute("x",candidate.x+candidate.width-7);handle.setAttribute("y",candidate.y+candidate.depth-7);handle.setAttribute("transform",transform(candidate));};
+ handle.onpointerup=()=>{if(!active)return;active=false;if(resized){if(!api.change(n=>Object.assign(L.find(n.structures,v.id).footprint,resized)))render();}else render();};handle.onpointercancel=()=>{active=false;render();};
+ }
+ }
  if(ss.some((v,i)=>ss.slice(i+1).some(w=>L.overlap(v.footprint,w.footprint))))left.append(el("p","Possível sobreposição de estruturas.","warning"));
  right.append(el("h3","Estrutura selecionada"));if(!s)return;
  select(right,"Estrutura",ss.map(v=>[v.id,v.name]),structureId,v=>{structureId=v;shelfId=spaceId=null;render();});
@@ -54,7 +61,7 @@
  ar.append(button("Associar",()=>api.change(n=>L.attach(n,item.value,sp.id)),!available.length));
  for(const p of d.placements.filter(p=>p.spaceId===sp.id))row(right).append(el("span",L.find(d.items,p.itemId).name),button("Retirar associação",()=>{if(confirm("Retirar somente esta localização?"))api.change(n=>{n.placements=n.placements.filter(v=>v.id!==p.id);});}));
  }
- return {render,reset(){sectorId=structureId=shelfId=spaceId=null;}};
+ return {render,reset(){sectorId=structureId=shelfId=spaceId=null;views.clear();}};
  }
  root.PetEditor={create};
 })(globalThis);
