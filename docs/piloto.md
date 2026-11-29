@@ -1,18 +1,19 @@
 # Pet Localiza — versão candidata ao piloto (29/11/2026)
 
-**RC de teste — somente dados fictícios.** Código validado no PR #7 e integrado no commit ca2445b4adc88908554bb6532538393fbb396598. Não constitui aprovação para uso operacional.
+**RC2 de teste — somente dados fictícios.** Código validado no PR #8 e integrado no commit 2a5b1f5426be1d5a271728d9913c57c1acacf575. Não constitui aprovação para uso operacional.
 
-- [Baixar código validado (ZIP fixado no commit)](https://github.com/Marcel-Assis/localizador-petshop/archive/ca2445b4adc88908554bb6532538393fbb396598.zip)
-- [Resultado dos testes integrados](https://github.com/Marcel-Assis/localizador-petshop/actions/runs/46277597265)
+- [Baixar código validado (ZIP fixado no commit)](https://github.com/Marcel-Assis/localizador-petshop/archive/2a5b1f5426be1d5a271728d9913c57c1acacf575.zip)
+- [Resultado dos testes integrados](https://github.com/Marcel-Assis/localizador-petshop/actions/runs/46280413570)
 - [Manual](manual.md) · [Validação completa](validacao-navegador.md)
 
 ## Preparação
 1. Extraia o ZIP em uma pasta de código. Use o Chrome ou Edge atualizado, em uma aba normal, não no modo anônimo. Não é preciso instalar Python, Node ou servidor.
 2. Crie uma pasta de dados vazia e descartável, por exemplo Documentos\PetLocaliza-Piloto\dados-teste. Não selecione pasta de produção, raiz de disco, pasta do código ou pasta sincronizada.
-3. Abra index.html diretamente pelo Explorador. Para experimentar com dados de exemplo, importe exemplos/petshop.exemplo.json e use Vincular pasta vazia. Ou inicie um catálogo vazio por Abrir pasta de dados.
+3. Abra index.html diretamente pelo Explorador. Para experimentar com dados de exemplo, importe exemplos/petshop.exemplo.json e use Configurações > Vincular pasta vazia. Ou inicie um catálogo vazio por Abrir pasta de dados.
 4. Se o seletor estiver indisponível ou a permissão falhar, registre a mensagem e use apenas exportação de dados fictícios. Não desative proteções do navegador.
 
 ## Primeiro teste (triagem)
+- [ ] Conferir favicon na aba, tela inicial Localizar, navegação Catálogo/Organização/Configurações, paleta e recorte sem coordenadas, criação de níveis e associação múltipla por prateleira.
 - [ ] Abrir a pasta de teste e salvar manualmente; conferir petshop.json no Explorador e reabrir pelo aplicativo.
 - [ ] Cadastrar dois produtos fictícios em uma prateleira, com preços diferentes, colar uma captura fictícia (Win+Shift+S, Ctrl+V), pesquisar e confirmar foto, preço e posição.
 - [ ] Editar um preço; habilitar autosave se disponível; aguardar confirmação por releitura; fechar e reabrir o aplicativo e conferir o novo valor e a foto.
