@@ -15,6 +15,7 @@ with sync_playwright() as p:
     browser = p.chromium.launch(**options)
     context = browser.new_context(accept_downloads=True)
     page = context.new_page()
+    page.set_default_timeout(8000)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("dialog", lambda dialog: dialog.accept())
@@ -41,9 +42,9 @@ with sync_playwright() as p:
     page.get_by_role("button",name="Mostrar localizados e não localizados (0)",exact=True).click()
     page.locator(".admin-editor > summary").click()
     page.get_by_role("button", name="Adicionar referência").click()
-    expect(page.get_by_label("Referência", exact=True)).to_have_value(
-        page.get_by_label("Referência", exact=True).locator("option").first.get_attribute("value")
-    )
+    ref = page.get_by_role("combobox", name="Referência", exact=True)
+    expect(ref).to_be_visible()
+    expect(ref.locator("option:checked")).to_have_text("Parede")
     page.get_by_role("button", name="Cadastrar em novo espaço").click()
     modal = page.locator("dialog[open]").last
     modal.get_by_label("Nome comercial").fill("Produto teste navegador")
@@ -79,6 +80,7 @@ with sync_playwright() as p:
     with page.expect_download() as download:
         page.locator("#export").click()
     data=json.loads(Path(download.value.path()).read_text(encoding="utf-8"))
+    assert any(e["name"] == "Parede" and e["type"] == "wall" for s in data["sectors"] for e in s["plan"]["elements"])
     item=next(i for i in data["items"] if i["name"]=="Produto teste navegador")
     assert item["priceCents"] == 1290 and item["image"]["mime"] == "image/jpeg"
     assert item["image"]["width"] < 120
