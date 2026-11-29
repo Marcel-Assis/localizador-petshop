@@ -17,5 +17,8 @@
  function bounds(g){const a=g.rotation*Math.PI/180,c=Math.abs(Math.cos(a)),s=Math.abs(Math.sin(a)),w=c*g.width+s*g.depth,h=s*g.width+c*g.depth;return {left:g.x+g.width/2-w/2,right:g.x+g.width/2+w/2,top:g.y+g.depth/2-h/2,bottom:g.y+g.depth/2+h/2};}
  function overlap(a,b){const A=bounds(a),B=bounds(b);return A.left<B.right-1e-6&&A.right>B.left+1e-6&&A.top<B.bottom-1e-6&&A.bottom>B.top+1e-6;}
  function attach(d,itemId,spaceId){find(d.items,itemId);find(d.spaces,spaceId);if(d.placements.some(p=>p.itemId===itemId&&p.spaceId===spaceId))throw Error("Associação já existe.");d.placements.push({id:M.uid(),itemId,spaceId});}
- root.PetLayout={ordered,find,addStructure,addShelf,addSpace,spacesFor,impact,removeSpace,removeShelf,removeSector,duplicate,moveOrder,restore,bounds,overlap,attach};
+ function addElement(d,sectorId,type,name){const p=find(d.sectors,sectorId).plan,id=M.uid();p.elements.push({id,type,name,x:0,y:0,width:Math.min(p.width/4,180),height:Math.min(p.height/8,type==="wall"?12:45)});return id;}
+ function movePlacement(d,placementId,destination){const p=find(d.placements,placementId);find(d.spaces,destination);if(p.spaceId===destination)return;if(d.placements.some(v=>v.id!==p.id&&v.itemId===p.itemId&&v.spaceId===destination))throw Error("Produto já está no destino. Retire apenas o vínculo de origem se necessário.");p.spaceId=destination;}
+ function relocateAll(d,source,destination){find(d.spaces,source);find(d.spaces,destination);if(source===destination)throw Error("Escolha outro espaço.");const moving=d.placements.filter(p=>p.spaceId===source);for(const p of moving)movePlacement(d,p.id,destination);return moving.length;}
+ root.PetLayout={ordered,find,addStructure,addShelf,addSpace,spacesFor,impact,removeSpace,removeShelf,removeSector,duplicate,moveOrder,restore,bounds,overlap,attach,addElement,movePlacement,relocateAll};
 })(globalThis);
