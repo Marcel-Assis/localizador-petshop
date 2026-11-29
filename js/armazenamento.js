@@ -65,7 +65,7 @@
   return entries.sort((a,b)=>(b.modifiedAt||0)-(a.modifiedAt||0)||(b.revision||0)-(a.revision||0));
  }
  async function readBackup(entry,validate=model.validateImages){
-  if(!entry.valid)throw Error("Cópia inválida.");const data=model.parse(await read(entry.handle));await validate(data);return data;
+  if(!entry.valid)throw Error("Cópia inválida.");const file=await entry.handle.getFile();if(file.lastModified!==entry.modifiedAt||file.size!==entry.bytes)throw Error("Backup mudou desde a listagem. Abra a central novamente.");const data=model.parse(await file.text());await validate(data);if(data.revision!==entry.revision||data.updatedAt!==entry.updatedAt||data.items.length!==entry.items||data.structures.length!==entry.structures)throw Error("Backup mudou desde a listagem.");return data;
  }
  function restored(current,candidate){
   model.validate(current);model.validate(candidate);
