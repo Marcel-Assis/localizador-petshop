@@ -61,15 +61,28 @@ with sync_playwright() as p:
     expect(page.get_by_role("button",name="Novo produto",exact=True)).to_be_hidden()
     search = page.locator("#globalSearch")
     expect(page.locator(".home-prompt")).to_be_visible()
+    expect(page.locator(".catalog-results .catalog-row")).to_have_count(3)
+    expect(page.locator(".locator-detail")).to_contain_text("Nenhum produto selecionado")
     search.fill("Medicamento fictício")
     expect(page.locator(".located-space")).to_contain_text("LOCALIZADO")
     expect(page.locator(".price-block")).to_be_visible()
     expect(page.locator(".location-path")).to_be_visible()
-    expect(page.locator(".lookup-workspace")).to_have_class("lookup-workspace has-selection single-result")
-    expect(page.locator(".catalog-results")).to_be_hidden()
-    bounds = page.locator(".search-line").bounding_box()
-    assert bounds["width"] <= 745 and abs(bounds["x"]+bounds["width"]/2-720)<20
-    assert page.locator(".locator-detail").bounding_box()["y"] > bounds["y"]
+    expect(page.locator(".lookup-workspace")).to_have_class("lookup-workspace operational has-selection")
+    expect(page.locator(".catalog-results")).to_be_visible()
+    for width,height in [(1440,900),(1366,552)]:
+        page.set_viewport_size({"width":width,"height":height})
+        left=page.locator(".lookup-sidebar").bounding_box()
+        center=page.locator(".lookup-center").bounding_box()
+        right=page.locator(".locator-detail").bounding_box()
+        assert left["x"] < center["x"] < right["x"]
+        assert center["width"] > left["width"] and center["width"] > right["width"]
+        assert abs(left["y"]-center["y"])<3 and abs(center["y"]-right["y"])<3
+        assert center["y"]+center["height"] <= height+2
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        expect(page.locator(".located-space")).to_be_visible()
+        search.focus()
+        assert search.evaluate("(e)=>getComputedStyle(e).borderTopWidth==='0px' && getComputedStyle(e).outlineStyle==='none' && getComputedStyle(e).boxShadow==='none'")
+        assert page.locator(".search-line").evaluate("(e)=>getComputedStyle(e).borderTopColor===getComputedStyle(e).getPropertyValue('--accent').trim() || getComputedStyle(e).boxShadow!=='none'")
     page.set_viewport_size({"width":900,"height":900})
     expect(page.locator(".located-space")).to_be_visible()
     page.set_viewport_size({"width":1440,"height":900})
@@ -84,6 +97,18 @@ with sync_playwright() as p:
     search.fill("")
     page.locator("[data-page=catalog]").click()
     expect(page.get_by_role("button",name="Novo produto",exact=True)).to_be_visible()
+    for theme in ["dark","light"]:
+        page.locator("[data-page=settings]").click()
+        page.locator("#themeChoice").select_option(theme)
+        page.locator("[data-page=catalog]").click()
+        expect(page.locator("html")).to_have_attribute("data-theme",theme)
+        search.focus()
+        assert page.locator(".catalog-bar").evaluate("(e)=>getComputedStyle(e).backgroundColor===getComputedStyle(e.closest(\"#catalogPage\")).backgroundColor")
+        assert search.evaluate("(e)=>getComputedStyle(e).borderTopWidth===\"0px\" && getComputedStyle(e).outlineStyle===\"none\" && getComputedStyle(e).boxShadow===\"none\"")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator("[data-page=settings]").click()
+    page.locator("#themeChoice").select_option("dark")
+    page.locator("[data-page=catalog]").click()
     page.get_by_role("button",name="Sem localização (0)",exact=True).click()
     expect(page.locator(".catalog-actions button[aria-pressed=true]")).to_have_count(1)
     expect(page.locator(".catalog-results .catalog-row")).to_have_count(0)
