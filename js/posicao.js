@@ -19,5 +19,13 @@
  function unstackItem(d,spaceId,placementId){const sp=L.find(d.spaces,spaceId),p=L.find(d.placements,placementId);if(p.spaceId!==spaceId||!sp.stacked||stackItems(d,spaceId).length<2)throw Error("Selecione um produto da pilha.");const spaces=L.ordered(d.spaces.filter(v=>v.shelfId===sp.shelfId)),index=spaces.findIndex(v=>v.id===spaceId);const id=place(d,sp.shelfId,{index:index+1});L.movePlacement(d,placementId,id);if(stackItems(d,spaceId).length<2)setStack(d,spaceId,false);return id;}
  function splitStack(d,spaceId){const sp=L.find(d.spaces,spaceId);if(!sp.stacked)throw Error("Posição não empilhada.");const group=stackItems(d,spaceId),index=L.ordered(d.spaces.filter(v=>v.shelfId===sp.shelfId)).findIndex(v=>v.id===spaceId);for(const [i,p] of group.slice(1).entries()){const id=place(d,sp.shelfId,{index:index+i+1});L.movePlacement(d,p.id,id);}setStack(d,spaceId,false);}
  function removeOutsideLink(d,spaceId,placementId){const sp=L.find(d.spaces,spaceId),p=L.find(d.placements,placementId);if(p.spaceId===spaceId||L.find(d.spaces,p.spaceId).shelfId!==sp.shelfId||!d.placements.some(v=>v.spaceId===spaceId&&v.itemId===p.itemId))throw Error("Localização externa não corresponde à posição.");d.placements=d.placements.filter(v=>v.id!==placementId);}
- root.PetPosition={place,createStructure,attachItems,reorder,setStack,stackItems,reorderStack,stackTransfer,unstackItem,splitStack,removeOutsideLink};
+ // Exchange contents by moving whole spaces, never by copying products or associations.
+ function swapShelves(d,sourceId,targetId,mode="contents"){
+ const a=L.find(d.shelves,sourceId),b=L.find(d.shelves,targetId);
+ if(a.id===b.id)throw Error("Escolha outra prateleira.");
+ if(mode==="contents"){for(const sp of d.spaces){if(sp.shelfId===a.id)sp.shelfId=b.id;else if(sp.shelfId===b.id)sp.shelfId=a.id;}}
+ else if(mode==="order"){if(a.structureId!==b.structureId)throw Error("A ordem física só pode ser trocada dentro da mesma estante.");const levels=L.ordered(d.shelves.filter(sh=>sh.structureId===a.structureId)),i=levels.findIndex(sh=>sh.id===a.id),j=levels.findIndex(sh=>sh.id===b.id);[levels[i],levels[j]]=[levels[j],levels[i]];levels.forEach((sh,k)=>sh.order=k);}
+ else throw Error("Tipo de troca inválido.");
+ }
+ root.PetPosition={swapShelves,place,createStructure,attachItems,reorder,setStack,stackItems,reorderStack,stackTransfer,unstackItem,splitStack,removeOutsideLink};
 })(globalThis);
