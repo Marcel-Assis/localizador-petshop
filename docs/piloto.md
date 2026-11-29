@@ -1,9 +1,9 @@
 # Pet Localiza — versão candidata ao piloto (29/11/2026)
 
-**RC6 de teste — somente dados fictícios.** Código validado no PR #12 e integrado no commit 4784a27f25e44811521b3c94b7fb94b6c96151e1. Não constitui aprovação para uso operacional.
+**Roteiro de homologação local da edição 1.0 — somente dados fictícios durante a validação.** Código validado no PR #14 e integrado em 4464e8eae11c512b817a14733c124b395c9b230c. Ainda não constitui homologação no Windows alvo.
 
-- [Baixar código validado (ZIP fixado no commit)](https://github.com/Marcel-Assis/localizador-petshop/archive/4784a27f25e44811521b3c94b7fb94b6c96151e1.zip)
-- [Resultado dos testes integrados](https://github.com/Marcel-Assis/localizador-petshop/actions/runs/46290104959)
+- [Baixar código validado (ZIP fixado no commit)](https://github.com/Marcel-Assis/localizador-petshop/archive/4464e8eae11c512b817a14733c124b395c9b230c.zip)
+- [Resultado dos testes integrados](https://github.com/Marcel-Assis/localizador-petshop/actions/runs/46292338207)
 - [Manual](manual.md) · [Validação completa](validacao-navegador.md)
 
 ## Preparação
@@ -41,7 +41,7 @@ Copie e preencha localmente (não publique dados reais).
 - Observações de usabilidade:
 
 ## Critério de liberação
-A versão só pode ser utilizada com dados reais após a validação de integridade no computador alvo, conferência da cópia externa e correção de falhas impeditivas. O CI aprovou Chromium em Linux: 142 verificações e smoke de interface via file://, além de OPFS/IndexedDB/Web Locks em origem loopback. Não validou o seletor nativo de pasta do Windows, a área de transferência do sistema, a recuperação após queda de energia ou a carga de 1.000 fotos no computador alvo. Backups automáticos não são excluídos; manter cópia em outro dispositivo e acompanhar espaço livre.
+A versão só pode ser utilizada com dados reais após a validação de integridade no computador alvo, conferência da cópia externa e correção de falhas impeditivas. O CI aprovou Chromium em Linux: 149 verificações e smoke de interface via file://, além de OPFS/IndexedDB/Web Locks em origem loopback. Não validou o seletor nativo de pasta do Windows, a área de transferência do sistema, a recuperação após queda de energia ou a carga de 1.000 fotos no computador alvo. Backups automáticos não são excluídos; manter cópia em outro dispositivo e acompanhar espaço livre.
 
 ## Atualizações
 O código e o JSON ficam separados. Antes de atualizar, salve, exporte e valide uma cópia externa. Extraia a próxima versão em pasta de código distinta. Nunca substitua a pasta de dados com arquivos do ZIP. Não rebaixe versão se o esquema tiver evoluído. Em falha, preserve o JSON original e exporte o rascunho; não force sobrescrita.
