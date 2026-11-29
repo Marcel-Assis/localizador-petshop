@@ -1,0 +1,24 @@
+"use strict";
+const testarLayout = (async function(M,L,R,fixture){
+ let n=0;const ok=(v,m)=>{if(!v)throw Error(m);n++;};const reject=async fn=>{let e=false;try{await fn();}catch{e=true;}ok(e,"expected rejection");};
+ const d=M.parse(fixture),s=d.structures[0],sh=d.shelves[0],sp=d.spaces[0];let newId,shId,spId;
+ const a=M.transact(d,x=>{newId=L.addStructure(x,d.sectors[0].id,"counter","Balcão");shId=L.addShelf(x,newId,"Nível");spId=L.addSpace(x,shId,"Local");L.attach(x,d.items[0].id,spId);});
+ ok(a.structures.length===3&&a.placements.length===4,"create and attach");
+ await reject(()=>M.transact(a,x=>L.attach(x,d.items[0].id,spId)));
+ const dup=M.transact(a,x=>L.duplicate(x,newId));ok(dup.structures.length===4&&dup.shelves.length===4&&dup.spaces.length===4&&dup.placements.length===4,"duplicate empty");
+ const mv=M.transact(a,x=>{const v=L.find(x.structures,s.id);v.sectorId=d.sectors[1].id;v.footprint.rotation=90;v.footprint.x=300;v.footprint.y=200;});
+ ok(JSON.stringify(mv.items)===JSON.stringify(a.items)&&JSON.stringify(mv.placements)===JSON.stringify(a.placements),"move and rotate preserve");
+ const rm=M.transact(a,x=>L.removeSpace(x,sp.id));ok(rm.items.length===3&&rm.placements.length===2,"delete occupied mixed space");
+ const rs=M.transact(a,x=>L.removeShelf(x,sh.id));ok(rs.items.length===3&&rs.placements.length===2,"delete shelf preserves");
+ const rt=M.transact(a,x=>L.removeSector(x,d.sectors[0].id));ok(rt.items.length===3&&rt.placements.length===1&&rt.structures.length===1,"delete sector preserves");
+ const undo=L.restore(rt,a);ok(undo.revision===rt.revision+1&&JSON.stringify(undo.placements)===JSON.stringify(a.placements),"undo monotonic");
+ const redo=L.restore(undo,rt);ok(redo.revision===undo.revision+1&&redo.placements.length===1,"redo monotonic");
+ await reject(()=>M.transact(a,x=>{x.sectors[0].plan.width=10;}));
+ const re=R.record("session",a,d.revision);ok(R.validateRecord(re).placements.length===4,"recover record");
+ await reject(()=>R.validateRecord({...re,revision:999}));
+ const seq=[],q=R.queue({put:async r=>{seq.push(r.revision);if(r.revision===1)throw Error("quota");},remove:async id=>seq.push(id)});
+ const p1=q.put({...re,revision:1}),p2=q.put({...re,revision:2}),p3=q.remove("session");await reject(()=>p1);await p2;await p3;ok(seq.join(",")==="1,2,session","recovery queue failure and order");
+ ok(L.overlap({x:0,y:0,width:10,depth:10,rotation:0},{x:5,y:5,width:10,depth:10,rotation:0}),"overlap");
+ ok(!L.overlap({x:0,y:0,width:10,depth:10,rotation:0},{x:10,y:0,width:10,depth:10,rotation:0}),"touching");
+ return n;
+});
