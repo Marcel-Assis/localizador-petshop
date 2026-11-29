@@ -15,7 +15,22 @@
       "relativeWidth": 1,
       "relativeHeight": 1,
       "position": 0,
-      "color": null
+      "color": null,
+      "sectorId": "sector-demo-1",
+      "view": "front"
+    },
+    {
+      "id": "structure-demo-2",
+      "sectorId": "sector-demo-2",
+      "name": "Freezer fictício",
+      "type": "freezerHorizontal",
+      "order": 0,
+      "row": "principal",
+      "relativeWidth": 1,
+      "relativeHeight": 1,
+      "position": 0,
+      "color": null,
+      "view": "top"
     }
   ],
   "shelves": [
@@ -25,12 +40,27 @@
       "order": 0,
       "relativeHeight": 1,
       "name": "Prateleira 1"
+    },
+    {
+      "id": "shelf-demo-2",
+      "structureId": "structure-demo-2",
+      "order": 0,
+      "relativeHeight": 1,
+      "name": "Compartimento"
     }
   ],
   "spaces": [
     {
       "id": "space-demo-1",
       "shelfId": "shelf-demo-1",
+      "order": 0,
+      "relativeWidth": 1,
+      "color": null,
+      "label": null
+    },
+    {
+      "id": "space-demo-2",
+      "shelfId": "shelf-demo-2",
       "order": 0,
       "relativeWidth": 1,
       "color": null,
@@ -53,6 +83,22 @@
       "barcode": null,
       "notes": null,
       "referenceColor": null
+    },
+    {
+      "id": "item-demo-2",
+      "type": "product",
+      "name": "Alimento congelado fictício",
+      "strength": null,
+      "priceCents": null,
+      "priceUpdatedAt": null,
+      "updatedAt": "2026-11-29T12:00:00Z",
+      "activeIngredient": null,
+      "manufacturer": null,
+      "category": "Alimentos",
+      "presentation": "Pacote de 500 g",
+      "barcode": null,
+      "notes": null,
+      "referenceColor": null
     }
   ],
   "placements": [
@@ -60,6 +106,11 @@
       "itemId": "item-demo-1",
       "spaceId": "space-demo-1",
       "id": "placement-demo-1"
+    },
+    {
+      "id": "placement-demo-2",
+      "itemId": "item-demo-2",
+      "spaceId": "space-demo-2"
     }
   ],
   "priceHistory": [
@@ -68,6 +119,20 @@
       "newPriceCents": 2590,
       "changedAt": "2026-11-29T12:00:00Z",
       "oldPriceCents": null
+    }
+  ],
+  "sectors": [
+    {
+      "id": "sector-demo-1",
+      "name": "Medicamentos (exemplo)",
+      "order": 0,
+      "color": null
+    },
+    {
+      "id": "sector-demo-2",
+      "name": "Congelados (exemplo)",
+      "order": 1,
+      "color": null
     }
   ]
 }

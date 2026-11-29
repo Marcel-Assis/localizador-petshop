@@ -2,10 +2,10 @@
 Metas propostas, ainda não medidas.
 
 - [ ] Abrir index.html diretamente em Chrome/Edge, sem internet nem servidor.
-- [ ] Criar, ordenar, nomear e redimensionar estantes e dois balcões; editar prateleiras/espaços sem destruir cadastros.
-- [ ] Cadastrar 300 itens fictícios e medir busca (meta 150 ms no computador alvo).
+- [ ] Criar, ordenar, nomear e redimensionar qualquer quantidade de estantes, balcões, expositores, freezers e estruturas livres em setores configuráveis; editar prateleiras/compartimentos/espaços sem destruir cadastros.
+- [ ] Cadastrar 300 itens fictícios de diversos setores (e testar cenário de 1.000 itens) e medir busca (meta 150 ms no computador alvo).
 - [ ] Busca exata nome/dosagem, parcial, sem acentos, fabricante, princípio ativo e código; aproximações rotuladas.
-- [ ] Destacar estrutura/espaço corretos, indicar múltiplas localizações; nome/apresentação completos no detalhe.
+- [ ] Busca global a partir de qualquer setor; destacar setor/estrutura/espaço corretos, indicar múltiplas localizações; nome/apresentação completos no detalhe.
 - [ ] Preço desconhecido não vira zero; centavos; rejeitar negativo, inválido ou ambíguo; pt-BR.
 - [ ] Atualização individual/em massa de preço com conferência e histórico; preservar vínculos.
 - [ ] Cadastro em massa com prévia, duplicidade sinalizada e ordem física preservada.
@@ -15,3 +15,6 @@ Metas propostas, ainda não medidas.
 - [ ] Simular permissão negada/revogada, arquivo corrompido, falha de gravação e versão incompatível; sem sucesso falso.
 - [ ] Backup e restauração com dados fictícios; nenhum dado real versionado.
 - [ ] Validar com funcionários: meta localizar item conhecido em até 5 s na interface; medir separadamente tempo físico.
+
+- [ ] Iniciar ambiente vazio; cadastrar setor com nome livre, mover estrutura entre setores preservando IDs, preços e associações; duplicar estrutura vazia com IDs novos; excluir setor ocupado com realocação ou retirada de vínculos, sem apagar catálogo.
+- [ ] Configurar freezer horizontal em vista superior, com compartimentos; exibir localização correta de alimentos congelados. Confirmar orientação física escolhida pelo usuário.

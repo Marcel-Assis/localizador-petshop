@@ -6,3 +6,5 @@ Leia docs/arquitetura.md, docs/execucao.md e docs/aceitacao.md antes de alterar 
 - Nunca apagar cadastros por edição de layout; preservar IDs e integridade referencial. Usar textContent para dados de usuário; não interpolar dados importados em innerHTML.
 - Dinheiro em centavos; null significa preço desconhecido. Não sugerir substituição farmacológica; separar sugestões aproximadas de resultados exatos.
 - Documentar decisões arquiteturais e discutir mudanças relevantes. Não afirmar testes ou publicações não realizados. Código simples e comentado quando necessário.
+
+- Não fixar setores, quantidade de estruturas, tipos de produtos, fileiras ou quantidade de prateleiras. Modelos são conveniências editáveis; mapa inicia vazio. Setores, estruturas, prateleiras e espaços têm IDs estáveis; mover ou excluir setores jamais apaga produtos. A visualização de freezer horizontal pode ser superior, sem obrigar planta baixa do estabelecimento.
