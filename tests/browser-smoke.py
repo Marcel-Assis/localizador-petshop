@@ -362,6 +362,8 @@ with sync_playwright() as p:
         }""")
         page.locator("#quickNew").click()
         expect(page.locator("#saveState")).to_have_text("Salvo")
+        expect(page.locator("#welcomeFiles")).to_be_hidden()
+        expect(page.locator("[data-page=layout]")).to_be_enabled()
         expect(page.locator("#save")).to_be_hidden()
         page.get_by_role("button",name="+ Criar estante ou estrutura").click()
         page.locator("dialog[open]").get_by_label("Nome da estrutura").fill("Estante auto")
@@ -409,11 +411,27 @@ with sync_playwright() as p:
         print("Autosave em db aprovado: estante, cadastro, edição, reordenação e backups.",flush=True)
         # Existing root file must not be silently treated as an empty new catalog.
         assert page.evaluate("""async()=>{const root=await navigator.storage.getDirectory();const project=await root.getDirectoryHandle("legacy-"+PetModel.uid(),{create:true});await project.getFileHandle("index.html",{create:true});await project.getDirectoryHandle("js",{create:true});const h=await project.getFileHandle("petshop.json",{create:true});const w=await h.createWritable();await w.write(PetModel.serialize(PetModel.empty()));await w.close();try{await PetDB.projectDb(project);return false}catch(e){const copy=await PetDB.projectDb(project,true,true);return !copy.data && (await h.getFile()).size>0}}""")
-        # If retained permission is granted, reloading automatically opens existing db.
-        if page.evaluate("async()=>PetDB.granted(await PetDB.recall())"):
-            page.reload()
-            expect(page.locator("#saveState")).to_have_text("Salvo")
-            expect(page.locator("#summary")).to_contain_text("2 itens")
+        assert page.evaluate("async()=>PetDB.granted(await PetDB.recall())"), "OPFS permission must be retained in isolated browser"
+        page.reload()
+        expect(page.locator("#saveState")).to_have_text("Salvo")
+        expect(page.locator("#summary")).to_contain_text("2 itens")
+        expect(page.locator("#welcomeFiles")).to_be_hidden()
+        expect(page.locator("#catalogPage")).to_be_visible()
+        # Simulate expired permission on reload, then authorize remembered handle.
+        page.add_init_script("""(() => {
+          const proto=FileSystemHandle.prototype;
+          Object.defineProperty(proto,"queryPermission",{configurable:true,value:async()=> "prompt"});
+          Object.defineProperty(proto,"requestPermission",{configurable:true,value:async()=> "granted"});
+          window.showDirectoryPicker=async()=>{throw Error("Picker must not reopen for remembered handle")};
+        })()""")
+        page.reload()
+        expect(page.locator("#quickNew")).to_have_text("Reabrir catálogo")
+        expect(page.locator("#catalogPage")).to_be_hidden()
+        page.locator("#quickNew").click()
+        expect(page.locator("#saveState")).to_have_text("Salvo")
+        expect(page.locator("#summary")).to_contain_text("2 itens")
+        expect(page.locator("#welcomeFiles")).to_be_hidden()
+        expect(page.locator("#catalogPage")).to_be_visible()
     print("Armazenamento real no navegador isolado:",storage_result,flush=True)
     assert not errors, errors
     context.close()
