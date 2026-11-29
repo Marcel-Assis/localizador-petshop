@@ -37,7 +37,7 @@ A localização selecionada aparece ao lado da lista em telas largas, e abaixo e
 A fase de armazenamento do smoke utiliza uma origem loopback temporária exclusiva dos testes; abrir o aplicativo não requer servidor. A interface em file:// foi aprovada no run 46277383939; OPFS aprovado na execução 46277597265.
 
 ## Versão candidata ao piloto
-[Baixar ZIP do commit validado](https://github.com/Marcel-Assis/localizador-petshop/archive/ca2445b4adc88908554bb6532538393fbb396598.zip) · [Roteiro de piloto Windows](docs/piloto.md). Somente dados fictícios até aprovação operacional.
+[Baixar ZIP do commit validado](https://github.com/Marcel-Assis/localizador-petshop/archive/2a5b1f5426be1d5a271728d9913c57c1acacf575.zip) · [Roteiro de piloto Windows](docs/piloto.md). Somente dados fictícios até aprovação operacional.
 
 ## Revisão de UX após piloto
-A tela inicial é Localizar. Catálogo reúne cadastro e manutenção, Organização reúne planta e prateleiras, Configurações concentra arquivos e backups. A paleta visual substitui campos HEX; o recorte é visual. A organização permite configurar níveis em lote e cadastrar/associar produtos a partir da prateleira. Consulte o manual. Nova revisão sujeita ao CI e validação local.
+A tela inicial é Localizar. Catálogo reúne cadastro e manutenção, Organização reúne planta e prateleiras, Configurações concentra arquivos e backups. A paleta visual substitui campos HEX; o recorte é visual. A organização permite configurar níveis em lote e cadastrar/associar produtos a partir da prateleira. Consulte o manual. PR #8 aprovado no CI (46280413570), integrado à main; RC2 disponível para validação local com dados fictícios.
