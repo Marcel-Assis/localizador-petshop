@@ -10,10 +10,12 @@
 
 Status: roteiro preparado, execução real pendente. Nenhum dado operacional antes da aprovação de integridade, restauração e recuperação. Os testes JavaScript simulados não substituem este roteiro.
 
-Teste de desenvolvimento opcional: com Python Playwright e Chromium instalados, executar python tests/browser-smoke.py (CHROMIUM_PATH opcional). Sem servidor. Roteiro automatizado cobre importação, busca, zoom, cadastro direto, paste sintético, recorte e exportação. Executado com sucesso no run 46277013721 do PR #6. Não substitui testes manuais de autorização de pasta, disco real, backup, clipboard do Windows e recuperação.
+Teste de desenvolvimento opcional: com Python Playwright e Chromium instalados, executar python tests/browser-smoke.py (CHROMIUM_PATH opcional). Interface via file://; fase de armazenamento em origem temporária de teste. Roteiro automatizado cobre importação, busca, zoom, cadastro direto, paste sintético, recorte e exportação. Executado com sucesso no run 46277013721 do PR #6. Não substitui testes manuais de autorização de pasta, disco real, backup, clipboard do Windows e recuperação.
 
 8. Adicionar/editar referências e verificar no localizador; realocar um vínculo e todos de um espaço, testar duplicidade e desfazer; conferir filtro Sem localização e exportar backup individual. Nenhuma exclusão automática.
 
 Lote 8: workflow Validação leve roda apenas em PRs com mudanças na aplicação, testes, fixtures ou no próprio workflow; também permite execução manual quando disponível na branch padrão. Um único job Chromium, sem build do aplicativo. Verifique o resultado real do job no PR. O teste automatizado não cobre o seletor nativo de pasta do Windows, permissões revogadas nem recuperação real após queda de energia.
 
 Lote 9: smoke ampliado para disposição responsiva e operações reais em OPFS (armazenamento privado do navegador em contexto isolado) e IndexedDB. Não é teste de seletor nativo ou disco externo no Windows. Consultar execução do PR antes de declarar aprovado.
+
+O smoke testa interface em file://. A fase OPFS usa servidor efêmero somente em 127.0.0.1 durante o teste, porque Chromium bloqueou OPFS na origem file://. Não introduz servidor na distribuição do aplicativo nem valida acesso a pastas reais do Windows. Run 46277383939 aprovou a interface e falhou na origem OPFS; nova execução necessária.
