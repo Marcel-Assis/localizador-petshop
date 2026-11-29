@@ -45,3 +45,6 @@ Na home, pesquise na coluna esquerda ou selecione um produto da lista alfabétic
 
 ## Estante completa
 Em Localizar, a estante aparece de cima para baixo com todos os níveis, inclusive vazios. O nível do produto recebe a marca AQUI; a posição é destacada e numerada. A planta fica abaixo; para estantes muito altas, role a coluna central, não a estante. Na Organização, selecione o nível na prévia vertical para editar suas posições abaixo. A prévia mostra quantos produtos e os nomes abreviados, preservando a ordem cadastrada. A visualização compacta é esquemática, não representa escala física exata.
+
+## Dados no projeto e planta lateral
+Selecione Conectar catálogo e autorize a pasta do Pet Localiza que contém index.html e js. O sistema usa db/petshop.json e db/backups/. Não selecione db diretamente. Quando o navegador conservar a autorização, o catálogo será reaberto automaticamente; caso contrário reconecte a pasta. Para migrar um catálogo antigo, importe seu JSON e use Definir local de salvamento, selecionando a raiz do projeto com db vazio; o original fica intacto. Ao atualizar, preserve db inteiro e faça cópia externa. Na home, consulte foto e preço à esquerda, estante no centro e mapa completo do ambiente à direita; a estrutura selecionada fica destacada.
