@@ -25,5 +25,7 @@ const testarConfiabilidade = (async function(M,S,A,fixture){
  a.cancel();enabled=false;a.schedule();ok(scheduled.size===0,"disabled");
  let attempts=0;const b=A.create({snapshot:()=>4,save:async()=>{attempts++;throw Error("disk");},enabled:()=>true,onSuccess:()=>{},onError:e=>errors.push(e),clock});
  ok(await b.flush()===false&&b.paused&&attempts===1,"pause on failure");b.schedule();ok(scheduled.size===0,"no retry loop");b.resume();await b.flush(true);ok(attempts===2,"manual retry");
+ const denied={request:async(name,opts,cb)=>cb(null)};
+ const deniedSession=S.createSession({dir:{},baseline:null},async()=>{},denied);await reject(()=>deniedSession.save(d));ok(!deniedSession.uncertain,"lock refusal does not mark uncertain");
  return n;
 });
