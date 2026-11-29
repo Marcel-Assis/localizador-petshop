@@ -38,7 +38,7 @@ with sync_playwright() as p:
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("dialog", lambda dialog: dialog.accept())
     page.goto((ROOT / "tests/index.html").as_uri())
-    expect(page.locator("#result")).to_contain_text("162 verificações aprovadas")
+    expect(page.locator("#result")).to_contain_text("176 verificações aprovadas")
     page.goto((ROOT / "index.html").as_uri())
     expect(page.locator("link[rel=icon]")).to_have_attribute("href","assets/favicon.svg")
     expect(page.locator(".brand-mark")).to_be_visible()
@@ -433,7 +433,58 @@ with sync_playwright() as p:
         expect(page.locator(".stack-target")).to_contain_text("Produto empilhado")
         expect(page.locator(".rack-target-label")).to_contain_text("Pilha 1 de 2")
         expect(page.locator(".located-space .stack-unit")).to_have_count(2)
-        print("Autosave em db aprovado: estante, cadastro, edição, pilha, reordenação e backups.",flush=True)
+        page.locator("[data-page=layout]").click()
+        cards.first.get_by_role("button",name="+ Empilhar produto").click()
+        page.locator("dialog[open]").get_by_role("button",name="Escolher produto já cadastrado").click()
+        page.locator("dialog[open]").get_by_role("checkbox",name="Segundo produto").check()
+        expect(page.locator("dialog[open]").get_by_label("Origem de Segundo produto")).not_to_have_value("")
+        page.locator("dialog[open]").get_by_role("button",name="Empilhar selecionados").click()
+        expect(page.locator("#saveState")).to_have_text("Salvo")
+        expect(cards.first.locator(".stack-unit")).to_have_count(3)
+        assert page.evaluate("async()=>{const d=(await PetStorage.open(window.testAutoDir)).data;return d.placements.length===3}")
+        cards.first.locator(".space").click()
+        page.locator(".position-item").filter(has_text="Segundo produto").get_by_role("button",name="Tirar da pilha").click()
+        expect(page.locator("#saveState")).to_have_text("Salvo")
+        expect(cards.first.locator(".stack-unit")).to_have_count(2)
+        cards.first.locator(".space").click()
+        page.get_by_role("button",name="Desfazer pilha",exact=True).click()
+        expect(page.locator("#saveState")).to_have_text("Salvo")
+        expect(cards.first.locator(".stack-unit")).to_have_count(0)
+        assert page.evaluate("async()=>{const d=(await PetStorage.open(window.testAutoDir)).data;return d.items.length===3 && d.placements.length===3 && new Set(d.placements.map(p=>p.spaceId)).size===3}")
+        # Reproduce the narrow-slot regression using a separate fictitious catalog.
+        narrow=context.new_page()
+        narrow.on("pageerror",lambda error:errors.append(str(error)))
+        narrow.goto((ROOT / "index.html").as_uri()+"?piloto=1")
+        narrow.locator("[data-page=settings]").click()
+        sample=json.loads((ROOT / "exemplos/petshop.exemplo.json").read_text(encoding="utf-8"))
+        sid=sample["shelves"][0]["id"]
+        sp=next(s for s in sample["spaces"] if s["shelfId"]==sid)
+        sp["stacked"]=True
+        target_item=sample["items"][0]
+        target_item["name"]="Produto longo Feliway Classic Difusor Refil 48 ml apresentação especial"
+        # Add seven physical positions and a second product in the same stack.
+        for i in range(1,8):
+            sample["spaces"].append(dict(sp,id="narrow-space-"+str(i),order=i,stacked=False))
+        second_item=dict(target_item,id="narrow-item",name="Outro produto de nome muito extenso com apresentação longa")
+        sample["items"].append(second_item)
+        sample["placements"].append({"id":"narrow-placement","itemId":second_item["id"],"spaceId":sp["id"]})
+        # Ensure the selected item is in the intended stack regardless of fixture ordering.
+        sample["placements"]=[p for p in sample["placements"] if not(p["itemId"]==target_item["id"] and p["spaceId"]==sp["id"])]
+        sample["placements"].append({"id":"narrow-target","itemId":target_item["id"],"spaceId":sp["id"]})
+        narrow.locator("#import").set_input_files({"name":"narrow.json","mimeType":"application/json","buffer":json.dumps(sample).encode()})
+        narrow.locator("[data-page=search]").click()
+        narrow.locator("#globalSearch").fill(target_item["name"])
+        for width,height in [(1366,552),(1100,600),(900,900)]:
+            narrow.set_viewport_size({"width":width,"height":height})
+            expect(narrow.locator(".stack-target")).to_be_visible()
+            expect(narrow.locator(".rack-selected-name")).to_contain_text(target_item["name"])
+            assert narrow.locator(".located-space .stack-unit").evaluate_all("(units)=>units.every(u=>u.getBoundingClientRect().height<55 && u.querySelector('.stack-name').getBoundingClientRect().height<=20 && getComputedStyle(u.querySelector('.stack-name')).whiteSpace==='nowrap')")
+            assert narrow.locator(".target-shelf").evaluate("(e)=>e.getBoundingClientRect().height<160")
+        narrow.locator("[data-page=layout]").click()
+        expect(narrow.locator("#editor .stack-unit").first).to_be_visible()
+        assert narrow.locator("#editor .stack-unit").evaluate_all("(units)=>units.every(u=>u.getBoundingClientRect().height<45 && u.querySelector('.stack-name').getBoundingClientRect().height<=20)")
+        narrow.close()
+        print("Autosave em db aprovado: pilhas, transferência sem duplicar, separação e regressão visual.",flush=True)
         # Existing root file must not be silently treated as an empty new catalog.
         assert page.evaluate("""async()=>{const root=await navigator.storage.getDirectory();const project=await root.getDirectoryHandle("legacy-"+PetModel.uid(),{create:true});await project.getFileHandle("index.html",{create:true});await project.getDirectoryHandle("js",{create:true});const h=await project.getFileHandle("petshop.json",{create:true});const w=await h.createWritable();await w.write(PetModel.serialize(PetModel.empty()));await w.close();try{await PetDB.projectDb(project);return false}catch(e){const copy=await PetDB.projectDb(project,true,true);return !copy.data && (await h.getFile()).size>0}}""")
         assert page.evaluate("async()=>PetDB.granted(await PetDB.recall())"), "OPFS permission must be retained in isolated browser"
