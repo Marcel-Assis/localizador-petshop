@@ -49,7 +49,7 @@
  if(loc.neighbors.length)detail.append(el("p","Próximos: "+loc.neighbors.map(C.label).join(" · "),"muted"));
  detail.append(root.PetLocator.render(data,loc,item.id));
  }
- return {render:renderResults,reset(){query="";search.value="";selected=locationId=null;filter=false;},focus(){search.focus();}};
+ return {render:renderResults,reset(){query="";search.value="";selected=locationId=null;filter=false;archived=false;},focus(){search.focus();}};
  }
  root.PetCatalogUI={create};
 })(globalThis);
