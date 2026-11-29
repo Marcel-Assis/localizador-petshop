@@ -62,3 +62,6 @@ O modo piloto é explícito (?piloto=1); use projeto separado, com db exclusivam
 
 ## Revalidação 1.0.5
 [Versão atualizada](https://github.com/Marcel-Assis/localizador-petshop/archive/3aedee02ea6a5f2786c0f887d46921a7edef13a0.zip) — CI 46310968379 aprovado. Em cópia fictícia, trocar conteúdo entre prateleiras ocupadas e vazias, conferir consulta, ordem horizontal, pilhas, fotos, preços e persistência; desfazer e testar ordem física. Validar no Windows antes de usar dados reais. Sem migração de dados.
+
+## Revalidação 1.0.6
+[Versão atualizada](https://github.com/Marcel-Assis/localizador-petshop/archive/bcc2a6ef55ca93ff4b32ee70448e659ab95360b0.zip) — CI 46316891325 aprovado. Em cópia fictícia, preencher posição vazia, limpar individual e coletivamente, desfazer e conferir vínculos, ordem, pilhas e persistência. Validar no Windows antes de usar dados reais. Sem migração automática.
