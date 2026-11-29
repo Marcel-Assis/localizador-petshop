@@ -71,3 +71,6 @@ PR #13 integrado (f2b0b2c). Nova home baseada na referência visual e reordenaç
 
 ## Pet Localiza 1.0.4 — gerenciamento do catálogo
 [Baixar versão atualizada](https://github.com/Marcel-Assis/localizador-petshop/archive/7a4b3694773979fa900abb164fce1e82367675cc.zip) · [CI aprovado](https://github.com/Marcel-Assis/localizador-petshop/actions/runs/46303622516). Editar e Excluir diretamente no catálogo, confirmação de impacto, Desfazer/Refazer na sessão e salvamento automático. 181 verificações aprovadas. Preserve db e valide no Windows.
+
+## Pet Localiza 1.0.5 — troca de prateleiras
+[Baixar versão atualizada](https://github.com/Marcel-Assis/localizador-petshop/archive/3aedee02ea6a5f2786c0f887d46921a7edef13a0.zip) · [CI aprovado](https://github.com/Marcel-Assis/localizador-petshop/actions/runs/46310968379). Troca de conteúdo entre prateleiras, inclusive de estantes diferentes, ou troca de ordem física na mesma estante. Preservação dos cadastros, posições e pilhas, prévia, confirmação, autosave e desfazer. 195 verificações aprovadas. Preserve db e valide no Windows.
