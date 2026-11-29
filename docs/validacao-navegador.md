@@ -19,3 +19,5 @@ Lote 8: workflow Validação leve roda apenas em PRs com mudanças na aplicaçã
 Lote 9: smoke ampliado para disposição responsiva e operações reais em OPFS (armazenamento privado do navegador em contexto isolado) e IndexedDB. Não é teste de seletor nativo ou disco externo no Windows. Consultar execução do PR antes de declarar aprovado.
 
 O smoke testa interface em file://. A fase OPFS usa servidor efêmero somente em 127.0.0.1 durante o teste, porque Chromium bloqueou OPFS na origem file://. Não introduz servidor na distribuição do aplicativo nem valida acesso a pastas reais do Windows. Run 46277383939 aprovou a interface e falhou na origem OPFS; nova execução necessária.
+
+Resultado confirmado: run 46277597265 aprovado em todos os passos automatizados, incluindo OPFS/IndexedDB/Web Locks em loopback. PR #7 integrado em ca2445b. O roteiro manual no Windows continua pendente. Consulte [piloto](piloto.md) para triagem e registro.
