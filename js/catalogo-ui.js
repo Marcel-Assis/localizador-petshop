@@ -50,12 +50,13 @@
  const add=btn("Novo produto",()=>edit(null)),mass=btn("Cadastro em massa",bulk),pr=btn("Editar preços",prices),missing=btn("Sem preço",()=>{filter=!filter;renderResults();});const archiveFilter=btn("Arquivados",()=>{archived=!archived;selected=locationId=null;renderResults();});const unplaced=btn("Sem localização",()=>{withoutLocation=!withoutLocation;selected=locationId=null;renderResults();});add.className="primary";actions.append(add,mass,pr,missing,archiveFilter,unplaced);
  search.oninput=()=>{query=search.value;selected=locationId=null;renderResults();};
  search.onkeydown=e=>{if(e.key==="Escape"){search.value=query="";selected=locationId=null;renderResults();}if(e.key==="Enter"){const buttons=results.querySelectorAll(".locate-item");if(buttons.length===1)buttons[0].click();else if(buttons.length>1)buttons[0].focus();}};
+ function position(target){const d=dialog("Adicionar produto à posição");d.append(el("p",target.label,"found-location"),btn("Cadastrar novo produto",()=>{d.close();edit(null,false,target);}),btn("Escolher produto já cadastrado",()=>{d.close();associate(target);}),btn("Cancelar",()=>d.close()));}
  function associate(target){
- const data=api.data(),d=dialog("Associar produtos à prateleira"),selectedIds=new Set(),list=el("div",null,"association-list"),message=el("p",target.label,"found-location"),query=field(d,"Pesquisar produtos","");d.append(message,list);
- const items=data.items.filter(i=>!i.archivedAt),apply=btn("Associar selecionados",()=>{if(!selectedIds.size)return;if(api.change(n=>{for(const id of selectedIds)L.attach(n,id,L.addSpace(n,target.shelfId));}))d.close();},true);
+ const data=api.data(),d=dialog("Escolher produtos existentes"),selectedIds=new Set(),list=el("div",null,"association-list"),message=el("p",target.label,"found-location"),query=field(d,"Pesquisar produtos","");d.append(message,list);
+ const items=data.items.filter(i=>!i.archivedAt&&(!target.spaceId||!data.placements.some(p=>p.itemId===i.id&&p.spaceId===target.spaceId))),apply=btn("Associar selecionados",()=>{if(!selectedIds.size)return;if(api.change(n=>{root.PetPosition.attachItems(n,target.shelfId,target,[...selectedIds]);}))d.close();},true);
  const counter=el("p","0 selecionados","muted");d.append(counter,apply,btn("Cancelar",()=>d.close()));
- function update(){counter.textContent=selectedIds.size+" selecionado(s) · um novo espaço por produto";apply.disabled=!selectedIds.size||api.busy();}
- function draw(){list.replaceChildren();const found=query.value.trim()?C.search(data,query.value):items;for(const item of found){const label=el("label",null,"association-option"),check=el("input");check.type="checkbox";check.checked=selectedIds.has(item.id);check.setAttribute("aria-label",C.label(item));check.onchange=()=>{if(check.checked)selectedIds.add(item.id);else selectedIds.delete(item.id);update();};label.append(check,photo(item),el("span",C.label(item)));list.append(label);}if(!found.length)list.append(el("p","Nenhum produto encontrado.","muted"));}
+ function update(){counter.textContent=selectedIds.size+" selecionado(s) · "+(target.spaceId?"mesma posição":"uma posição por produto");apply.disabled=!selectedIds.size||api.busy();}
+ function draw(){list.replaceChildren();const found=query.value.trim()?C.search(data,query.value).filter(i=>items.some(v=>v.id===i.id)):items;for(const item of found){const label=el("label",null,"association-option"),check=el("input");check.type="checkbox";check.checked=selectedIds.has(item.id);check.setAttribute("aria-label",C.label(item));check.onchange=()=>{if(check.checked)selectedIds.add(item.id);else selectedIds.delete(item.id);update();};label.append(check,photo(item),el("span",C.label(item)));list.append(label);}if(!found.length)list.append(el("p","Nenhum produto encontrado.","muted"));}
  query.oninput=draw;draw();query.focus();
  }
  function relocate(itemId,placementId=null){
@@ -78,7 +79,7 @@
  if(loc.neighbors.length)detail.append(el("p","Próximos: "+loc.neighbors.map(C.label).join(" · "),"muted"));
  detail.append(root.PetLocator.render(data,loc,item.id));
  }
- return {render:renderResults,associate,mode(next){if(next!==mode){mode=next;filter=archived=withoutLocation=false;renderResults();}},relocate,createAt:target=>edit(null,false,target),reset(){query="";search.value="";selected=locationId=null;filter=false;archived=false;withoutLocation=false;},focus(){search.focus();}};
+ return {render:renderResults,position,associate,mode(next){if(next!==mode){mode=next;filter=archived=withoutLocation=false;renderResults();}},relocate,createAt:target=>edit(null,false,target),reset(){query="";search.value="";selected=locationId=null;filter=false;archived=false;withoutLocation=false;},focus(){search.focus();}};
  }
  root.PetCatalogUI={create};
 })(globalThis);
