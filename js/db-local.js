@@ -16,7 +16,8 @@
  function remember(project){return store("readwrite",s=>s.put(project,key()));}
  function recall(){return store("readonly",s=>s.get(key()));}
  async function granted(project){return !!project&&typeof project.queryPermission==="function"&&(await project.queryPermission({mode:"readwrite"}))==="granted";}
+ async function requestAccess(project){if(typeof project.requestPermission!=="function"){if(await granted(project))return;throw new DOMException("Permission unavailable","NotAllowedError");}const permission=await project.requestPermission({mode:"readwrite"});if(permission!=="granted")throw new DOMException("Permission denied","NotAllowedError");}
  function connectionMessage(e){switch(e?.name){case "AbortError":return "Seleção de pasta não concluída. Clique em Conectar catálogo e selecione a pasta extraída do Pet Localiza. Se o Chrome bloquear esse local, use uma pasta comum em Documentos.";case "NotAllowedError":return "Acesso à pasta não autorizado. Tente novamente e permita a leitura e gravação no Chrome.";case "SecurityError":return "O navegador bloqueou o acesso à pasta. Abra index.html diretamente no Chrome ou Edge, fora do ZIP, e tente selecionar uma pasta local comum.";default:return null;}}
  async function pick(allowLegacy=false){const project=await root.showDirectoryPicker({id:"pet-localiza-project",mode:"readwrite"});return {project,opened:await projectDb(project,true,allowLegacy)};}
- root.PetDB={projectDb,remember,recall,granted,pick,connectionMessage};
+ root.PetDB={projectDb,remember,recall,granted,pick,requestAccess,connectionMessage};
 })(globalThis);
