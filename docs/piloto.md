@@ -1,9 +1,9 @@
 # Pet Localiza — versão candidata ao piloto (29/11/2026)
 
-**RC2 de teste — somente dados fictícios.** Código validado no PR #8 e integrado no commit 2a5b1f5426be1d5a271728d9913c57c1acacf575. Não constitui aprovação para uso operacional.
+**RC3 de teste — somente dados fictícios.** Código validado no PR #9 e integrado no commit 2c01b34142d9859c7589ee554db195831a85cb98. Não constitui aprovação para uso operacional.
 
-- [Baixar código validado (ZIP fixado no commit)](https://github.com/Marcel-Assis/localizador-petshop/archive/2a5b1f5426be1d5a271728d9913c57c1acacf575.zip)
-- [Resultado dos testes integrados](https://github.com/Marcel-Assis/localizador-petshop/actions/runs/46280413570)
+- [Baixar código validado (ZIP fixado no commit)](https://github.com/Marcel-Assis/localizador-petshop/archive/2c01b34142d9859c7589ee554db195831a85cb98.zip)
+- [Resultado dos testes integrados](https://github.com/Marcel-Assis/localizador-petshop/actions/runs/46282293742)
 - [Manual](manual.md) · [Validação completa](validacao-navegador.md)
 
 ## Preparação
@@ -13,6 +13,7 @@
 4. Se o seletor estiver indisponível ou a permissão falhar, registre a mensagem e use apenas exportação de dados fictícios. Não desative proteções do navegador.
 
 ## Primeiro teste (triagem)
+- [ ] Criar uma estante com prateleiras de uma vez; inserir produtos no início, entre dois itens e no final, associar existentes e compartilhar posições. Confirmar que uma busca com resultado único apresenta preço, foto e localização sem clique adicional.
 - [ ] Conferir favicon na aba, tela inicial Localizar, navegação Catálogo/Organização/Configurações, paleta e recorte sem coordenadas, criação de níveis e associação múltipla por prateleira.
 - [ ] Abrir a pasta de teste e salvar manualmente; conferir petshop.json no Explorador e reabrir pelo aplicativo.
 - [ ] Cadastrar dois produtos fictícios em uma prateleira, com preços diferentes, colar uma captura fictícia (Win+Shift+S, Ctrl+V), pesquisar e confirmar foto, preço e posição.
@@ -38,7 +39,7 @@ Copie e preencha localmente (não publique dados reais).
 - Observações de usabilidade:
 
 ## Critério de liberação
-A versão só pode ser utilizada com dados reais após a validação de integridade no computador alvo, conferência da cópia externa e correção de falhas impeditivas. O CI aprovou Chromium em Linux: 126 verificações e smoke de interface via file://, além de OPFS/IndexedDB/Web Locks em origem loopback. Não validou o seletor nativo de pasta do Windows, a área de transferência do sistema, a recuperação após queda de energia ou a carga de 1.000 fotos no computador alvo. Backups automáticos não são excluídos; manter cópia em outro dispositivo e acompanhar espaço livre.
+A versão só pode ser utilizada com dados reais após a validação de integridade no computador alvo, conferência da cópia externa e correção de falhas impeditivas. O CI aprovou Chromium em Linux: 142 verificações e smoke de interface via file://, além de OPFS/IndexedDB/Web Locks em origem loopback. Não validou o seletor nativo de pasta do Windows, a área de transferência do sistema, a recuperação após queda de energia ou a carga de 1.000 fotos no computador alvo. Backups automáticos não são excluídos; manter cópia em outro dispositivo e acompanhar espaço livre.
 
 ## Atualizações
 O código e o JSON ficam separados. Antes de atualizar, salve, exporte e valide uma cópia externa. Extraia a próxima versão em pasta de código distinta. Nunca substitua a pasta de dados com arquivos do ZIP. Não rebaixe versão se o esquema tiver evoluído. Em falha, preserve o JSON original e exporte o rascunho; não force sobrescrita.
