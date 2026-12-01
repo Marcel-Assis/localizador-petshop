@@ -75,3 +75,6 @@ Na Organização, selecione a prateleira de origem e clique em Trocar prateleira
 
 ## Posições vazias
 Na Organização, selecione uma prateleira. Remover posições vazias limpa todos os espaços sem produtos nela, após confirmação; Remover posição elimina apenas um espaço vazio. Os produtos permanecem na mesma ordem relativa. + Adicionar produto preenche a primeira posição vazia; o + entre cartões continua criando uma nova posição. Ao mover, empilhar ou excluir um produto, a posição de origem simples recém-esvaziada é removida automaticamente; espaços personalizados ficam disponíveis. A atualização não apaga posições antigas automaticamente. Use Desfazer durante a sessão se necessário.
+
+## Visualização das estantes (1.0.8)
+Na aba Localizar, escolha Compacta para leitura rápida em telas baixas ou Detalhada para ver as fotos cadastradas e cartões maiores. A escolha é lembrada pelo navegador quando possível; a localização e a ordem física não mudam. Os nomes longos aparecem abreviados nos cartões e completos no título ao passar o mouse. Todas as posições permanecem representadas, sem ocultar produtos em menus de excesso. A planta mantém somente as estruturas reais cadastradas. Para alterar dados físicos, utilize Organização.
