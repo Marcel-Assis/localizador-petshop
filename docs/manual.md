@@ -1,3 +1,6 @@
+## Armazenamento externo (a partir da versão 1.0.7)
+O aplicativo e os dados são independentes. Crie uma pasta permanente, por exemplo Documentos/Pet Localiza Dados, fora de todas as versões do aplicativo. Se já usa uma versão anterior, feche-a após confirmar Salvo, faça uma cópia de segurança e copie uma única vez todo o conteúdo da antiga pasta db (petshop.json e backups/) para a pasta permanente. Abra a versão nova, clique em Conectar catálogo e escolha diretamente a pasta permanente. Confira os cadastros e a mensagem Salvo antes de desativar a instalação antiga. Não mantenha duas cópias de trabalho simultaneamente. Nas atualizações seguintes, não mova nem substitua os dados: autorize a mesma pasta, se necessário. O navegador tenta lembrar a pasta dentro da mesma origem; file:// em outro caminho pode exigir nova seleção. Criar novo catálogo é uma ação separada, aceita somente pasta vazia e exige confirmação; não use para abrir dados existentes. Nenhum arquivo antigo é apagado ou migrado automaticamente. O modo piloto usa uma pasta de dados descartável e separada.
+
 # Manual de utilização — Pet Localiza
 
 **Versão de desenvolvimento. Use apenas dados fictícios até concluir o roteiro de validação.**
@@ -5,7 +8,7 @@
 ## Instalação e primeiros passos
 1. Baixe o ZIP do repositório e extraia em uma pasta do aplicativo, por exemplo C:\PetLocaliza\app.
 2. Crie outra pasta para os dados, por exemplo C:\PetLocaliza\dados. Não coloque dados na pasta de código.
-3. Abra index.html no Chrome ou Edge. Clique em Abrir pasta de dados e autorize a pasta de dados. Se estiver vazia, confirme o novo documento. Salve para criar petshop.json.
+3. Abra index.html no Chrome ou Edge. Clique em Conectar catálogo para abrir dados existentes ou Criar novo catálogo para uma pasta vazia.
 4. Ative Salvamento automático se disponível; caso contrário, utilize Salvar na pasta. A exportação manual é alternativa, mas um download solicitado não confirma a gravação.
 5. Não mova os dados para dentro do repositório público. Não publique preços, fotos ou cadastros do estabelecimento.
 
@@ -47,7 +50,7 @@ Na home, pesquise na coluna esquerda ou selecione um produto da lista alfabétic
 Em Localizar, a estante aparece de cima para baixo com todos os níveis, inclusive vazios. O nível do produto recebe a marca AQUI; a posição é destacada e numerada. A planta fica abaixo; para estantes muito altas, role a coluna central, não a estante. Na Organização, selecione o nível na prévia vertical para editar suas posições abaixo. A prévia mostra quantos produtos e os nomes abreviados, preservando a ordem cadastrada. A visualização compacta é esquemática, não representa escala física exata.
 
 ## Dados no projeto e planta lateral
-Selecione Conectar catálogo e autorize a pasta do Pet Localiza que contém index.html e js. O sistema usa db/petshop.json e db/backups/. Não selecione db diretamente. Quando o navegador conservar a autorização, o catálogo será reaberto automaticamente; caso contrário reconecte a pasta. Para migrar um catálogo antigo, importe seu JSON e use Definir local de salvamento, selecionando a raiz do projeto com db vazio; o original fica intacto. Ao atualizar, preserve db inteiro e faça cópia externa. Na home, consulte foto e preço à esquerda, estante no centro e mapa completo do ambiente à direita; a estrutura selecionada fica destacada.
+Selecione Conectar catálogo e autorize a pasta permanente que contém petshop.json. Veja as instruções de armazenamento externo acima.
 
 ## Reordenar produtos na prateleira
 Na Organização, selecione a prateleira. Arraste o cartão de uma posição sobre outro para deslocá-lo e reorganizar a sequência; ou use ← / → abaixo de cada cartão. Todos os produtos que compartilham a posição se movem juntos, preservando vínculos, preço e imagem. As setas nos extremos ficam desabilitadas. A alteração é gravada automaticamente quando o catálogo está conectado. Desfazer restaura a ordem anterior. Para mover entre prateleiras, continue usando Mover.
@@ -56,7 +59,7 @@ Na Organização, selecione a prateleira. Arraste o cartão de uma posição sob
 Abra index.html normalmente. O aviso de teste e a opção de experimentar sem configurar aparecem somente com ?piloto=1. Use o modo piloto em uma cópia separada do projeto, nunca sobre o db real. Antes de usar a edição operacional com dados reais, confira a autorização, a gravação/reabertura e a recuperação no Windows e mantenha cópia externa.
 
 ### Se a conexão não concluir
-Extraia o ZIP antes de abrir index.html. Em Conectar catálogo, escolha a pasta que contém index.html e js (não db). Permita gravação quando solicitado. Se a pasta for bloqueada, use uma instalação local comum em Documentos. Se a autorização expirar, Reabrir catálogo solicita novamente a permissão do local lembrado; Escolher outra pasta é alternativa. Confirme Salvo e a existência de db/petshop.json. Não apague nem substitua db para resolver erros; preserve uma cópia externa.
+Extraia o ZIP antes de abrir index.html. Selecione a pasta permanente de dados; permita gravação quando solicitado. Se a autorização expirar, use Reabrir catálogo ou Escolher outra pasta. Não apague dados para resolver erros.
 
 ## Produtos empilhados na mesma posição
 Na Organização, selecione a estante e prateleira. Use + Empilhar produto em uma posição ocupada para cadastrar ou associar outro produto sem ocupar uma nova posição horizontal. Se os produtos já compartilham a posição, selecione-a e use Organizar como pilha vertical. A ordem inicial segue as associações cadastradas; ajuste ↑/↓ para corresponder à disposição física (de cima para baixo). Novos vínculos entram na base. Para transferir um produto de outra posição sem duplicar sua localização, use Mover e escolha a posição de destino; para manter múltiplas localizações, use associar. Desativar empilhamento conserva todos os produtos. A consulta destaca o produto exato e sua ordem vertical. As posições antigas não são convertidas automaticamente. Preserve db/ antes de atualizar.
