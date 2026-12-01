@@ -37,6 +37,8 @@ with sync_playwright() as p:
     page.screenshot(path=str(OUT/"detalhada.png"),animations="disabled")
     page.set_viewport_size({"width":1366,"height":552})
     page.get_by_role("button",name="Compacta",exact=True).click()
+    assert page.locator(".rack-overview .locator-space").evaluate_all("(els)=>els.every(e=>e.getBoundingClientRect().height<=20)")
+    assert page.locator(".rack-overview .rack-slot-name").evaluate_all("(els)=>els.every(e=>e.textContent.trim().split(/\\s+/).length===1)")
     page.screenshot(path=str(OUT/"compacta.png"),animations="disabled")
     assert page.locator(".rack-overview").evaluate("(e)=>{const a=e.getBoundingClientRect(),b=e.closest(\".lookup-center\").getBoundingClientRect();return a.bottom<=b.bottom+2}"), "A estante de sete níveis deve caber na resolução compacta de teste"
     browser.close()
