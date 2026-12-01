@@ -563,7 +563,7 @@ with sync_playwright() as p:
         sp["stacked"]=True
         target_item=sample["items"][0]
         target_item["name"]="Produto longo Feliway Classic Difusor Refil 48 ml apresentação especial"
-        # Add seven physical positions and a second product in the same stack.
+        # Add seven physical positions and another product to the existing shared slot.
         for i in range(1,8):
             sample["spaces"].append(dict(sp,id="narrow-space-"+str(i),order=i,stacked=False))
         second_item=dict(target_item,id="narrow-item",name="Outro produto de nome muito extenso com apresentação longa")
@@ -582,7 +582,7 @@ with sync_playwright() as p:
             expect(narrow.locator(".located-space .rack-slot-name")).to_have_text(target_item["name"].split()[0])
             expect(narrow.locator(".rack-selected-name")).to_contain_text(target_item["name"])
             assert narrow.locator(".located-space").evaluate("(e)=>e.getBoundingClientRect().height<=20")
-            expect(narrow.locator(".located-space .rack-stack-count")).to_have_text("2")
+            expect(narrow.locator(".located-space .rack-stack-count")).to_have_text(str(sum(p["spaceId"]==sp["id"] for p in sample["placements"])))
             expect(narrow.locator(".rack-stack-details")).not_to_have_attribute("open","")
             assert narrow.locator(".located-space .rack-slot-name").evaluate("(e)=>getComputedStyle(e).whiteSpace==='nowrap'")
             assert narrow.locator(".target-shelf").evaluate("(e)=>e.getBoundingClientRect().height<160")
