@@ -103,6 +103,15 @@ with sync_playwright() as p:
     expect(page.locator(".locator-detail .map-structure")).to_have_count(sum(s["sectorId"]==target["sectorId"] for s in fixture["structures"]))
     expect(page.locator(".lookup-center .locator-plan")).to_have_count(0)
     expect(page.locator(".rack-target-label")).to_be_visible()
+    expect(page.locator(".rack-legend")).to_contain_text("Produto localizado")
+    page.get_by_role("button",name="Detalhada",exact=True).click()
+    expect(page.locator(".rack-overview")).to_have_attribute("data-density","detail")
+    detailed_min=page.locator(".rack-overview .space").first.evaluate("(e)=>parseFloat(getComputedStyle(e).minHeight)")
+    page.get_by_role("button",name="Compacta",exact=True).click()
+    expect(page.locator(".rack-overview")).to_have_attribute("data-density","compact")
+    assert page.locator(".rack-overview .space").first.evaluate("(e)=>parseFloat(getComputedStyle(e).minHeight)") < detailed_min
+    expect(page.locator(".rack-overview .rack-level-count")).to_have_count(len([s for s in fixture["shelves"] if s["structureId"]==target_id]))
+    assert page.locator(".rack-overview .locator-space").count()==sum(1 for sp in fixture["spaces"] if any(sh["id"]==sp["shelfId"] and sh["structureId"]==target_id for sh in fixture["shelves"]))
     expect(page.locator(".lookup-workspace")).to_have_class("lookup-workspace operational has-selection")
     expect(page.locator(".catalog-results")).to_be_visible()
     for width,height in [(1440,900),(1366,552)]:
@@ -124,6 +133,10 @@ with sync_playwright() as p:
     page.set_viewport_size({"width":1440,"height":900})
     page.locator(".locator-detail").get_by_role("button", name="Aumentar zoom").click()
     expect(page.locator(".locator-detail .map-tools span")).to_have_text("125%")
+    page.locator(".locator-detail").get_by_role("button",name="Planta inteira",exact=True).click()
+    expect(page.locator(".locator-detail .plan")).to_have_attribute("viewBox","0 0 1000 700")
+    page.locator(".locator-detail").get_by_role("button",name="Enquadrar",exact=True).click()
+    assert page.locator(".locator-detail .plan").get_attribute("viewBox")!="0 0 1000 700"
     page.get_by_role("button",name="Limpar",exact=True).click()
     expect(search).to_have_value("")
     search.fill("xzz inexistente")
@@ -205,6 +218,7 @@ with sync_playwright() as p:
     page.locator("[data-page=catalog]").click()
     search.fill("Produto teste navegador")
     page.locator(".catalog-results .locate-item").click()
+    page.get_by_role("button",name="Detalhada",exact=True).click()
     expect(page.locator(".located-space img")).to_be_visible()
     page.get_by_role("button",name="Realocar localização selecionada").click()
     move = page.locator("dialog[open]").last
@@ -212,6 +226,7 @@ with sync_playwright() as p:
     move.get_by_label("Prateleira de destino").select_option(index=1)
     move.get_by_label("Posição",exact=True).select_option("new:0")
     move.get_by_role("button",name="Confirmar movimentação").click()
+    page.get_by_role("button",name="Detalhada",exact=True).click()
     expect(page.locator(".located-space img")).to_be_visible()
     page.locator("[data-page=settings]").click()
     expect(page.get_by_role("button",name="Importar JSON")).to_be_visible()
@@ -251,6 +266,7 @@ with sync_playwright() as p:
     expect(fresh.locator("#editor .rack-level-button").last.locator(".mini-item-name")).to_contain_text("Produto de movimentação")
     fresh.locator("[data-page=search]").click()
     fresh.locator("#globalSearch").fill("Produto de movimentação")
+    fresh.get_by_role("button",name="Compacta",exact=True).click()
     for width,height in [(1366,552),(1440,900)]:
         fresh.set_viewport_size({"width":width,"height":height})
         rack=fresh.locator(".rack-overview")
@@ -555,6 +571,7 @@ with sync_playwright() as p:
         narrow.locator("#import").set_input_files({"name":"narrow.json","mimeType":"application/json","buffer":json.dumps(sample).encode()})
         narrow.locator("[data-page=search]").click()
         narrow.locator("#globalSearch").fill(target_item["name"])
+        narrow.get_by_role("button",name="Compacta",exact=True).click()
         for width,height in [(1366,552),(1100,600),(900,900)]:
             narrow.set_viewport_size({"width":width,"height":height})
             expect(narrow.locator(".stack-target")).to_be_visible()
@@ -584,6 +601,7 @@ with sync_playwright() as p:
         narrow.locator("#undo").click()
         expect(slots).to_have_count(7)
         narrow.close()
+        print("Redesign aprovado: modos de visualização, posições reais, legenda e prateleiras responsivas.",flush=True)
         print("Limpeza de posições vazias aprovada: reaproveitamento, exclusão individual, coletiva e desfazer.",flush=True)
         print("Autosave em db aprovado: pilhas, transferência sem duplicar, separação e regressão visual.",flush=True)
         # Opening a new version must not create a new db or overwrite data.
