@@ -119,3 +119,6 @@ Repositório público criado pelo usuário: Marcel-Assis/localizador-petshop, ma
 
 
 01/12/2026 — Lote 1.0.10 (feat/foco-visual-1.0.10): usuário aprovou foco visual sem tutorial. Consulta realça estante na planta (demais estruturas a 65%), prateleira com fundo/contorno e rótulo AQUI, cartão exato com contorno de 2px e opacidade integral. Demais cartões da mesma prateleira a 78%; outros níveis a 58%, preservando rótulos e tábuas. Sem animações, mudanças de geometria, armazenamento, esquema ou controles administrativos. aria-current na estante, prateleira e produto. Smoke ampliado para ambos os temas/densidades, posição compartilhada, busca limpa e referências preservadas. CI pendente; não declarar release antes de aprovação. Validação Windows nativa continua pendente.
+
+
+01/12/2026 — PR #25 aprovado no CI 46650929304 (núcleo, smoke integrado e capturas fictícias), merge confirmado em 110a1e2f7e1174c510588fc6a3d1eb1c14a69d94. Pet Localiza 1.0.10: https://github.com/Marcel-Assis/localizador-petshop/archive/110a1e2f7e1174c510588fc6a3d1eb1c14a69d94.zip. Sem alteração no JSON ou na pasta de dados. Validação nativa Windows e avaliação presencial da legibilidade permanecem pendentes.
