@@ -299,3 +299,11 @@ body[data-screen=search][data-ready=true] .app-header{border-bottom:1px solid va
 }
 @media(max-width:1049px){#catalog[data-mode=search] .lookup-workspace.operational{grid-template-columns:minmax(210px,32fr) minmax(0,68fr)!important}#catalog[data-mode=search] .lookup-center{min-height:280px}}
 @media(max-width:640px){#catalog[data-mode=search] .lookup-workspace.operational{grid-template-columns:minmax(0,1fr)!important}}
+
+/* Detailed density overrides operational compact defaults without changing slot geometry. */
+#catalog[data-mode=search] .locator-grid .rack-overview[data-density=detail] .shelf-row{padding:7px 4px 10px;gap:5px}
+#catalog[data-mode=search] .locator-grid .rack-overview[data-density=detail] .space{min-height:49px}
+#catalog[data-mode=search] .locator-grid .rack-overview[data-density=detail] .rack-slot-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow-wrap:normal;word-break:normal;line-height:1.15;max-height:2.3em}
+#catalog[data-mode=search] .locator-grid .rack-overview[data-density=detail] .shared-location .rack-slot-name{display:block;white-space:nowrap}
+#catalog[data-mode=search] .locator-grid .rack-overview .space>*{min-width:0;max-width:100%}
+#catalog[data-mode=search] .locator-grid .rack-overview .rack-item-marker{display:block;min-width:0}
