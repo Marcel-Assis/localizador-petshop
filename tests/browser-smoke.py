@@ -93,7 +93,7 @@ with sync_playwright() as p:
     expect(page.locator(".catalog-results .catalog-row")).to_have_count(3)
     expect(page.locator(".locator-detail")).to_contain_text("Selecione um produto para destacar")
     search.fill("Medicamento fictício")
-    expect(page.locator(".located-space")).to_contain_text("LOCALIZADO")
+    expect(page.locator(".located-space")).to_have_attribute("aria-current","true")
     expect(page.locator(".catalog-results .is-selected .result-price")).to_be_visible()
     expect(page.locator(".locator-detail .price-block")).to_have_count(0)
     expect(page.locator(".locator-detail .map-target")).to_have_count(1)
@@ -109,6 +109,8 @@ with sync_playwright() as p:
     detailed_min=page.locator(".rack-overview .space").first.evaluate("(e)=>parseFloat(getComputedStyle(e).minHeight)")
     page.get_by_role("button",name="Compacta",exact=True).click()
     expect(page.locator(".rack-overview")).to_have_attribute("data-density","compact")
+    assert page.locator(".rack-overview .locator-space:not(.empty-position) .rack-slot-name").evaluate_all("(els)=>els.every(e=>e.textContent.trim().split(/\\s+/).length===1 && getComputedStyle(e).whiteSpace===\"nowrap\")")
+    assert page.locator(".rack-overview .locator-space").evaluate_all("(els)=>els.every(e=>e.getBoundingClientRect().height<=20)")
     assert page.locator(".rack-overview .space").first.evaluate("(e)=>parseFloat(getComputedStyle(e).minHeight)") < detailed_min
     expect(page.locator(".rack-overview .rack-level-count")).to_have_count(len([s for s in fixture["shelves"] if s["structureId"]==target_id]))
     assert page.locator(".rack-overview .locator-space").count()==sum(1 for sp in fixture["spaces"] if any(sh["id"]==sp["shelfId"] and sh["structureId"]==target_id for sh in fixture["shelves"]))
@@ -449,9 +451,11 @@ with sync_playwright() as p:
         expect(page.locator("#saveState")).to_have_text("Salvo")
         page.locator("[data-page=search]").click()
         page.locator("#globalSearch").fill("Produto empilhado")
-        expect(page.locator(".stack-target")).to_contain_text("Produto empilhado")
+        expect(page.locator(".located-space .rack-slot-name")).to_have_text("Produto")
+        page.locator(".rack-stack-details summary").click()
+        expect(page.locator(".rack-stack-details .stack-target")).to_contain_text("Produto empilhado")
         expect(page.locator(".rack-target-label")).to_contain_text("Pilha 1 de 2")
-        expect(page.locator(".located-space .stack-unit")).to_have_count(2)
+        expect(page.locator(".rack-stack-details .stack-unit")).to_have_count(2)
         page.locator("[data-page=layout]").click()
         cards.first.get_by_role("button",name="+ Empilhar produto").click()
         page.locator("dialog[open]").get_by_role("button",name="Escolher produto já cadastrado").click()
@@ -559,7 +563,7 @@ with sync_playwright() as p:
         sp["stacked"]=True
         target_item=sample["items"][0]
         target_item["name"]="Produto longo Feliway Classic Difusor Refil 48 ml apresentação especial"
-        # Add seven physical positions and a second product in the same stack.
+        # Add seven physical positions and another product to the existing shared slot.
         for i in range(1,8):
             sample["spaces"].append(dict(sp,id="narrow-space-"+str(i),order=i,stacked=False))
         second_item=dict(target_item,id="narrow-item",name="Outro produto de nome muito extenso com apresentação longa")
@@ -574,9 +578,13 @@ with sync_playwright() as p:
         narrow.get_by_role("button",name="Compacta",exact=True).click()
         for width,height in [(1366,552),(1100,600),(900,900)]:
             narrow.set_viewport_size({"width":width,"height":height})
-            expect(narrow.locator(".stack-target")).to_be_visible()
+            expect(narrow.locator(".located-space")).to_be_visible()
+            expect(narrow.locator(".located-space .rack-slot-name")).to_have_text(target_item["name"].split()[0])
             expect(narrow.locator(".rack-selected-name")).to_contain_text(target_item["name"])
-            assert narrow.locator(".located-space .stack-unit").evaluate_all("(units)=>units.every(u=>u.getBoundingClientRect().height<55 && u.querySelector('.stack-name').getBoundingClientRect().height<=20 && getComputedStyle(u.querySelector('.stack-name')).whiteSpace==='nowrap')")
+            assert narrow.locator(".located-space").evaluate("(e)=>e.getBoundingClientRect().height<=20")
+            expect(narrow.locator(".located-space .rack-stack-count")).to_have_text(str(sum(p["spaceId"]==sp["id"] for p in sample["placements"])))
+            expect(narrow.locator(".rack-stack-details")).not_to_have_attribute("open","")
+            assert narrow.locator(".located-space .rack-slot-name").evaluate("(e)=>getComputedStyle(e).whiteSpace==='nowrap'")
             assert narrow.locator(".target-shelf").evaluate("(e)=>e.getBoundingClientRect().height<160")
         narrow.locator("[data-page=layout]").click()
         expect(narrow.locator("#editor .stack-unit").first).to_be_visible()
