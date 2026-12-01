@@ -89,3 +89,7 @@ PR #13 integrado (f2b0b2c). Nova home baseada na referência visual e reordenaç
 
 ## Pet Localiza 1.0.9 — estante minimalista
 [Baixar versão validada](https://github.com/Marcel-Assis/localizador-petshop/archive/7e52da99f710b7e22ba4135357a16fac0200b1cf.zip) · [CI aprovado e capturas](https://github.com/Marcel-Assis/localizador-petshop/actions/runs/46642988989). Primeira palavra do nome comercial, cartões uniformes, contador de pilha discreto, modo detalhado com miniaturas. 205 verificações aprovadas. Conecte a mesma pasta permanente de dados, sem copiar o JSON. Windows nativo ainda não validado.
+
+
+## Pet Localiza 1.0.10 — foco visual (em validação)
+A consulta atenua visualmente os produtos fora da prateleira e os vizinhos imediatos, destacando o cartão procurado com contorno, a prateleira com AQUI e a estante na planta. Todos os espaços permanecem visíveis, sem alterar dimensões ou cadastros. Compatível com a pasta externa de dados. A versão só é considerada aprovada após o CI.

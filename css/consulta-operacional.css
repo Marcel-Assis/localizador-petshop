@@ -374,3 +374,15 @@ body[data-screen=search][data-ready=true] .app-header{border-bottom:1px solid va
 #catalog[data-mode=search] .locator-grid .rack-overview[data-density=detail] .shared-location .rack-slot-name{padding-right:0}
 #catalog[data-mode=search] .locator-grid .rack-overview .located-space{border:0}
 #catalog .rack-stack-list .stack-target{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+
+
+/* Consulta: foco progressivo sem remover referências nem modificar geometria. */
+#catalog[data-mode=search] .locator-grid .rack-overview .shelf-row:not(.target-shelf) .locator-space{opacity:.58}
+#catalog[data-mode=search] .locator-grid .rack-overview .shelf-row:not(.target-shelf) .rack-level-label{opacity:.82}
+#catalog[data-mode=search] .locator-grid .rack-overview .target-shelf .locator-space:not(.located-space){opacity:.78}
+#catalog[data-mode=search] .locator-grid .rack-overview .target-shelf{background:var(--accent-soft);box-shadow:inset 0 -3px 0 var(--rack-board),inset 0 0 0 1px var(--accent);border-radius:4px}
+#catalog[data-mode=search] .locator-grid .rack-overview[data-view=top] .target-shelf{box-shadow:inset 0 0 0 1px var(--accent)}
+#catalog[data-mode=search] .locator-grid .rack-overview .located-space{opacity:1;outline:2px solid var(--accent);outline-offset:-2px;box-shadow:inset 0 0 0 1px var(--accent)}
+#catalog[data-mode=search] .locator-detail .map-structure:not(.map-target){opacity:.65}
+#catalog[data-mode=search] .locator-detail .map-target{opacity:1}
+#catalog[data-mode=search] .locator-detail .map-target rect{stroke-width:3;stroke-dasharray:none}
