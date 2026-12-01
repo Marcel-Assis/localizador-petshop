@@ -122,3 +122,6 @@ Repositório público criado pelo usuário: Marcel-Assis/localizador-petshop, ma
 
 
 01/12/2026 — PR #25 aprovado no CI 46650929304 (núcleo, smoke integrado e capturas fictícias), merge confirmado em 110a1e2f7e1174c510588fc6a3d1eb1c14a69d94. Pet Localiza 1.0.10: https://github.com/Marcel-Assis/localizador-petshop/archive/110a1e2f7e1174c510588fc6a3d1eb1c14a69d94.zip. Sem alteração no JSON ou na pasta de dados. Validação nativa Windows e avaliação presencial da legibilidade permanecem pendentes.
+
+
+01/12/2026 — Lote 1.0.11 (feat/ficha-produto-1.0.11): a pedido do usuário, ficha fixa na coluna esquerda acima da lista, com foto da apresentação exata (ampliação em diálogo), nome completo, preço cadastrado e localização ativa. Sem foto usa aviso; preço desconhecido mantém formatação existente. Layout vertical em telas altas e lado a lado em telas baixas, busca e lista permanecem disponíveis. Limpar, trocar seleção e mudar localização sincronizam a ficha; seleção única inequívoca automática existente preservada. Sem mudança de dados, catálogo administrativo ou mapas. Smoke e capturas atualizados; CI pendente, validação Windows pendente.
