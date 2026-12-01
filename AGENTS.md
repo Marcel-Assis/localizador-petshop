@@ -27,7 +27,7 @@ Leia docs/arquitetura.md, docs/execucao.md e docs/aceitacao.md antes de alterar 
 
 - Consulta e organização devem preservar ordem visual física dos níveis (de cima para baixo na vista frontal). Exibir níveis vazios, destacar alvo com texto e cor, evitar rolagem dentro da representação da estante; quando necessário, rolar coluna central. Prévia vertical clicável e edição do nível selecionado separadas; não alterar ordem persistida apenas para apresentação.
 
-- Persistir dados em db/ da raiz do projeto autorizada, proteger via gitignore, jamais enviar catálogo real. Reabrir somente se handle autorizado e JSON existente validado; não criar catálogo vazio automaticamente após erro. Preservar db em atualizações. Home: produto à esquerda, estante ao centro, planta do ambiente à direita, sem informações de produto redundantes.
+- Persistir dados em pasta permanente autorizada externa ao aplicativo, contendo petshop.json e backups/. Nunca enviar catálogo real. Conectar somente catálogo existente e validado; criar separadamente com confirmação e pasta vazia. Nunca migrar, apagar ou sobrescrever automaticamente dados antigos. Lembrar handle por origem e edição; file:// pode requerer nova autorização. Atualizações substituem somente código. Home: produto à esquerda, estante ao centro, planta do ambiente à direita, sem informações de produto redundantes.
 
 - Home fiel à referência de três colunas: cartões inteiros clicáveis, níveis com rótulo acima e faixa de posições, planta lateral, sem duplicação. Reordenação local move a posição inteira, preservando IDs e vínculos, por setas/arraste e autosave. Edição operacional padrão sem faixa de teste; modo piloto explícito em cópia separada. Não confundir aprovação CI com validação nativa Windows.
 
