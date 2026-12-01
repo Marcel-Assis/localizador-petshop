@@ -335,3 +335,8 @@ body[data-screen=search][data-ready=true] .app-header{border-bottom:1px solid va
 #catalog[data-mode=search] .locator-grid .rack-overview{border-width:4px}
 #catalog[data-mode=search] .locator-grid .rack-overview[data-density=compact] .shelf-row{padding:2px 3px 6px;gap:2px}
 }
+
+#catalog[data-mode=search] .locator-detail .plan{max-height:340px}
+#catalog[data-mode=search] .locator-detail .map-tools button[aria-label="Planta inteira"],#catalog[data-mode=search] .locator-detail .map-tools button[aria-label="Enquadrar"]{font-size:10px}
+/* Preserve explicit stack label semantics even when the marker is a colored dot. */
+#catalog[data-mode=search] .rack-overview .stack-target .stack-marker{overflow:hidden;text-indent:-9999px}
