@@ -83,3 +83,6 @@ PR #13 integrado (f2b0b2c). Nova home baseada na referência visual e reordenaç
 
 ## Pet Localiza 1.0.7 — dados externos
 [Baixar versão validada](https://github.com/Marcel-Assis/localizador-petshop/archive/e8cda423fdd8bc8de94a47e05e2b66e663c20096.zip) · [CI aprovado](https://github.com/Marcel-Assis/localizador-petshop/actions/runs/46635208921). Conecte a pasta permanente que contém petshop.json e backups, fora da instalação. Não copie dados a cada atualização; consulte o manual. Windows nativo ainda não validado.
+
+## Pet Localiza 1.0.8 — redesign e armazenamento externo
+[Baixar versão validada](https://github.com/Marcel-Assis/localizador-petshop/archive/bfbd715e8c6c6a81f6d58f80785e4d720c0a3571.zip) · [CI aprovado e capturas](https://github.com/Marcel-Assis/localizador-petshop/actions/runs/46638359150). 205 verificações aprovadas. Modos compacto/detalhado, moldura e prateleiras, planta enquadrada e dados permanentes fora do aplicativo. Siga a transferência única descrita acima, sem substituir os dados nas atualizações seguintes. Validação Windows nativa pendente.
