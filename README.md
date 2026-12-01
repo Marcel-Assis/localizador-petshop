@@ -93,3 +93,7 @@ PR #13 integrado (f2b0b2c). Nova home baseada na referência visual e reordenaç
 
 ## Pet Localiza 1.0.10 — foco visual (em validação)
 A consulta atenua visualmente os produtos fora da prateleira e os vizinhos imediatos, destacando o cartão procurado com contorno, a prateleira com AQUI e a estante na planta. Todos os espaços permanecem visíveis, sem alterar dimensões ou cadastros. Compatível com a pasta externa de dados. A versão só é considerada aprovada após o CI.
+
+
+## Pet Localiza 1.0.11 — ficha do produto selecionado (em validação)
+A coluna esquerda passa a mostrar a embalagem cadastrada em tamanho maior, nome completo, preço e localização do item selecionado. Clique na foto para ampliar. Busca e resultados continuam acessíveis; não altera o formato do catálogo nem a pasta externa de dados.

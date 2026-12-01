@@ -35,3 +35,5 @@ Metas propostas, ainda não medidas.
 - [ ] Verificar estante de sete níveis em 1366x552 e 1440x900: todos em ordem vertical, vazios visíveis, alvo no último nível claramente indicado, sem rolagem dentro da estante. Para níveis muito numerosos, somente a coluna central rola. Na Organização, selecionar cada nível na prévia vertical, conferir conteúdo e mover/remover sem alterar os demais vínculos.
 
 - [ ] Foco de consulta: alvo único integral e contornado, prateleira identificada por AQUI, outros cartões atenuados sem ocultar posições ou alterar dimensões; estrutura exata na planta com demais estruturas visíveis. Testar tema claro/escuro, Compacta/Detalhada, pilha, troca/limpeza da busca, 1366x552 e ausência de alterações no catálogo.
+
+- [ ] Ficha na consulta: foto da embalagem sem recorte, ampliação e fechamento por teclado, nome completo, preço correto inclusive desconhecido/zero, posição ativa; esconder ao limpar, trocar produto/locação sem foto obsoleta. Resultado inequívoco mostra automaticamente; sugestões exigem seleção. Busca e lista com área útil em 1366x552, ambos os temas; catálogo administrativo e JSON inalterados.
