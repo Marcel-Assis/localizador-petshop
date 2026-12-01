@@ -68,3 +68,6 @@ O modo piloto é explícito (?piloto=1); use projeto separado, com db exclusivam
 
 ## Revalidação 1.0.8
 [Versão atualizada](https://github.com/Marcel-Assis/localizador-petshop/archive/bfbd715e8c6c6a81f6d58f80785e4d720c0a3571.zip) — CI 46638359150 aprovado. Testar compacto e detalhado, pilha selecionada, sete níveis, fotos, enquadramento/planta inteira, catálogo externo e reconexão de nova versão. Capturas com dados fictícios no artefato capturas-redesign. O teste de encaixe de sete níveis vale para o cenário fictício 1366×552; estantes maiores podem exigir rolagem. Validação nativa Windows ainda pendente.
+
+## Revalidação 1.0.9
+[Versão atualizada](https://github.com/Marcel-Assis/localizador-petshop/archive/7e52da99f710b7e22ba4135357a16fac0200b1cf.zip) — CI 46642988989 aprovado. Conferir nomes curtos, tooltip, alvo, contagem e detalhes de pilhas, fotos no modo detalhado, sete prateleiras no cenário compacto de teste e integridade dos dados externos. Estantes maiores podem exigir rolagem. Windows nativo ainda pendente.
