@@ -104,6 +104,15 @@ with sync_playwright() as p:
     expect(page.locator(".lookup-center .locator-plan")).to_have_count(0)
     expect(page.locator(".rack-target-label")).to_be_visible()
     expect(page.locator(".rack-legend")).to_contain_text("Produto localizado")
+    focus=page.get_by_label("Intensidade do foco visual")
+    expect(focus).to_have_value("balanced")
+    for focus_value in ["soft","strong","normal","balanced"]:
+        focus.select_option(focus_value)
+        expect(page.locator(".locator-shelves")).to_have_attribute("data-focus",focus_value)
+        expect(page.locator(".locator-plan")).to_have_attribute("data-focus",focus_value)
+        expect(page.locator(".located-space")).to_have_attribute("aria-current","true")
+        assert page.locator(".located-space").evaluate("(e)=>getComputedStyle(e).opacity")== "1"
+    assert page.evaluate("localStorage.getItem('pet-localiza-visual-focus')") == "balanced"
     page.get_by_role("button",name="Detalhada",exact=True).click()
     expect(page.locator(".rack-overview")).to_have_attribute("data-density","detail")
     detailed_min=page.locator(".rack-overview .space").first.evaluate("(e)=>parseFloat(getComputedStyle(e).minHeight)")
