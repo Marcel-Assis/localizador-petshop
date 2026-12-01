@@ -29,3 +29,12 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Validar aplicação local e núcleo
         run: python tests/browser-smoke.py
+      - name: Capturar interface com dados fictícios
+        if: always()
+        run: python tests/captura-redesign.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capturas-redesign
+          path: preview/*.png
+          if-no-files-found: warn
