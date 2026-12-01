@@ -39,6 +39,20 @@ with sync_playwright() as p:
     page.get_by_role("button",name="Compacta",exact=True).click()
     assert page.locator(".rack-overview .locator-space").evaluate_all("(els)=>els.every(e=>e.getBoundingClientRect().height<=20)")
     assert page.locator(".rack-overview .rack-slot-name").evaluate_all("(els)=>els.every(e=>e.textContent.trim().split(/\\s+/).length===1)")
-    page.screenshot(path=str(OUT/"compacta.png"),animations="disabled")
+    focus=page.get_by_label("Intensidade do foco visual")
+    assert focus.input_value()=="balanced"
+    # Move pointer away from contextual hover restoration before capturing.
+    page.mouse.move(0,0)
+    for mode,filename in [("normal","normal"),("soft","suave"),("balanced","compacta"),("strong","forte")]:
+        focus.select_option(mode)
+        page.mouse.move(0,0)
+        expect(page.locator(".locator-shelves")).to_have_attribute("data-focus",mode)
+        expect(page.locator(".locator-plan")).to_have_attribute("data-focus",mode)
+        page.screenshot(path=str(OUT/(filename+".png")),animations="disabled")
+    focus.select_option("balanced")
+    page.mouse.move(0,0)
+    assert page.locator(".rack-overview .shelf-row:not(.target-shelf)").first.evaluate("(e)=>Number(getComputedStyle(e).opacity)") < 1
+    assert page.locator(".rack-overview .target-shelf .located-space").evaluate("(e)=>Number(getComputedStyle(e).opacity)") == 1
+    assert page.locator(".map-structure:not(.map-target)").first.evaluate("(e)=>Number(getComputedStyle(e).opacity)") < 1
     assert page.locator(".rack-overview").evaluate("(e)=>{const a=e.getBoundingClientRect(),b=e.closest(\".lookup-center\").getBoundingClientRect();return a.bottom<=b.bottom+2}"), "A estante de sete níveis deve caber na resolução compacta de teste"
     browser.close()

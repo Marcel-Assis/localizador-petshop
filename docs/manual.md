@@ -81,3 +81,6 @@ Na aba Localizar, escolha Compacta para leitura rápida em telas baixas ou Detal
 
 ## Estante simplificada (1.0.9)
 Na consulta, cada posição mostra somente a primeira palavra do nome comercial. A visualização Compacta é padrão quando não há preferência anterior; Detalhada acrescenta foto pequena ou ícone. A cor verde identifica a posição localizada e o número discreto indica uma pilha ou posição compartilhada. Para conferir os produtos da pilha selecionada, abra os detalhes abaixo da estante. O nome completo continua no catálogo e ao passar o mouse. Nenhum dado é abreviado no JSON.
+
+## Foco visual (1.0.10)
+Ao localizar um produto, a estante na planta, a prateleira e a posição correta são realçadas automaticamente. As outras continuam visíveis com contraste menor. O seletor Foco permite Normal (sem atenuação), Suave, Equilibrado (padrão) ou Forte. Passe o mouse sobre uma área atenuada para ver sua intensidade original. A preferência é local ao navegador; não altera o catálogo nem as posições físicas.
