@@ -8,8 +8,8 @@
 
 ## Preparação
 1. Extraia o ZIP em uma pasta de código. Use o Chrome ou Edge atualizado, em uma aba normal, não no modo anônimo. Não é preciso instalar Python, Node ou servidor.
-2. Crie uma pasta de dados vazia e descartável, por exemplo Documentos\PetLocaliza-Piloto\dados-teste. Use uma cópia descartável do projeto, distinta da instalação de produção. Autorize a raiz desta cópia; o sistema grava em db/. Não selecione raiz de disco ou pasta sincronizada.
-3. Abra index.html e acrescente ?piloto=1 ao endereço no navegador. Para experimentar com dados de exemplo, use Configurações > Importar JSON com exemplos/petshop.exemplo.json e depois Definir local de salvamento. Ou clique em Conectar catálogo para criar um catálogo vazio no local escolhido.
+2. Crie uma pasta de dados vazia e descartável, por exemplo Documentos\PetLocaliza-Piloto\dados-teste. Use uma cópia descartável do projeto, distinta da instalação de produção. Autorize diretamente a pasta de dados descartável externa. Não selecione raiz de disco ou pasta sincronizada.
+3. Abra index.html e acrescente ?piloto=1 ao endereço no navegador. Para experimentar com dados de exemplo, use Configurações > Importar JSON com exemplos/petshop.exemplo.json e depois Definir local de salvamento. Ou clique em Criar novo catálogo para criar um catálogo vazio no local escolhido.
 4. Se o seletor estiver indisponível ou a permissão falhar, registre a mensagem e use apenas exportação de dados fictícios. Não desative proteções do navegador.
 
 ## Primeiro teste (triagem)

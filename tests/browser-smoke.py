@@ -351,7 +351,7 @@ with sync_playwright() as p:
       }
     }""", json.dumps(data,ensure_ascii=False))
         # Wrong directory must leave onboarding visible and not create db.
-        page.evaluate("""async()=>{const root=await navigator.storage.getDirectory();window.badProject=await root.getDirectoryHandle("wrong-"+PetModel.uid(),{create:true});window.showDirectoryPicker=async()=>window.badProject}""")
+        page.evaluate("""async()=>{const root=await navigator.storage.getDirectory();window.badProject=await root.getDirectoryHandle("wrong-"+PetModel.uid(),{create:true});await window.badProject.getFileHandle("index.html",{create:true});window.showDirectoryPicker=async()=>window.badProject}""")
         page.locator("#quickNew").click()
         expect(page.locator("#status")).to_contain_text("Pasta incorreta")
         expect(page.locator("#welcomeFiles")).to_be_visible()
@@ -364,10 +364,13 @@ with sync_playwright() as p:
           window.testProject=await root.getDirectoryHandle("ui-autosave-"+PetModel.uid(),{create:true});
           await window.testProject.getFileHandle("index.html",{create:true});
           await window.testProject.getDirectoryHandle("js",{create:true});
-          window.testAutoDir=await window.testProject.getDirectoryHandle("db",{create:true});
-          window.showDirectoryPicker=async()=>window.testProject;
+          window.testAutoDir=await root.getDirectoryHandle("permanent-data-"+PetModel.uid(),{create:true});
+          window.showDirectoryPicker=async()=>window.testAutoDir;
         }""")
         page.locator("#quickNew").click()
+        expect(page.locator("#status")).to_contain_text("Nenhum catálogo encontrado")
+        assert page.evaluate("async()=> (await PetStorage.open(window.testAutoDir)).data===null")
+        page.locator("#quickCreate").click()
         expect(page.locator("#saveState")).to_have_text("Salvo")
         expect(page.locator("#welcomeFiles")).to_be_hidden()
         expect(page.locator("[data-page=layout]")).to_be_enabled()
@@ -393,9 +396,9 @@ with sync_playwright() as p:
         assert page.evaluate("async()=> (await PetStorage.open(window.testAutoDir)).data.items[0].priceCents") == 1590
         expect(page.locator("#save")).to_be_hidden()
         assert page.evaluate("async()=> (await PetStorage.listBackups(window.testAutoDir)).length") >= 3
-        assert page.evaluate("""async()=>{const project=await PetDB.recall();return await project.isSameEntry(window.testProject)}""")
+        assert page.evaluate("""async()=>{const project=await PetDB.recall();return await project.isSameEntry(window.testAutoDir)}""")
         assert page.evaluate("""async()=>{try{await window.testProject.getFileHandle("petshop.json");return false}catch(e){return e.name==="NotFoundError"}}""")
-        assert page.evaluate("""async()=>{const r=await PetDB.projectDb(window.testProject,false);return r.data.items[0].priceCents===1590}""")
+        assert page.evaluate("""async()=>{const r=await PetDB.dataFolder(window.testAutoDir);return r.data.items[0].priceCents===1590}""")
         page.locator("[data-page=layout]").click()
         page.locator("#editor .insert-position").last.click()
         page.locator("dialog[open]").get_by_role("button",name="Cadastrar novo produto").click()
@@ -583,8 +586,19 @@ with sync_playwright() as p:
         narrow.close()
         print("Limpeza de posições vazias aprovada: reaproveitamento, exclusão individual, coletiva e desfazer.",flush=True)
         print("Autosave em db aprovado: pilhas, transferência sem duplicar, separação e regressão visual.",flush=True)
-        # Existing root file must not be silently treated as an empty new catalog.
-        assert page.evaluate("""async()=>{const root=await navigator.storage.getDirectory();const project=await root.getDirectoryHandle("legacy-"+PetModel.uid(),{create:true});await project.getFileHandle("index.html",{create:true});await project.getDirectoryHandle("js",{create:true});const h=await project.getFileHandle("petshop.json",{create:true});const w=await h.createWritable();await w.write(PetModel.serialize(PetModel.empty()));await w.close();try{await PetDB.projectDb(project);return false}catch(e){const copy=await PetDB.projectDb(project,true,true);return !copy.data && (await h.getFile()).size>0}}""")
+        # Opening a new version must not create a new db or overwrite data.
+        assert page.evaluate("""async()=>{try{await window.testProject.getDirectoryHandle("db");return false}catch(e){return e.name==="NotFoundError"}}""")
+        assert page.evaluate("""async()=>{const root=await navigator.storage.getDirectory();const project=await root.getDirectoryHandle("legacy-"+PetModel.uid(),{create:true});await project.getFileHandle("index.html",{create:true});const legacy=await project.getDirectoryHandle("db",{create:true});const raw=PetModel.serialize(PetModel.empty());const h=await legacy.getFileHandle("petshop.json",{create:true});const w=await h.createWritable();await w.write(raw);await w.close();try{await PetDB.dataFolder(project);return false}catch(e){const opened=await PetDB.dataFolder(legacy);return !!opened.data && (await (await h.getFile()).text())===raw}}""")
+        assert page.evaluate("""async()=>{const root=await navigator.storage.getDirectory();const folder=await root.getDirectoryHandle("backup-only-"+PetModel.uid(),{create:true});await folder.getDirectoryHandle("backups",{create:true});try{await PetDB.requireEmpty(await PetDB.dataFolder(folder));return false}catch(e){return (await PetStorage.open(folder)).data===null}}""")
+        assert page.evaluate("""async()=>{try{await PetDB.requireEmpty(await PetDB.dataFolder(window.testAutoDir));return false}catch(e){return !!(await PetStorage.open(window.testAutoDir)).data}}""")
+        # Same browser origin, different URL (not a proof of cross-file Windows permissions).
+        another=context.new_page()
+        another.on("pageerror",lambda error:errors.append(str(error)))
+        another.goto(url+"?versao=1.0.7")
+        expect(another.locator("#summary")).to_contain_text("3 itens")
+        expect(another.locator("#welcomeFiles")).to_be_hidden()
+        another.close()
+        print("Catálogo externo aprovado: criação explícita, abertura, proteção de pasta existente e reconexão em outra URL da mesma origem.",flush=True)
         assert page.evaluate("async()=>PetDB.granted(await PetDB.recall())"), "OPFS permission must be retained in isolated browser"
         page.reload()
         expect(page.locator("#saveState")).to_have_text("Salvo")
