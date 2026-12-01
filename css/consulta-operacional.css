@@ -368,3 +368,9 @@ body[data-screen=search][data-ready=true] .app-header{border-bottom:1px solid va
 #catalog .rack-stack-list .stack-name{white-space:normal;overflow-wrap:break-word;overflow:visible}
 #catalog .rack-stack-selected{font-size:10px;color:var(--accent-ink)}
 #catalog[data-mode=search] .locator-grid .rack-overview[data-view=top] .shelf-row{box-shadow:none;border-bottom:1px solid var(--line)}
+
+/* Keep the compact representation clean even with many positions. */
+#catalog[data-mode=search] .locator-grid .rack-overview .shared-location{justify-content:center;gap:2px}
+#catalog[data-mode=search] .locator-grid .rack-overview[data-density=detail] .shared-location .rack-slot-name{padding-right:0}
+#catalog[data-mode=search] .locator-grid .rack-overview .located-space{border:0}
+#catalog .rack-stack-list .stack-target{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
