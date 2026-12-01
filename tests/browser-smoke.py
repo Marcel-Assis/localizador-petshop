@@ -214,6 +214,7 @@ with sync_playwright() as p:
     page.locator("[data-page=catalog]").click()
     search.fill("Produto teste navegador")
     page.locator(".catalog-results .locate-item").click()
+    page.get_by_role("button",name="Detalhada",exact=True).click()
     expect(page.locator(".located-space img")).to_be_visible()
     page.get_by_role("button",name="Realocar localização selecionada").click()
     move = page.locator("dialog[open]").last
@@ -221,6 +222,7 @@ with sync_playwright() as p:
     move.get_by_label("Prateleira de destino").select_option(index=1)
     move.get_by_label("Posição",exact=True).select_option("new:0")
     move.get_by_role("button",name="Confirmar movimentação").click()
+    page.get_by_role("button",name="Detalhada",exact=True).click()
     expect(page.locator(".located-space img")).to_be_visible()
     page.locator("[data-page=settings]").click()
     expect(page.get_by_role("button",name="Importar JSON")).to_be_visible()
