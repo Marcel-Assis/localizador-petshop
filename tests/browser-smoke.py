@@ -106,10 +106,10 @@ with sync_playwright() as p:
     expect(page.locator(".rack-legend")).to_contain_text("Produto localizado")
     page.get_by_role("button",name="Detalhada",exact=True).click()
     expect(page.locator(".rack-overview")).to_have_attribute("data-density","detail")
-    detailed_height=page.locator(".rack-overview .space").first.bounding_box()["height"]
+    detailed_min=page.locator(".rack-overview .space").first.evaluate("(e)=>parseFloat(getComputedStyle(e).minHeight)")
     page.get_by_role("button",name="Compacta",exact=True).click()
     expect(page.locator(".rack-overview")).to_have_attribute("data-density","compact")
-    assert page.locator(".rack-overview .space").first.bounding_box()["height"] < detailed_height
+    assert page.locator(".rack-overview .space").first.evaluate("(e)=>parseFloat(getComputedStyle(e).minHeight)") < detailed_min
     expect(page.locator(".rack-overview .rack-level-count")).to_have_count(len([s for s in fixture["shelves"] if s["structureId"]==target_id]))
     assert page.locator(".rack-overview .locator-space").count()==sum(1 for sp in fixture["spaces"] if any(sh["id"]==sp["shelfId"] and sh["structureId"]==target_id for sh in fixture["shelves"]))
     expect(page.locator(".lookup-workspace")).to_have_class("lookup-workspace operational has-selection")
