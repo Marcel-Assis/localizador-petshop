@@ -133,6 +133,10 @@ with sync_playwright() as p:
     page.set_viewport_size({"width":1440,"height":900})
     page.locator(".locator-detail").get_by_role("button", name="Aumentar zoom").click()
     expect(page.locator(".locator-detail .map-tools span")).to_have_text("125%")
+    page.locator(".locator-detail").get_by_role("button",name="Planta inteira",exact=True).click()
+    expect(page.locator(".locator-detail .plan")).to_have_attribute("viewBox","0 0 1000 700")
+    page.locator(".locator-detail").get_by_role("button",name="Enquadrar",exact=True).click()
+    assert page.locator(".locator-detail .plan").get_attribute("viewBox")!="0 0 1000 700"
     page.get_by_role("button",name="Limpar",exact=True).click()
     expect(search).to_have_value("")
     search.fill("xzz inexistente")
