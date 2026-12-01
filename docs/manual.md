@@ -78,3 +78,6 @@ Na Organização, selecione uma prateleira. Remover posições vazias limpa todo
 
 ## Visualização das estantes (1.0.8)
 Na aba Localizar, escolha Compacta para leitura rápida em telas baixas ou Detalhada para ver as fotos cadastradas e cartões maiores. A escolha é lembrada pelo navegador quando possível; a localização e a ordem física não mudam. Os nomes longos aparecem abreviados nos cartões e completos no título ao passar o mouse. Todas as posições permanecem representadas, sem ocultar produtos em menus de excesso. A planta mantém somente as estruturas reais cadastradas. Para alterar dados físicos, utilize Organização.
+
+## Estante simplificada (1.0.9)
+Na consulta, cada posição mostra somente a primeira palavra do nome comercial. A visualização Compacta é padrão quando não há preferência anterior; Detalhada acrescenta foto pequena ou ícone. A cor verde identifica a posição localizada e o número discreto indica uma pilha ou posição compartilhada. Para conferir os produtos da pilha selecionada, abra os detalhes abaixo da estante. O nome completo continua no catálogo e ao passar o mouse. Nenhum dado é abreviado no JSON.
