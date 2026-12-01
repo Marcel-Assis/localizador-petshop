@@ -80,3 +80,6 @@ PR #13 integrado (f2b0b2c). Nova home baseada na referência visual e reordenaç
 
 ## Pet Localiza 1.0.6 — posições vazias
 [Baixar versão atualizada](https://github.com/Marcel-Assis/localizador-petshop/archive/bcc2a6ef55ca93ff4b32ee70448e659ab95360b0.zip) · [CI aprovado](https://github.com/Marcel-Assis/localizador-petshop/actions/runs/46316891325). Limpeza individual/coletiva, reaproveitamento de espaços vazios, retirada de origens simples recém-esvaziadas e desfazer. 205 verificações aprovadas. Preserve db e valide no Windows.
+
+## Pet Localiza 1.0.7 — dados externos
+[Baixar versão validada](https://github.com/Marcel-Assis/localizador-petshop/archive/e8cda423fdd8bc8de94a47e05e2b66e663c20096.zip) · [CI aprovado](https://github.com/Marcel-Assis/localizador-petshop/actions/runs/46635208921). Conecte a pasta permanente que contém petshop.json e backups, fora da instalação. Não copie dados a cada atualização; consulte o manual. Windows nativo ainda não validado.
