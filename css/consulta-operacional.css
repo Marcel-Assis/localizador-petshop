@@ -340,3 +340,31 @@ body[data-screen=search][data-ready=true] .app-header{border-bottom:1px solid va
 #catalog[data-mode=search] .locator-detail .map-tools button[aria-label="Planta inteira"],#catalog[data-mode=search] .locator-detail .map-tools button[aria-label="Enquadrar"]{font-size:10px}
 /* Preserve explicit stack label semantics even when the marker is a colored dot. */
 #catalog[data-mode=search] .rack-overview .stack-target .stack-marker{overflow:hidden;text-indent:-9999px}
+
+/* Minimal physical map: one short label per position, no repeated status text. */
+#catalog .locator-grid .rack-overview .shelf-row{background:transparent;border:0;padding:3px 3px 6px;gap:3px;box-shadow:inset 0 -3px 0 var(--rack-board)}
+#catalog[data-mode=search] .locator-grid .rack-overview .shelf-row{padding:3px 3px 6px;gap:3px;box-shadow:inset 0 -3px 0 var(--rack-board)}
+#catalog[data-mode=search] .locator-grid .rack-overview .target-shelf{background:transparent;box-shadow:inset 0 -3px 0 var(--rack-board)}
+#catalog[data-mode=search] .locator-grid .rack-overview .space,#catalog .locator-grid .rack-overview .space{position:relative;min-width:0;min-height:18px;height:18px;border:0;box-shadow:none;border-radius:4px;padding:2px 3px;gap:2px;justify-content:center}
+#catalog[data-mode=search] .locator-grid .rack-overview .located-space,#catalog .locator-grid .rack-overview .located-space{background:var(--accent-soft);color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent)}
+:root[data-theme=dark] #catalog[data-mode=search] .locator-grid .rack-overview .located-space{background:#176b5b;color:#f0fff9}
+#catalog[data-mode=search] .locator-grid .rack-overview .rack-slot-name,#catalog .locator-grid .rack-overview .rack-slot-name{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;word-break:normal;overflow-wrap:normal;width:100%;font-size:10px;font-weight:400;line-height:12px;max-height:12px;text-align:center}
+#catalog[data-mode=search] .locator-grid .rack-overview .located-space .rack-slot-name{font-weight:650}
+#catalog .rack-stack-count{position:absolute;right:2px;top:1px;font-size:8px;line-height:9px;color:var(--muted);background:var(--surface);border-radius:2px;padding:0 2px;pointer-events:none}
+#catalog .rack-overview .shared-location .rack-slot-name{padding-right:9px}
+#catalog .rack-overview .located-space .rack-stack-count{color:var(--accent-ink)}
+#catalog .rack-overview .rack-product-icon{display:none;width:13px;height:13px;flex:none;color:var(--muted)}
+#catalog[data-mode=search] .locator-grid .rack-overview[data-density=detail] .space,#catalog .locator-grid .rack-overview[data-density=detail] .space{height:39px;min-height:39px;padding:3px;gap:2px}
+#catalog[data-mode=search] .locator-grid .rack-overview[data-density=detail] .shelf-row{padding:4px 3px 7px;gap:3px}
+#catalog[data-mode=search] .locator-grid .rack-overview[data-density=detail] .shelf-photo,#catalog .locator-grid .rack-overview[data-density=detail] .shelf-photo{height:18px;max-width:42px;width:100%;flex:none;border-radius:2px}
+#catalog .rack-overview[data-density=detail] .rack-product-icon{display:block}
+#catalog[data-mode=search] .locator-grid .rack-overview[data-density=detail] .rack-slot-name{display:block;white-space:nowrap;max-height:12px;line-height:12px}
+#catalog[data-mode=search] .locator-grid .rack-overview[data-density=compact] .shelf-row{padding:3px 3px 6px;gap:3px}
+#catalog[data-mode=search] .locator-grid .rack-overview[data-density=compact] .space{height:18px;min-height:18px;padding:2px 3px}
+#catalog[data-mode=search] .locator-grid .rack-overview .empty-position{border:1px dashed var(--line);background:transparent}
+#catalog .rack-stack-details{margin-top:6px;font-size:11px;color:var(--muted);border:0;padding:0}
+#catalog .rack-stack-details summary{cursor:pointer;width:max-content;max-width:100%;color:var(--muted);padding:3px 0}
+#catalog .rack-stack-list{display:grid;gap:3px;margin-top:4px}
+#catalog .rack-stack-list .stack-name{white-space:normal;overflow-wrap:break-word;overflow:visible}
+#catalog .rack-stack-selected{font-size:10px;color:var(--accent-ink)}
+#catalog[data-mode=search] .locator-grid .rack-overview[data-view=top] .shelf-row{box-shadow:none;border-bottom:1px solid var(--line)}
