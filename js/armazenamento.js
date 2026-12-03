@@ -78,5 +78,17 @@
   for(const e of valid){const day=new Date(e.modifiedAt).toISOString().slice(0,10);if(!days.has(day)&&days.size<14){days.add(day);keep.add(e.name);}}
   return valid.filter(e=>!keep.has(e.name));
  }
- root.PetStorage={open,createSession,download,writeVerified,listBackups,readBackup,restored,retention};
+ // Manual cleanup only: the caller must confirm. Keeps the retention set and every invalid file.
+ async function pruneBackups(dir,validate=model.validateImages,locks=root.navigator?.locks){
+  async function run(){
+   if(!(await open(dir,validate)).data)throw Error("Catálogo principal não encontrado. Nenhum backup foi apagado.");
+   const old=retention(await listBackups(dir,validate));if(!old.length)return {removed:0,bytes:0};
+   const folder=await dir.getDirectoryHandle("backups");let removed=0,bytes=0;
+   for(const entry of old){await folder.removeEntry(entry.name);removed++;bytes+=entry.bytes;}
+   return {removed,bytes};
+  }
+  if(locks?.request)return locks.request("pet-localiza-write-v1",{mode:"exclusive",ifAvailable:true},lock=>{if(!lock)throw Error("Outra aba está gravando. Nenhum backup foi apagado.");return run();});
+  return run();
+ }
+ root.PetStorage={open,createSession,download,writeVerified,listBackups,readBackup,restored,retention,pruneBackups};
 })(globalThis);

@@ -27,5 +27,13 @@ const testarConfiabilidade = (async function(M,S,A,fixture){
  ok(await b.flush()===false&&b.paused&&attempts===1,"pause on failure");b.schedule();ok(scheduled.size===0,"no retry loop");b.resume();await b.flush(true);ok(attempts===2,"manual retry");
  const denied={request:async(name,opts,cb)=>cb(null)};
  const deniedSession=S.createSession({dir:{},baseline:null},async()=>{},denied);await reject(()=>deniedSession.save(d));ok(!deniedSession.uncertain,"lock refusal does not mark uncertain");
+ const removed=[],files=new Map(Array.from({length:13},(_,i)=>["p"+i+".backup.json",{kind:"file",getFile:async()=>({text:async()=>M.serialize(d),lastModified:Date.UTC(2026,10,29,0,i),size:10})}]));files.set("bad.backup.json",make("bad","{"));
+ const folder={async *entries(){yield* files;},removeEntry:async name=>{removed.push(name);files.delete(name);}};
+ const main=raw=>({getFileHandle:async()=>{if(raw===null)throw Object.assign(Error("missing"),{name:"NotFoundError"});return {getFile:async()=>({text:async()=>raw})};},getDirectoryHandle:async()=>folder});
+ const check=async v=>M.validate(v);
+ await reject(()=>S.pruneBackups(main("{"),check,null));await reject(()=>S.pruneBackups(main(null),check,null));ok(removed.length===0,"no prune without valid catalog");
+ await reject(()=>S.pruneBackups(main(M.serialize(d)),check,denied));
+ const pruned=await S.pruneBackups(main(M.serialize(d)),check,null);ok(pruned.removed===3&&removed.sort().join(",")==="p0.backup.json,p1.backup.json,p2.backup.json","prune oldest only");
+ ok(files.has("bad.backup.json")&&files.size===11,"invalid preserved");
  return n;
 });

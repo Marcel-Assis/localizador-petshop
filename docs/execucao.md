@@ -128,3 +128,5 @@ Repositório público criado pelo usuário: Marcel-Assis/localizador-petshop, ma
 
 
 01/12/2026 — PR #26 aprovado no CI 46697852550 após corrigir expectativas de nome completo (dosagem/apresentação) no smoke; capturas e testes de navegador aprovados. Merge confirmado em 5db1d610cec4e6925263604f64c765468b0e410a. Pet Localiza 1.0.11: https://github.com/Marcel-Assis/localizador-petshop/archive/5db1d610cec4e6925263604f64c765468b0e410a.zip. Sem alterações no formato dos dados. Validação presencial Windows pendente.
+
+03/12/2026 — Branch melhoria-visual-localizacao, aprovado pelo usuário a partir de mockup: consulta guiada em três passos, prateleira alvo ampliada com posições numeradas e destaque âmbar, vizinhos na ficha, pilha sempre visível, balcão com tampo, legenda por tipo de estrutura e limpeza manual de backups. Regras de consulta atualizadas no AGENTS.md. Sem mudança no formato dos dados. Smoke e capturas aprovados em Chromium local (Linux); CI do GitHub e validação Windows pendentes. Pendente de decisão: tamanho do JSON e latência com muitas fotos.
